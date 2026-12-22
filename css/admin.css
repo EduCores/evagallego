@@ -292,7 +292,8 @@ body.admin-body {
 }
 
 .ws-empty {
-  max-width: 760px;
+  width: 100%;
+  max-width: var(--container);
   margin: auto;
   text-align: center;
   padding: 24px 0;
@@ -357,7 +358,7 @@ body.admin-body {
 }
 
 .ws-msg {
-  max-width: 820px;
+  max-width: var(--container);
   width: 100%;
   margin-inline: auto;
   display: flex;
@@ -425,7 +426,8 @@ body.admin-body {
 }
 
 .ws-composer {
-  max-width: 840px;
+  width: 100%;
+  max-width: var(--container);
   margin-inline: auto;
   border-radius: var(--r-md);
   border: 1px solid var(--line-strong);
