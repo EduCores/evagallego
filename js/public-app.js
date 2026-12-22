@@ -59,7 +59,7 @@
       box.innerHTML = attachedFiles
         .map(
           (f, i) =>
-            `<span class="file-tag">📄 ${escapeHtml(f.name)} <button type="button" data-rm-file="${i}" aria-label="Quitar">×</button></span>`
+            `<span class="file-tag"><i class="fi fi-rr-document" aria-hidden="true"></i> ${escapeHtml(f.name)} <button type="button" data-rm-file="${i}" aria-label="Quitar">×</button></span>`
         )
         .join("");
       box.querySelectorAll("[data-rm-file]").forEach((btn) => {
@@ -253,7 +253,7 @@
         </div>
         <div class="lib-card-actions">
           <button type="button" class="eg-btn xs ghost-gold" data-lib-prompt="${escapeHtml(item.quickPrompt)}">
-            ⚡ Prompt rápido
+            <i class="fi fi-rr-bolt" aria-hidden="true"></i> Prompt rápido
           </button>
           <a class="lib-link" href="${item.url}" target="_blank" rel="noopener">Fuente oficial ↗</a>
         </div>
@@ -325,7 +325,7 @@
         <div class="cot-step-box">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span class="eg-pill">${escapeHtml(demand.title)}</span>
-            <button type="button" class="eg-btn xs" id="cotBack0">← Cambiar</button>
+            <button type="button" class="eg-btn xs" id="cotBack0"><i class="fi fi-rr-arrow-small-left" aria-hidden="true"></i> Cambiar</button>
           </div>
           <p style="margin:0;font-weight:600">${escapeHtml(demand.question)}</p>
           <div class="cot-options">

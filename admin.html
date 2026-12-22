@@ -7,9 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=legal4">
-  <link rel="stylesheet" href="css/admin.css?v=legal4">
-  <script src="js/theme.js?v=legal4"></script>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css?v=uicons1">
+  <link rel="stylesheet" href="css/admin.css?v=uicons1">
+  <script src="js/theme.js?v=uicons1"></script>
 </head>
 <body class="admin-body">
   <div class="ws-app" id="wsApp">
@@ -23,26 +24,26 @@
         </a>
         <div style="display:flex;align-items:center;gap:6px">
           <span class="eg-pill" style="font-size:10px">Admin</span>
-          <button type="button" class="eg-btn xs ws-col-collapse-btn" id="wsCollapseSidebarBtn" title="Ocultar columna izquierda" aria-label="Ocultar columna izquierda">«</button>
+          <button type="button" class="eg-btn xs ws-col-collapse-btn" id="wsCollapseSidebarBtn" title="Ocultar columna izquierda" aria-label="Ocultar columna izquierda"><i class="fi fi-rr-angle-double-left" aria-hidden="true"></i></button>
         </div>
       </div>
 
       <div class="ws-side-scroll">
-        <button type="button" class="eg-btn primary" id="wsNewChatBtn">+ Nueva consulta</button>
+        <button type="button" class="eg-btn primary" id="wsNewChatBtn"><i class="fi fi-rr-plus" aria-hidden="true"></i> Nueva consulta</button>
 
         <nav class="ws-nav-group" aria-label="Herramientas jurídicas">
           <div class="ws-group-title"><span>Herramientas</span></div>
-          <button type="button" class="ws-nav-item active" data-ws-view="chat"><span>⚡ Chat Legal IA</span></button>
-          <button type="button" class="ws-nav-item" data-ws-view="jurisprudencia"><span>⚖️ Jurisprudencia & Normas</span></button>
-          <button type="button" class="ws-nav-item" data-ws-view="documentos"><span>📄 Analizar Documentos</span></button>
-          <button type="button" class="ws-nav-item" data-ws-view="redactor"><span>✍️ Redactor de Escritos</span></button>
-          <button type="button" class="ws-nav-item" data-ws-view="biblioteca"><span>📚 Biblioteca Legal</span></button>
+          <button type="button" class="ws-nav-item active" data-ws-view="chat"><span><i class="fi fi-rr-bolt" aria-hidden="true"></i> Chat Legal IA</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="jurisprudencia"><span><i class="fi fi-rr-scale" aria-hidden="true"></i> Jurisprudencia & Normas</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="documentos"><span><i class="fi fi-rr-document" aria-hidden="true"></i> Analizar Documentos</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="redactor"><span><i class="fi fi-rr-edit" aria-hidden="true"></i> Redactor de Escritos</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="biblioteca"><span><i class="fi fi-rr-book-alt" aria-hidden="true"></i> Biblioteca Legal</span></button>
         </nav>
 
         <div class="ws-nav-group">
           <div class="ws-group-title">
             <span>Proyectos / Causas</span>
-            <button type="button" class="eg-btn xs" id="wsNewProjectBtn" style="padding:2px 7px">+</button>
+            <button type="button" class="eg-btn xs" id="wsNewProjectBtn" style="padding:2px 7px"><i class="fi fi-rr-plus" aria-hidden="true"></i></button>
           </div>
           <div id="wsProjectList"></div>
         </div>
@@ -61,7 +62,7 @@
         </div>
         <div class="quota-bar"><div class="quota-fill" id="wsQuotaFill"></div></div>
         <div style="font-size:11px;color:var(--ink-muted)" id="wsEngineStatus">RAG Demo Local · Sin API key</div>
-        <a class="eg-btn xs" href="index.html">← Ver sitio público (Clientes)</a>
+        <a class="eg-btn xs" href="index.html"><i class="fi fi-rr-arrow-small-left" aria-hidden="true"></i> Ver sitio público (Clientes)</a>
       </div>
     </aside>
 
@@ -71,17 +72,17 @@
     <main class="ws-main">
       <header class="ws-topbar">
         <div class="ws-top-left">
-          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleSidebarBtn" aria-expanded="true" aria-controls="wsSidebar" title="Ocultar o mostrar menú lateral">◧ Ocultar menú</button>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleSidebarBtn" aria-expanded="true" aria-controls="wsSidebar" title="Ocultar o mostrar menú lateral"><i class="fi fi-rr-sidebar" aria-hidden="true"></i> Ocultar menú</button>
           <strong id="wsTopTitle" style="font-family:var(--font-serif);font-size:16.5px">Chat Legal IA</strong>
         </div>
 
         <div class="ws-top-right">
           <select class="ws-select" id="wsModelSelect" aria-label="Modelo IA" title="Modelo activo"></select>
-          <button type="button" class="eg-btn xs ghost-gold" id="wsOpenRouterBtn">⚙️ IA / API</button>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsOpenRouterBtn"><i class="fi fi-rr-settings" aria-hidden="true"></i> IA / API</button>
           <select class="ws-select" id="wsProjectSelect" aria-label="Proyecto activo"></select>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar tema">☀️</button>
-          <button type="button" class="eg-btn xs" id="wsExportChatBtn">Exportar .doc</button>
-          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleInspectorBtn" aria-expanded="true" aria-controls="wsInspector" title="Ocultar o mostrar panel derecho">◨ Ocultar panel</button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar tema"><i class="fi fi-rr-sun" aria-hidden="true"></i></button>
+          <button type="button" class="eg-btn xs" id="wsExportChatBtn"><i class="fi fi-rr-download" aria-hidden="true"></i> Exportar .doc</button>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleInspectorBtn" aria-expanded="true" aria-controls="wsInspector" title="Ocultar o mostrar panel derecho"><i class="fi fi-rr-sidebar-flip" aria-hidden="true"></i> Ocultar panel</button>
         </div>
       </header>
 
@@ -106,7 +107,7 @@
             <textarea id="wsPromptInput" placeholder="Consulta normativa, jurisprudencia, analiza un contrato o pide redactar un escrito... (Arrastra PDFs aquí)"></textarea>
             <div class="ws-composer-bar">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <label class="eg-btn xs" for="wsFileInput">📎 Adjuntar (hasta 10)</label>
+                <label class="eg-btn xs" for="wsFileInput"><i class="fi fi-rr-paperclip-vertical" aria-hidden="true"></i> Adjuntar (hasta 10)</label>
                 <input id="wsFileInput" type="file" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png" hidden>
                 <div class="ws-mode-tabs" role="tablist" aria-label="Modo de análisis">
                   <button type="button" class="ws-mode-btn" data-ai-mode="rapido">Rápido</button>
@@ -114,7 +115,7 @@
                   <button type="button" class="ws-mode-btn" data-ai-mode="redaccion">Redacción</button>
                 </div>
               </div>
-              <button type="button" class="eg-btn primary sm" id="wsSendBtn">Enviar ↗</button>
+              <button type="button" class="eg-btn primary sm" id="wsSendBtn">Enviar <i class="fi fi-rr-paper-plane" aria-hidden="true"></i></button>
             </div>
           </div>
         </div>
@@ -212,7 +213,7 @@
       <div class="ws-insp-tabs">
         <button type="button" class="ws-insp-tab active" data-insp-tab="sources">Fuentes verificables</button>
         <button type="button" class="ws-insp-tab" data-insp-tab="project">Proyecto y archivos</button>
-        <button type="button" class="eg-btn xs ws-col-collapse-btn" id="wsCollapseInspectorBtn" title="Ocultar panel derecho" aria-label="Ocultar panel derecho">»</button>
+        <button type="button" class="eg-btn xs ws-col-collapse-btn" id="wsCollapseInspectorBtn" title="Ocultar panel derecho" aria-label="Ocultar panel derecho"><i class="fi fi-rr-angle-double-right" aria-hidden="true"></i></button>
       </div>
       <div class="ws-insp-body" id="wsInspectorBody"></div>
     </aside>
@@ -319,7 +320,7 @@
 
   <script src="js/legal-data.js"></script>
   <script src="js/rag-engine.js"></script>
-  <script src="js/ai-client.js?v=glass4"></script>
-  <script src="js/admin-app.js?v=glass4"></script>
+  <script src="js/ai-client.js?v=uicons1"></script>
+  <script src="js/admin-app.js?v=uicons1"></script>
 </body>
 </html>

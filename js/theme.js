@@ -28,7 +28,7 @@
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(isLight));
       btn.setAttribute("title", isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
-      btn.textContent = isLight ? "🌙" : "☀️";
+      btn.innerHTML = isLight ? '<i class="fi fi-rr-moon" aria-hidden="true"></i>' : '<i class="fi fi-rr-sun" aria-hidden="true"></i>';
     });
   }
 

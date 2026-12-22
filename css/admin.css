@@ -117,6 +117,13 @@ body.admin-body {
   font-weight: 500;
 }
 
+.ws-nav-item > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .ws-nav-item .meta-badge {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -135,9 +142,17 @@ body.admin-body {
 }
 
 .ws-chat-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.ws-chat-title i.fi {
+  flex-shrink: 0;
 }
 
 .ws-del-btn {

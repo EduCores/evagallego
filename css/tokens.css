@@ -423,6 +423,15 @@ html[data-theme="light"] .eg-btn.primary:hover {
   transform: scale(0.95);
 }
 
+i.fi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+  font-size: 1em;
+}
+
 /* Toast notifications */
 .eg-toast {
   position: fixed;

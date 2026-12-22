@@ -84,7 +84,7 @@
       .map(
         (p) => `
       <button type="button" class="ws-nav-item ${p.id === state.activeProjectId ? "active" : ""}" data-proj-id="${p.id}">
-        <span class="ws-chat-title">📁 ${escapeHtml(p.name)}</span>
+        <span class="ws-chat-title"><i class="fi fi-rr-folder" aria-hidden="true"></i> ${escapeHtml(p.name)}</span>
         <span class="meta-badge">${p.files.length}</span>
       </button>
     `
@@ -120,9 +120,9 @@
         (c) => `
       <div class="ws-chat-item">
         <button type="button" class="ws-nav-item ${c.id === state.activeConvId && activeView === "chat" ? "active" : ""}" data-conv-id="${c.id}">
-          <span class="ws-chat-title">💬 ${escapeHtml(c.title)}</span>
+          <span class="ws-chat-title"><i class="fi fi-rr-comment" aria-hidden="true"></i> ${escapeHtml(c.title)}</span>
         </button>
-        <button type="button" class="ws-del-btn" data-del-conv="${c.id}" title="Eliminar">✕</button>
+        <button type="button" class="ws-del-btn" data-del-conv="${c.id}" title="Eliminar"><i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
       </div>
     `
       )
@@ -416,7 +416,7 @@
     box.innerHTML = pendingFiles
       .map(
         (f, i) =>
-          `<span class="file-tag">📄 ${escapeHtml(f.name)} <button type="button" data-rm-pf="${i}">×</button></span>`
+          `<span class="file-tag"><i class="fi fi-rr-document" aria-hidden="true"></i> ${escapeHtml(f.name)} <button type="button" data-rm-pf="${i}">×</button></span>`
       )
       .join("");
     box.querySelectorAll("[data-rm-pf]").forEach((b) => {
@@ -446,13 +446,17 @@
     if (sbBtn) {
       const open = isSidebarVisible();
       sbBtn.setAttribute("aria-expanded", String(open));
-      sbBtn.textContent = open ? "◧ Ocultar menú" : "◧ Mostrar menú";
+      sbBtn.innerHTML = open
+        ? '<i class="fi fi-rr-sidebar" aria-hidden="true"></i> Ocultar menú'
+        : '<i class="fi fi-rr-sidebar" aria-hidden="true"></i> Mostrar menú';
       sbBtn.title = open ? "Ocultar columna izquierda" : "Mostrar columna izquierda";
     }
     if (inspBtn) {
       const open = isInspectorVisible();
       inspBtn.setAttribute("aria-expanded", String(open));
-      inspBtn.textContent = open ? "◨ Ocultar panel" : "◨ Mostrar panel";
+      inspBtn.innerHTML = open
+        ? '<i class="fi fi-rr-sidebar-flip" aria-hidden="true"></i> Ocultar panel'
+        : '<i class="fi fi-rr-sidebar-flip" aria-hidden="true"></i> Mostrar panel';
       inspBtn.title = open ? "Ocultar columna derecha (Fuentes / Proyecto)" : "Mostrar columna derecha (Fuentes / Proyecto)";
     }
   }
@@ -552,10 +556,10 @@
           (f, i) => `
         <div class="insp-file-row">
           <div style="min-width:0">
-            <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500">📄 ${escapeHtml(f.name)}</div>
+            <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500"><i class="fi fi-rr-document" aria-hidden="true"></i> ${escapeHtml(f.name)}</div>
             <div style="font-size:11px;color:var(--ok)">${escapeHtml(f.ocr)} · ${escapeHtml(f.size)}</div>
           </div>
-          <button type="button" class="ws-del-btn" data-rm-pfile="${i}" title="Quitar">✕</button>
+          <button type="button" class="ws-del-btn" data-rm-pfile="${i}" title="Quitar"><i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
         </div>
       `
         )
@@ -751,7 +755,9 @@
       $("wsEngineStatus").textContent = ready
         ? `${pLabel} activo · ${activeModel}${OR.isServerReady() ? " (global)" : ""}`
         : "RAG Demo Local · Sin API key";
-      $("wsOpenRouterBtn").textContent = ready ? `🟢 ${pLabel}` : "⚙️ IA / API";
+      $("wsOpenRouterBtn").innerHTML = ready
+        ? `<i class="fi fi-rr-signal-stream" aria-hidden="true" style="color:var(--ok)"></i> ${escapeHtml(pLabel)}`
+        : '<i class="fi fi-rr-settings" aria-hidden="true"></i> IA / API';
 
       const pill = $("wsOrStatusPill");
       pill.textContent = ready ? `${pLabel} en vivo` : "Demo local";
@@ -825,14 +831,14 @@
       try {
         const res = await OR.testConnection($("orApiKeyInput").value, provider);
         fb.style.color = "var(--ok)";
-        fb.textContent = `✓ Conectado (${res.label})`;
+        fb.innerHTML = `<i class="fi fi-rr-check" aria-hidden="true"></i> Conectado (${escapeHtml(res.label)})`;
         if (provider === "gemini" && Array.isArray(res.models) && res.models.length) {
           const allowedCount = res.models.filter((id) => OR.isGeminiModelAllowed(id)).length;
-          fb.textContent = `✓ Conectado (${res.label} · ${allowedCount} permitidos en la app)`;
+          fb.innerHTML = `<i class="fi fi-rr-check" aria-hidden="true"></i> Conectado (${escapeHtml(res.label)} · ${allowedCount} permitidos en la app)`;
         }
       } catch (err) {
         fb.style.color = "var(--danger)";
-        fb.textContent = `✕ ${err.message}`;
+        fb.innerHTML = `<i class="fi fi-rr-cross-small" aria-hidden="true"></i> ${escapeHtml(err.message)}`;
       }
     };
 

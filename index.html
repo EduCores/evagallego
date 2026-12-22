@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=legal4">
-  <link rel="stylesheet" href="css/public.css?v=legal4">
-  <script src="js/theme.js?v=legal4"></script>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css?v=uicons1">
+  <link rel="stylesheet" href="css/public.css?v=uicons1">
+  <script src="js/theme.js?v=uicons1"></script>
 </head>
 <body class="public-body">
 
@@ -31,10 +32,10 @@
       </nav>
 
       <div class="pub-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar tema">☀️</button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar tema"><i class="fi fi-rr-sun" aria-hidden="true"></i></button>
         <a class="eg-btn sm ghost-gold" href="admin.html" title="Workspace diario para abogados">Portal Abogados</a>
         <button type="button" class="eg-btn sm" id="cartBtn" aria-label="Abrir carro">
-          Carro <span class="cart-badge" id="cartCount">0</span>
+          <i class="fi fi-rr-shopping-cart" aria-hidden="true"></i> Carro <span class="cart-badge" id="cartCount">0</span>
         </button>
         <a class="eg-btn sm wa" href="https://wa.me/56993640469" target="_blank" rel="noopener">WhatsApp</a>
       </div>
@@ -60,7 +61,7 @@
               <span id="pubEngineLabel"><strong>Asistente Público</strong> · Normativa chilena vigente</span>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
-              <a class="eg-btn xs" href="admin.html">¿Eres abogado? Ir al Workspace Completo →</a>
+              <a class="eg-btn xs" href="admin.html">¿Eres abogado? Ir al Workspace Completo <i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></a>
               <button type="button" class="eg-btn xs" id="pubClearBtn">Limpiar</button>
             </div>
           </div>
@@ -70,10 +71,10 @@
           <div class="prompt-composer">
             <div class="composer-files" id="pubFileTags"></div>
             <div class="composer-row">
-              <label class="eg-btn sm" for="pubFileInput" title="Adjuntar PDF o documento">📎</label>
+              <label class="eg-btn sm" for="pubFileInput" title="Adjuntar PDF o documento"><i class="fi fi-rr-paperclip-vertical" aria-hidden="true"></i></label>
               <input id="pubFileInput" type="file" accept=".pdf,.doc,.docx,.txt,.jpg,.png" multiple hidden>
               <textarea id="pubPromptInput" rows="1" placeholder="Escribe tu consulta legal... Ej: Me despidieron sin carta y me deben el finiquito"></textarea>
-              <button type="button" class="eg-btn primary" id="pubSendBtn">Consultar ↗</button>
+              <button type="button" class="eg-btn primary" id="pubSendBtn">Consultar <i class="fi fi-rr-paper-plane" aria-hidden="true"></i></button>
             </div>
             <div class="composer-footer">
               <div class="quick-chips">
@@ -104,7 +105,7 @@
 
         <form class="leychile-search" id="leyChileForm">
           <input id="leyChileInput" type="search" placeholder="Buscar ley o artículo en Ley Chile, p. ej. «arrendamiento» o «Ley 21.461»">
-          <button type="submit" class="eg-btn primary">Buscar en Ley Chile ↗</button>
+          <button type="submit" class="eg-btn primary"><i class="fi fi-rr-search" aria-hidden="true"></i> Buscar en Ley Chile</button>
         </form>
         <p class="leychile-result" id="leyChileResult" hidden></p>
 
@@ -294,7 +295,7 @@
           <h3 id="citeModalTitle" style="margin:10px 0 4px;font-family:var(--font-serif);font-size:21px"></h3>
           <div id="citeModalMeta" style="font-size:12.5px;color:var(--ink-muted)"></div>
         </div>
-        <button type="button" class="eg-btn xs" id="citeCloseBtn">Cerrar ✕</button>
+        <button type="button" class="eg-btn xs" id="citeCloseBtn">Cerrar <i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
       </div>
       <blockquote id="citeModalExcerpt" style="margin:14px 0 18px;padding:14px 16px;border-left:3px solid var(--gold);background:var(--bg-surface);border-radius:var(--r-xs);color:var(--ink-primary);font-size:14.5px;line-height:1.65"></blockquote>
       <div style="display:flex;justify-content:flex-end;gap:10px">
@@ -307,7 +308,7 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Carro de servicios">
     <div class="cart-drawer-head" style="display:flex;justify-content:space-between;align-items:center">
       <strong style="font-family:var(--font-serif);font-size:19px">Tu carro de servicios</strong>
-      <button type="button" class="eg-btn xs" id="cartCloseBtn">Cerrar ✕</button>
+      <button type="button" class="eg-btn xs" id="cartCloseBtn">Cerrar <i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
     </div>
     <div class="cart-drawer-body" id="cartBody"></div>
     <div class="cart-drawer-foot">
@@ -324,6 +325,6 @@
   <script src="js/legal-data.js"></script>
   <script src="js/rag-engine.js"></script>
   <script src="js/ai-client.js"></script>
-  <script src="js/public-app.js"></script>
+  <script src="js/public-app.js?v=uicons1"></script>
 </body>
 </html>
