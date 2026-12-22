@@ -145,7 +145,7 @@ body.admin-body {
   border: 1px solid transparent;
   color: var(--ink-muted);
   padding: 4px 6px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 12px;
   opacity: 0.7;
   -webkit-backdrop-filter: var(--glass-blur);
@@ -477,7 +477,7 @@ body.admin-body {
   background: transparent;
   color: var(--ink-secondary);
   padding: 6px 12px;
-  border-radius: var(--r-pill);
+  border-radius: 4px;
   font-size: 12px;
   font-weight: 600;
   transition: background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), color 0.18s var(--ease), transform 0.15s var(--ease);
