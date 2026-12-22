@@ -71,30 +71,25 @@ html[data-theme="dark"] {
   --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.34);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.48);
 
-  /* Smoked Obsidian & Champagne-Gold Architectural Glass botones (Modo Oscuro) */
-  --glass-blur: blur(18px) saturate(165%);
-  --glass-bg: linear-gradient(180deg, rgba(30, 52, 88, 0.62) 0%, rgba(12, 24, 44, 0.78) 56%, rgba(20, 38, 68, 0.68) 100%);
-  --glass-bg-hover: linear-gradient(180deg, rgba(42, 70, 114, 0.76) 0%, rgba(18, 34, 62, 0.86) 56%, rgba(30, 54, 92, 0.78) 100%);
-  --glass-bg-active: linear-gradient(180deg, rgba(10, 20, 38, 0.88) 0%, rgba(18, 32, 56, 0.82) 100%);
-  --glass-primary-bg: linear-gradient(180deg, rgba(224, 197, 138, 0.36) 0%, rgba(154, 116, 43, 0.24) 54%, rgba(200, 169, 106, 0.34) 100%);
-  --glass-primary-hover: linear-gradient(180deg, rgba(236, 210, 152, 0.5) 0%, rgba(176, 136, 56, 0.36) 54%, rgba(224, 197, 138, 0.46) 100%);
-  --glass-border: rgba(180, 204, 240, 0.28);
-  --glass-border-strong: rgba(232, 206, 148, 0.72);
-  --glass-ink: #f8fafc;
-  --glass-ink-soft: #e6edf7;
-  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(120, 164, 232, 0.16);
-  --glass-shadow: 0 10px 24px rgba(0, 0, 0, 0.54), 0 2px 6px rgba(0, 0, 0, 0.36);
-  --glass-shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.62), 0 4px 18px rgba(200, 169, 106, 0.22);
-  --glass-inner-glow:
-    radial-gradient(70% 56% at 50% 100%, rgba(156, 194, 255, 0.14) 0%, transparent 74%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 44%);
-  --glass-bottom-line: linear-gradient(90deg, transparent 0%, rgba(196, 220, 255, 0.82) 50%, transparent 100%);
-  --glass-bottom-glow: 0 2px 10px 1px rgba(132, 180, 255, 0.36), 0 0 5px 0.5px rgba(196, 220, 255, 0.45);
-  --glass-bottom-glow-strong: 0 2px 14px 2px rgba(224, 197, 138, 0.56), 0 0 6px 1px rgba(246, 226, 178, 0.78);
-  --glass-gold-soft-bg: linear-gradient(180deg, rgba(200, 169, 106, 0.22) 0%, rgba(110, 84, 34, 0.16) 54%, rgba(200, 169, 106, 0.2) 100%);
-  --glass-gold-soft-hover: linear-gradient(180deg, rgba(224, 197, 138, 0.34) 0%, rgba(146, 110, 42, 0.24) 54%, rgba(224, 197, 138, 0.3) 100%);
-  --glass-wa-bg: linear-gradient(180deg, rgba(64, 168, 124, 0.28) 0%, rgba(22, 82, 58, 0.34) 54%, rgba(56, 156, 114, 0.26) 100%);
-  --glass-wa-hover: linear-gradient(180deg, rgba(94, 192, 149, 0.42) 0%, rgba(30, 106, 76, 0.44) 54%, rgba(84, 184, 140, 0.38) 100%);
+  /* Botones Ejecutivos · Vidrio Esmerilado Sobrio (Modo Oscuro · Estudio Jurídico) */
+  --glass-blur: blur(12px) saturate(120%);
+  --glass-bg: linear-gradient(180deg, rgba(24, 40, 68, 0.72) 0%, rgba(15, 27, 48, 0.82) 100%);
+  --glass-bg-hover: linear-gradient(180deg, rgba(32, 52, 86, 0.82) 0%, rgba(20, 35, 62, 0.9) 100%);
+  --glass-bg-active: rgba(12, 22, 40, 0.92);
+  --glass-primary-bg: linear-gradient(180deg, #cfb072 0%, #b28f4d 100%);
+  --glass-primary-hover: linear-gradient(180deg, #d9bc80 0%, #be9b58 100%);
+  --glass-primary-ink: #0a1220;
+  --glass-border: rgba(203, 213, 225, 0.16);
+  --glass-border-strong: rgba(200, 169, 106, 0.48);
+  --glass-ink: #f1f5f9;
+  --glass-ink-soft: #dde5f0;
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --glass-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.34), 0 8px 18px rgba(0, 0, 0, 0.26);
+  --glass-gold-soft-bg: rgba(200, 169, 106, 0.09);
+  --glass-gold-soft-hover: rgba(200, 169, 106, 0.16);
+  --glass-wa-bg: rgba(46, 125, 92, 0.16);
+  --glass-wa-hover: rgba(46, 125, 92, 0.26);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --container: 1220px;
@@ -156,29 +151,24 @@ html[data-theme="light"] {
   --shadow-md: 0 12px 30px rgba(11, 21, 38, 0.1);
   --shadow-lg: 0 22px 54px rgba(11, 21, 38, 0.13);
 
-  /* Frosted Satin Architectural Glass botones (Claro — réplica referencia) */
-  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.28) 52%, rgba(255, 255, 255, 0.52) 100%);
-  --glass-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.44) 52%, rgba(255, 255, 255, 0.7) 100%);
-  --glass-bg-active: linear-gradient(180deg, rgba(242, 239, 232, 0.75) 0%, rgba(255, 255, 255, 0.45) 100%);
-  --glass-primary-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.42) 52%, rgba(255, 255, 255, 0.74) 100%);
-  --glass-primary-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.58) 52%, rgba(255, 255, 255, 0.86) 100%);
-  --glass-border: rgba(255, 255, 255, 0.92);
-  --glass-border-strong: rgba(11, 21, 38, 0.22);
-  --glass-ink: #0b1526;
-  --glass-ink-soft: #1e2d44;
-  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(255, 255, 255, 0.75);
-  --glass-shadow: 0 0 0 1px rgba(11, 21, 38, 0.1), 8px 12px 22px rgba(11, 21, 38, 0.16), 0 4px 12px rgba(255, 255, 255, 0.45);
-  --glass-shadow-hover: 0 0 0 1px rgba(154, 116, 43, 0.34), 10px 15px 26px rgba(11, 21, 38, 0.2), 0 5px 14px rgba(255, 255, 255, 0.7);
-  --glass-inner-glow:
-    radial-gradient(68% 58% at 50% 100%, rgba(255, 255, 255, 0.88) 0%, transparent 74%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, transparent 46%);
-  --glass-bottom-line: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 1) 50%, transparent 100%);
-  --glass-bottom-glow: 0 2px 10px 2px rgba(255, 255, 255, 0.95), 0 0 6px 1px rgba(255, 255, 255, 1);
-  --glass-bottom-glow-strong: 0 3px 14px 3px rgba(255, 255, 255, 1), 0 0 8px 2px rgba(255, 255, 255, 1);
-  --glass-gold-soft-bg: linear-gradient(180deg, rgba(154, 116, 43, 0.2) 0%, rgba(154, 116, 43, 0.08) 52%, rgba(154, 116, 43, 0.16) 100%);
-  --glass-gold-soft-hover: linear-gradient(180deg, rgba(154, 116, 43, 0.28) 0%, rgba(154, 116, 43, 0.13) 52%, rgba(154, 116, 43, 0.24) 100%);
-  --glass-wa-bg: linear-gradient(180deg, rgba(31, 122, 84, 0.2) 0%, rgba(31, 122, 84, 0.08) 52%, rgba(31, 122, 84, 0.16) 100%);
-  --glass-wa-hover: linear-gradient(180deg, rgba(31, 122, 84, 0.28) 0%, rgba(31, 122, 84, 0.13) 52%, rgba(31, 122, 84, 0.24) 100%);
+  /* Botones Ejecutivos · Vidrio Esmerilado Sobrio (Modo Claro · Papel Marfil & Navy) */
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 246, 241, 0.72) 100%);
+  --glass-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 242, 235, 0.88) 100%);
+  --glass-bg-active: rgba(239, 235, 226, 0.95);
+  --glass-primary-bg: linear-gradient(180deg, #172b4a 0%, #0d1b31 100%);
+  --glass-primary-hover: linear-gradient(180deg, #1f375c 0%, #12233f 100%);
+  --glass-primary-ink: #f8f6f1;
+  --glass-border: rgba(15, 31, 56, 0.16);
+  --glass-border-strong: rgba(15, 31, 56, 0.34);
+  --glass-ink: #0d1b31;
+  --glass-ink-soft: #1e2f4a;
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 1px 2px rgba(11, 21, 38, 0.06), 0 4px 10px rgba(11, 21, 38, 0.05);
+  --glass-shadow-hover: 0 2px 4px rgba(11, 21, 38, 0.08), 0 6px 14px rgba(11, 21, 38, 0.08);
+  --glass-gold-soft-bg: rgba(154, 116, 43, 0.08);
+  --glass-gold-soft-hover: rgba(154, 116, 43, 0.14);
+  --glass-wa-bg: rgba(27, 107, 74, 0.08);
+  --glass-wa-hover: rgba(27, 107, 74, 0.15);
 }
 
 *,
@@ -235,17 +225,15 @@ button {
   margin-inline: auto;
 }
 
-/* Botones globales (Frosted Satin Architectural Glass — réplica exacta referencia) */
+/* Botones globales (Lujo Silencioso · Estudio Jurídico) */
 .eg-btn {
   position: relative;
-  isolation: isolate;
-  overflow: visible;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 48px;
-  padding: 13px 26px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
   border-radius: 4px;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
@@ -254,42 +242,11 @@ button {
   box-shadow: var(--glass-inner), var(--glass-shadow);
   color: var(--glass-ink-soft);
   font-weight: 500;
-  font-size: 16px;
+  font-size: 14.5px;
   line-height: 1.1;
-  letter-spacing: -0.01em;
-  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.22s var(--ease), transform 0.16s var(--ease), color 0.18s var(--ease);
+  letter-spacing: 0.005em;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), transform 0.14s var(--ease), color 0.16s var(--ease);
   white-space: nowrap;
-}
-
-.eg-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--glass-inner-glow);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.eg-btn::after {
-  content: "";
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--glass-bottom-line);
-  box-shadow: var(--glass-bottom-glow);
-  opacity: 0.72;
-  transition: opacity 0.22s var(--ease), left 0.22s var(--ease), right 0.22s var(--ease), box-shadow 0.22s var(--ease);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.eg-btn > * {
-  position: relative;
-  z-index: 2;
 }
 
 .eg-btn:hover {
@@ -297,114 +254,80 @@ button {
   border-color: var(--glass-border-strong);
   color: var(--glass-ink);
   box-shadow: var(--glass-inner), var(--glass-shadow-hover);
-  transform: translateY(-1.5px);
-}
-
-.eg-btn:hover::after {
-  left: 10%;
-  right: 10%;
-  opacity: 1;
-  box-shadow: var(--glass-bottom-glow-strong);
+  transform: translateY(-1px);
 }
 
 .eg-btn:focus-visible {
   outline: none;
-  border-color: var(--gold-bright);
-  box-shadow: var(--glass-inner), 0 0 0 2px rgba(224, 197, 138, 0.45), var(--glass-shadow-hover);
+  border-color: var(--gold);
+  box-shadow: var(--glass-inner), 0 0 0 2px rgba(200, 169, 106, 0.35), var(--glass-shadow);
 }
 
 .eg-btn:active {
   background: var(--glass-bg-active);
-  transform: translateY(1px) scale(0.985);
-  box-shadow: var(--glass-inner), 4px 6px 14px rgba(0, 0, 0, 0.28);
+  transform: translateY(0.5px);
+  box-shadow: var(--glass-inner), 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 .eg-btn.primary {
   background: var(--glass-primary-bg);
-  border-color: var(--glass-border-strong);
-  color: var(--glass-ink);
-  font-weight: 700;
+  border-color: rgba(200, 169, 106, 0.55);
+  color: var(--glass-primary-ink);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--glass-shadow);
 }
 
-.eg-btn.primary::after {
-  left: 12%;
-  right: 12%;
-  opacity: 0.96;
-  box-shadow: var(--glass-bottom-glow-strong);
-}
-
-:root:not([data-theme="light"]) .eg-btn.primary {
-  color: #fffaf0;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 200, 0.45),
-    inset 0 -1px 0 rgba(224, 197, 138, 0.3),
-    0 10px 26px rgba(0, 0, 0, 0.56),
-    0 4px 16px rgba(200, 169, 106, 0.22);
-}
-
-:root:not([data-theme="light"]) .eg-btn.primary::before {
-  background:
-    radial-gradient(72% 58% at 50% 100%, rgba(236, 208, 146, 0.3) 0%, transparent 74%),
-    linear-gradient(180deg, rgba(255, 244, 214, 0.2) 0%, transparent 46%);
-}
-
-:root:not([data-theme="light"]) .eg-btn.primary::after,
-:root:not([data-theme="light"]) .eg-btn.ghost-gold::after,
-:root:not([data-theme="light"]) .eg-btn:hover::after {
-  background: linear-gradient(90deg, transparent 0%, #f5dfa8 50%, transparent 100%);
-}
-
-:root:not([data-theme="light"]) .eg-btn.wa::after {
-  background: linear-gradient(90deg, transparent 0%, #98ecc4 50%, transparent 100%);
-  box-shadow: 0 2px 12px 1.5px rgba(94, 192, 149, 0.55), 0 0 6px 1px rgba(152, 236, 196, 0.65);
+html[data-theme="light"] .eg-btn.primary {
+  border-color: #0d1b31;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(11, 21, 38, 0.16), 0 4px 12px rgba(11, 21, 38, 0.12);
 }
 
 .eg-btn.primary:hover {
   background: var(--glass-primary-hover);
   border-color: var(--gold-bright);
-  color: var(--glass-ink);
+  color: var(--glass-primary-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), var(--glass-shadow-hover);
 }
 
 html[data-theme="light"] .eg-btn.primary:hover {
-  border-color: #ffffff;
+  border-color: #1f375c;
 }
 
 .eg-btn.ghost-gold {
-  border-color: rgba(224, 197, 138, 0.56);
+  border-color: rgba(200, 169, 106, 0.34);
   color: var(--gold-bright);
   background: var(--glass-gold-soft-bg);
 }
 
 .eg-btn.ghost-gold:hover {
   background: var(--glass-gold-soft-hover);
-  border-color: var(--gold-bright);
-  color: var(--glass-ink);
+  border-color: rgba(200, 169, 106, 0.58);
+  color: var(--gold-bright);
 }
 
 .eg-btn.wa {
-  border-color: rgba(132, 224, 182, 0.58);
+  border-color: rgba(94, 192, 149, 0.32);
   color: var(--ok-ink);
   background: var(--glass-wa-bg);
 }
 
 .eg-btn.wa:hover {
   background: var(--glass-wa-hover);
-  border-color: var(--ok);
-  color: var(--glass-ink);
+  border-color: rgba(94, 192, 149, 0.56);
+  color: var(--ok-ink);
 }
 
 .eg-btn.sm {
-  min-height: 40px;
-  padding: 9px 18px;
-  font-size: 14.5px;
+  min-height: 36px;
+  padding: 8px 15px;
+  font-size: 13.5px;
   border-radius: 4px;
 }
 
 .eg-btn.xs {
-  min-height: 34px;
-  padding: 7px 14px;
-  font-size: 13px;
+  min-height: 30px;
+  padding: 6px 11px;
+  font-size: 12.5px;
   border-radius: 4px;
 }
 
@@ -472,7 +395,7 @@ html[data-theme="light"] .eg-btn.primary:hover {
 
 .cite-chip:hover {
   background: var(--glass-primary-bg);
-  color: var(--glass-ink);
+  color: var(--glass-primary-ink);
   transform: translateY(-1px);
 }
 
