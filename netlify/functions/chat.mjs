@@ -2,6 +2,8 @@
 // Proxy seguro con streaming SSE para Anthropic Claude API y Google Gemini API.
 // Las API keys viven SOLO en variables de entorno de Netlify.
 
+import { readGlobalConfig } from "./lib/ai-config.mjs";
+
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -143,13 +145,14 @@ export default async (req) => {
   if (!query) return jsonError(400, "Falta la consulta (query).");
   if (query.length > 12000) return jsonError(400, "Consulta demasiado larga.");
 
-  const hasClaude = Boolean((process.env.ANTHROPIC_API_KEY || "").trim());
-  const hasGemini = Boolean((process.env.GEMINI_API_KEY || "").trim());
+  const globalCfg = await readGlobalConfig();
+  const hasClaude = globalCfg.hasClaude;
+  const hasGemini = globalCfg.hasGemini;
   if (!hasClaude && !hasGemini) {
     return jsonError(503, "Falta configurar ANTHROPIC_API_KEY o GEMINI_API_KEY en Netlify.");
   }
 
-  let provider = String(body.provider || process.env.AI_PROVIDER || "").toLowerCase().trim();
+  let provider = String(body.provider || globalCfg.provider || "").toLowerCase().trim();
   if (provider !== "claude" && provider !== "gemini") {
     provider = hasClaude ? "claude" : "gemini";
   }
@@ -161,7 +164,8 @@ export default async (req) => {
 
   if (provider === "claude") {
     const key = process.env.ANTHROPIC_API_KEY.trim();
-    const model = String(body.model || process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6").trim();
+    const fallbackModel = globalCfg.provider === "claude" && globalCfg.model ? globalCfg.model : process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6";
+    const model = String(body.model || fallbackModel).trim();
 
     let upstream;
     try {
@@ -204,7 +208,8 @@ export default async (req) => {
 
   // Google Gemini API
   const key = process.env.GEMINI_API_KEY.trim();
-  const model = String(body.model || process.env.GEMINI_MODEL || "gemini-3.8-flash").trim();
+  const fallbackGemini = globalCfg.provider === "gemini" && globalCfg.model ? globalCfg.model : process.env.GEMINI_MODEL || "gemini-3.8-flash";
+  const model = String(body.model || fallbackGemini).trim();
   const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
 
   let upstream;

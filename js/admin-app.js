@@ -665,12 +665,18 @@
       const pLabel = OR.getActiveProviderLabel(cfg);
       const ready = OR.isReady();
       const activeModel = OR.getActiveModel(cfg);
-      const selectedForTop = provider === "gemini" ? cfg.geminiModel : cfg.claudeModel;
 
-      populateModels($("wsModelSelect"), provider, selectedForTop);
+      populateModels($("wsModelSelect"), provider, activeModel);
+      if (activeModel && !$("wsModelSelect").querySelector(`option[value="${activeModel.replace(/"/g, '\\"')}"]`)) {
+        const opt = document.createElement("option");
+        opt.value = activeModel;
+        opt.textContent = activeModel;
+        $("wsModelSelect").appendChild(opt);
+        $("wsModelSelect").value = activeModel;
+      }
 
       $("wsEngineStatus").textContent = ready
-        ? `${pLabel} activo · ${activeModel}`
+        ? `${pLabel} activo · ${activeModel}${OR.isServerReady() ? " (global)" : ""}`
         : "RAG Demo Local · Sin API key";
       $("wsOpenRouterBtn").textContent = ready ? `🟢 ${pLabel}` : "⚙️ IA / API";
 
@@ -679,14 +685,25 @@
       pill.classList.toggle("ok", ready);
     }
 
-    $("wsModelSelect").onchange = (e) => {
+    $("wsModelSelect").onchange = async (e) => {
       const provider = OR.getActiveProvider();
+      const nextModel = e.target.value;
       const patch = provider === "gemini"
-        ? { geminiModel: e.target.value, customModel: "", userPickedModel: true }
-        : { claudeModel: e.target.value, customModel: "", userPickedModel: true };
+        ? { geminiModel: nextModel, customModel: "", userPickedModel: true }
+        : { claudeModel: nextModel, customModel: "", userPickedModel: true };
       OR.saveConfig(patch);
+
+      if (OR.isServerReady()) {
+        try {
+          await OR.pushGlobalConfig({ provider, model: nextModel });
+          showToast(`Modelo global actualizado (Admin + Público): ${nextModel}`);
+        } catch (err) {
+          showToast(`No se pudo guardar globalmente: ${err.message}`);
+        }
+      } else {
+        showToast(`Modelo seleccionado: ${nextModel}`);
+      }
       syncStatus();
-      showToast(`Modelo seleccionado: ${e.target.value}`);
     };
 
     $("orProviderSelect").onchange = (e) => {
@@ -755,33 +772,45 @@
       }
     };
 
-    $("wsOrForm").onsubmit = (e) => {
+    $("wsOrForm").onsubmit = async (e) => {
       e.preventDefault();
       const provider = $("orProviderSelect").value === "gemini" ? "gemini" : "claude";
       const keyVal = $("orApiKeyInput").value.trim();
-      const modelVal = $("orModelInput").value;
+      const customVal = $("orCustomModelInput").value.trim();
+      const modelVal = customVal || $("orModelInput").value;
       const patch = {
         provider,
         enabled: $("orEnabledCheck").checked,
-        customModel: $("orCustomModelInput").value.trim(),
+        customModel: customVal,
         userPickedModel: true,
         temperature: Math.min(1, Math.max(0, Number($("orTempInput").value) || 0.2))
       };
       if (provider === "gemini") {
         patch.geminiApiKey = keyVal;
-        patch.geminiModel = modelVal;
+        patch.geminiModel = $("orModelInput").value;
       } else {
         patch.claudeApiKey = keyVal;
-        patch.claudeModel = modelVal;
+        patch.claudeModel = $("orModelInput").value;
       }
       OR.saveConfig(patch);
+
+      if (OR.isServerReady()) {
+        try {
+          await OR.pushGlobalConfig({ provider, model: modelVal });
+          showToast(`Modelo global actualizado (Admin + Público): ${provider} · ${modelVal}`);
+        } catch (err) {
+          showToast(`Guardado local; error global: ${err.message}`);
+        }
+      } else {
+        showToast(
+          OR.isReady()
+            ? `${OR.getActiveProviderLabel()} activado (${OR.getActiveModel()})`
+            : "Configuración guardada (modo demo local)"
+        );
+      }
+
       syncStatus();
       $("wsOrModalBg").classList.remove("open");
-      showToast(
-        OR.isReady()
-          ? `${OR.getActiveProviderLabel()} activado (${OR.getActiveModel()})`
-          : "Configuración guardada (modo demo local)"
-      );
     };
 
     syncStatus();

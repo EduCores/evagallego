@@ -107,19 +107,44 @@ window.EG_AI = (function () {
     return { ...serverStatus };
   }
 
-  function getActiveProvider(cfg) {
-    const c = cfg || getConfig();
-    if (c.provider === "claude" || c.provider === "gemini") {
-      if (isServerReady()) {
-        if (c.provider === "claude" && !serverStatus.hasClaude && serverStatus.hasGemini) return "gemini";
-        if (c.provider === "gemini" && !serverStatus.hasGemini && serverStatus.hasClaude) return "claude";
+  async function pushGlobalConfig({ provider, model }) {
+    if (!isServerReady()) return null;
+    try {
+      const res = await fetch("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider, model })
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        let msg = `HTTP ${res.status}`;
+        try {
+          const parsed = JSON.parse(txt);
+          if (parsed.error) msg = parsed.error;
+        } catch (_) {}
+        throw new Error(msg);
       }
-      return c.provider;
+      const data = await res.json();
+      serverStatus = { checked: true, ...data };
+      window.dispatchEvent(new CustomEvent("eg:ai-changed", { detail: { serverStatus } }));
+      if (syncChannel) {
+        try {
+          syncChannel.postMessage({ serverStatus });
+        } catch (_) {}
+      }
+      return data;
+    } catch (err) {
+      throw err;
     }
+  }
+
+  function getActiveProvider(cfg) {
+    // En Netlify, el proveedor global guardado por Admin manda siempre para todos
     if (isServerReady() && (serverStatus.provider === "claude" || serverStatus.provider === "gemini")) {
       return serverStatus.provider;
     }
-    return "claude";
+    const c = cfg || getConfig();
+    return c.provider === "gemini" ? "gemini" : "claude";
   }
 
   function getActiveProviderLabel(cfg) {
@@ -131,12 +156,13 @@ window.EG_AI = (function () {
   }
 
   function getActiveModel(cfg) {
+    // En Netlify, el modelo global guardado por Admin manda siempre para todos
+    if (isServerReady() && serverStatus.model) {
+      return serverStatus.model;
+    }
     const c = cfg || getConfig();
     if ((c.customModel || "").trim()) return c.customModel.trim();
     const prov = getActiveProvider(c);
-    if (isServerReady() && prov === serverStatus.provider && serverStatus.model && !c.userPickedModel) {
-      return serverStatus.model;
-    }
     return prov === "gemini"
       ? c.geminiModel || DEFAULT_CONFIG.geminiModel
       : c.claudeModel || DEFAULT_CONFIG.claudeModel;
@@ -491,6 +517,7 @@ ${sourcesBlock || "Sin extractos previos."}`;
     GEMINI_MODELS,
     getConfig,
     saveConfig,
+    pushGlobalConfig,
     checkServerStatus,
     isServerReady,
     getServerStatus,

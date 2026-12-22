@@ -538,12 +538,16 @@
           : `<strong>Asistente Público</strong> · Normativa chilena vigente`;
       }
     };
+    const refreshGlobal = () => {
+      if (OR && OR.checkServerStatus) OR.checkServerStatus().then(syncEngineLabel);
+      else syncEngineLabel();
+    };
     syncEngineLabel();
     window.addEventListener("storage", syncEngineLabel);
     window.addEventListener("eg:ai-changed", syncEngineLabel);
-    window.addEventListener("focus", syncEngineLabel);
+    window.addEventListener("focus", refreshGlobal);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncEngineLabel();
+      if (!document.hidden) refreshGlobal();
     });
 
     $("cartBtn").onclick = openCart;
