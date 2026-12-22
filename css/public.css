@@ -909,29 +909,50 @@ body.public-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  align-items: start;
 }
 
 .faq-item {
   border: 1px solid var(--line-subtle);
   border-radius: var(--r-md);
   background: var(--bg-surface);
-  padding: 16px 18px;
+  overflow: hidden;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.faq-item:hover {
+  border-color: var(--line-strong);
+}
+
+.faq-item[open] {
+  border-color: var(--line-gold);
 }
 
 .faq-item summary {
   cursor: pointer;
+  padding: 16px 18px;
   font-weight: 600;
+  line-height: 1.38;
   color: var(--ink-primary);
   list-style: none;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 14px;
+  user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
 }
 
 .faq-item summary::after {
   content: "+";
   color: var(--gold);
   font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.18s var(--ease);
 }
 
 .faq-item[open] summary::after {
@@ -939,8 +960,10 @@ body.public-body {
 }
 
 .faq-item p {
-  margin: 10px 0 0;
+  margin: 0;
+  padding: 0 18px 16px;
   font-size: 14px;
+  line-height: 1.6;
   color: var(--ink-secondary);
 }
 
