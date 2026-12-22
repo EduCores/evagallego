@@ -354,9 +354,12 @@
       })
         .then((res) => {
           const pLabel = res.providerLabel || OR.getActiveProviderLabel();
+          const switchNote = res.switchedFrom
+            ? ` · <em>cambio automático desde ${escapeHtml(res.switchedFrom)} por saturación</em>`
+            : "";
           const finalHtml =
             renderMarkdownLite(res.text, citations.length) +
-            `<p class="ai-meta-note">Modelo: <strong>${escapeHtml(res.model)}</strong> (${escapeHtml(pLabel)}) · Modo: <strong>${escapeHtml(state.mode)}</strong> · ${citations.length} fuentes RAG.</p>`;
+            `<p class="ai-meta-note">Modelo: <strong>${escapeHtml(res.model)}</strong> (${escapeHtml(pLabel)})${switchNote} · Modo: <strong>${escapeHtml(state.mode)}</strong> · ${citations.length} fuentes RAG.</p>`;
           conv.messages.push({
             role: "assistant",
             html: finalHtml,
@@ -653,9 +656,12 @@
       $("orApiKeyInput").placeholder = isGemini ? "AIza..." : "sk-ant-...";
       $("orApiKeyInput").value = isGemini ? cfg.geminiApiKey || "" : cfg.claudeApiKey || "";
       $("orCustomModelInput").placeholder = isGemini
-        ? "Ej: gemini-3.8-flash o gemini-4-neon"
+        ? "Ej: gemini-3.8-flash, gemini-3.5-flash-lite o gemini-helium"
         : "Ej: claude-sonnet-4-6 o claude-opus-4-6";
-      populateModels($("orModelInput"), provider, isGemini ? cfg.geminiModel : cfg.claudeModel);
+      const selectedModel = isGemini
+        ? (OR.isGeminiModelAllowed(cfg.geminiModel) ? cfg.geminiModel : "gemini-3.8-flash")
+        : cfg.claudeModel;
+      populateModels($("orModelInput"), provider, selectedModel);
       $("orTestFeedback").textContent = "";
     }
 
@@ -667,7 +673,11 @@
       const activeModel = OR.getActiveModel(cfg);
 
       populateModels($("wsModelSelect"), provider, activeModel);
-      if (activeModel && !$("wsModelSelect").querySelector(`option[value="${activeModel.replace(/"/g, '\\"')}"]`)) {
+      if (
+        provider !== "gemini" &&
+        activeModel &&
+        !$("wsModelSelect").querySelector(`option[value="${activeModel.replace(/"/g, '\\"')}"]`)
+      ) {
         const opt = document.createElement("option");
         opt.value = activeModel;
         opt.textContent = activeModel;
@@ -715,6 +725,7 @@
       const provider = OR.getActiveProvider(cfg);
       $("orProviderSelect").value = provider;
       $("orEnabledCheck").checked = Boolean(cfg.enabled);
+      $("orAutoFallbackCheck").checked = cfg.autoFallback !== false;
       $("orTempInput").value = String(cfg.temperature ?? 0.2);
       $("orCustomModelInput").value = cfg.customModel || "";
       syncModalFields(provider);
@@ -753,18 +764,8 @@
         fb.style.color = "var(--ok)";
         fb.textContent = `✓ Conectado (${res.label})`;
         if (provider === "gemini" && Array.isArray(res.models) && res.models.length) {
-          const sel = $("orModelInput");
-          const currentVal = sel.value;
-          const existing = new Set([...sel.options].map((o) => o.value));
-          res.models.forEach((id) => {
-            if (!existing.has(id)) {
-              const opt = document.createElement("option");
-              opt.value = id;
-              opt.textContent = `${id} (disponible en tu cuenta)`;
-              sel.appendChild(opt);
-            }
-          });
-          sel.value = currentVal;
+          const allowedCount = res.models.filter((id) => OR.isGeminiModelAllowed(id)).length;
+          fb.textContent = `✓ Conectado (${res.label} · ${allowedCount} permitidos en la app)`;
         }
       } catch (err) {
         fb.style.color = "var(--danger)";
@@ -778,9 +779,16 @@
       const keyVal = $("orApiKeyInput").value.trim();
       const customVal = $("orCustomModelInput").value.trim();
       const modelVal = customVal || $("orModelInput").value;
+      if (provider === "gemini" && !OR.isGeminiModelAllowed(modelVal)) {
+        $("orTestFeedback").style.color = "var(--danger)";
+        $("orTestFeedback").textContent = "Modelo Gemini no permitido. Solo se permiten: Flash, Flash-Lite y Helium.";
+        showToast("Solo modelos Gemini permitidos: Flash, Flash-Lite y Helium.");
+        return;
+      }
       const patch = {
         provider,
         enabled: $("orEnabledCheck").checked,
+        autoFallback: $("orAutoFallbackCheck").checked,
         customModel: customVal,
         userPickedModel: true,
         temperature: Math.min(1, Math.max(0, Number($("orTempInput").value) || 0.2))

@@ -274,6 +274,10 @@
         <input type="checkbox" id="orEnabledCheck">
         <span>Usar IA en vivo (chat streaming + RAG local)</span>
       </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;color:var(--ink-secondary)">
+        <input type="checkbox" id="orAutoFallbackCheck" checked>
+        <span>Cambiar automáticamente de modelo Gemini si está saturado (elige el menos congestionado)</span>
+      </label>
       <div class="ws-field">
         <label for="orApiKeyInput" id="orApiKeyLabel">API Key de Anthropic Claude</label>
         <div style="display:flex;gap:6px">

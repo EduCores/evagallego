@@ -6,6 +6,16 @@ import { getStore } from "@netlify/blobs";
 const STORE_NAME = "eg-ai-settings";
 const CONFIG_KEY = "active-model";
 
+export const ALLOWED_GEMINI_MODELS = new Set([
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-helium"
+]);
+
+export function isGeminiModelAllowed(modelId) {
+  return ALLOWED_GEMINI_MODELS.has(String(modelId || "").trim());
+}
+
 export function getEnvAvailability() {
   const hasClaude = Boolean((process.env.ANTHROPIC_API_KEY || "").trim());
   const hasGemini = Boolean((process.env.GEMINI_API_KEY || "").trim());
@@ -21,11 +31,14 @@ export function getDefaultConfig() {
   if (provider === "claude" && !hasClaude && hasGemini) provider = "gemini";
   if (provider === "gemini" && !hasGemini && hasClaude) provider = "claude";
 
+  const envGeminiModel = String(process.env.GEMINI_MODEL || "").trim();
+  const safeGeminiModel = isGeminiModelAllowed(envGeminiModel) ? envGeminiModel : "gemini-3.8-flash";
+
   const model =
     provider === "claude"
       ? process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6"
       : provider === "gemini"
-        ? process.env.GEMINI_MODEL || "gemini-3.8-flash"
+        ? safeGeminiModel
         : null;
 
   return { provider, model, updatedAt: null, source: "env" };
@@ -52,7 +65,10 @@ export async function readGlobalConfig() {
   if (provider === "claude" && !hasClaude && hasGemini) provider = "gemini";
   if (provider === "gemini" && !hasGemini && hasClaude) provider = "claude";
 
-  const model = String(saved.model || "").trim() || fallback.model;
+  let model = String(saved.model || "").trim() || fallback.model;
+  if (provider === "gemini" && !isGeminiModelAllowed(model)) {
+    model = fallback.provider === "gemini" && isGeminiModelAllowed(fallback.model) ? fallback.model : "gemini-3.8-flash";
+  }
 
   return {
     provider,
@@ -78,6 +94,9 @@ export async function writeGlobalConfig({ provider, model }) {
   const cleanModel = String(model || "").trim().slice(0, 120);
   if (!cleanModel) {
     throw new Error("Falta especificar el ID del modelo.");
+  }
+  if (cleanProvider === "gemini" && !isGeminiModelAllowed(cleanModel)) {
+    throw new Error("Modelo Gemini no permitido. Solo se permiten: gemini-3.8-flash, gemini-3.5-flash-lite y gemini-helium.");
   }
 
   const record = {

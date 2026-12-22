@@ -2,10 +2,84 @@
 // Proxy seguro con streaming SSE para Anthropic Claude API y Google Gemini API.
 // Las API keys viven SOLO en variables de entorno de Netlify.
 
-import { readGlobalConfig } from "./lib/ai-config.mjs";
+import { ALLOWED_GEMINI_MODELS, isGeminiModelAllowed, readGlobalConfig } from "./lib/ai-config.mjs";
 
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
+const GEMINI_ATTEMPT_TIMEOUT_MS = 12000;
+
+// Estado en memoria por instancia para evitar modelos saturados y priorizar los más rápidos.
+const geminiHealth = new Map();
+
+function isSaturationError(status, errText = "") {
+  if ([408, 429, 500, 502, 503, 504].includes(Number(status))) return true;
+  return /overload|saturat|resource_exhausted|unavailable|timeout|rate.?limit|quota|too many requests|capacity/i.test(
+    String(errText || "")
+  );
+}
+
+function getModelHealth(model) {
+  let h = geminiHealth.get(model);
+  if (!h) {
+    h = { avgLatencyMs: null, cooldownUntil: 0, errors: 0, lastErrorStatus: null };
+    geminiHealth.set(model, h);
+  }
+  return h;
+}
+
+function recordGeminiSuccess(model, latencyMs) {
+  const h = getModelHealth(model);
+  h.avgLatencyMs = h.avgLatencyMs == null ? latencyMs : Math.round(h.avgLatencyMs * 0.6 + latencyMs * 0.4);
+  h.errors = 0;
+  h.cooldownUntil = 0;
+  h.lastErrorStatus = null;
+}
+
+function recordGeminiFailure(model, status, saturated) {
+  const h = getModelHealth(model);
+  h.errors += 1;
+  h.lastErrorStatus = status;
+  if (saturated) {
+    const baseMs = Number(status) === 429 ? 60000 : 45000;
+    const backoffMs = Math.min(180000, baseMs * Math.min(h.errors, 3));
+    h.cooldownUntil = Date.now() + backoffMs;
+  }
+}
+
+function rankGeminiModels(preferredModel, autoFallback) {
+  if (!autoFallback) return [preferredModel];
+  const now = Date.now();
+  const pool = [...ALLOWED_GEMINI_MODELS];
+  const healthy = [];
+  const cooling = [];
+
+  pool.forEach((m, idx) => {
+    const h = getModelHealth(m);
+    if (h.cooldownUntil > now) {
+      cooling.push({ model: m, cooldownUntil: h.cooldownUntil, idx });
+    } else {
+      const score =
+        h.avgLatencyMs != null
+          ? h.avgLatencyMs - (m === preferredModel ? 250 : 0)
+          : m === preferredModel
+            ? -1
+            : idx + 1;
+      healthy.push({ model: m, measured: h.avgLatencyMs != null, score, idx });
+    }
+  });
+
+  healthy.sort((a, b) => {
+    // Si ambos tienen latencia medida, elige el más rápido; si no, respeta el preferido primero.
+    if (a.measured && b.measured) return a.score - b.score;
+    if (a.model === preferredModel) return -1;
+    if (b.model === preferredModel) return 1;
+    if (a.measured !== b.measured) return a.measured ? -1 : 1;
+    return a.idx - b.idx;
+  });
+
+  cooling.sort((a, b) => a.cooldownUntil - b.cooldownUntil || a.idx - b.idx);
+  return [...healthy.map((x) => x.model), ...cooling.map((x) => x.model)];
+}
 
 function buildSystemPrompt({ audience, mode, project, citations, attachedFiles }) {
   const sourcesBlock = (Array.isArray(citations) ? citations : [])
@@ -206,38 +280,89 @@ export default async (req) => {
     );
   }
 
-  // Google Gemini API
+  // Google Gemini API con cambio automático al modelo menos congestionado
   const key = process.env.GEMINI_API_KEY.trim();
-  const fallbackGemini = globalCfg.provider === "gemini" && globalCfg.model ? globalCfg.model : process.env.GEMINI_MODEL || "gemini-3.8-flash";
-  const model = String(body.model || fallbackGemini).trim();
-  const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
-
-  let upstream;
-  try {
-    upstream = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": key
-      },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: "user", parts: [{ text: query }] }],
-        generationConfig: { temperature }
-      })
-    });
-  } catch (err) {
-    return jsonError(504, cleanErrorMessage(504, err.message));
+  const fallbackGemini =
+    globalCfg.provider === "gemini" && globalCfg.model && isGeminiModelAllowed(globalCfg.model)
+      ? globalCfg.model
+      : isGeminiModelAllowed(process.env.GEMINI_MODEL)
+        ? process.env.GEMINI_MODEL.trim()
+        : "gemini-3.8-flash";
+  const requestedModel = String(body.model || fallbackGemini).trim();
+  if (!isGeminiModelAllowed(requestedModel)) {
+    return jsonError(400, "Modelo Gemini no permitido. Solo se permiten: gemini-3.8-flash, gemini-3.5-flash-lite y gemini-helium.");
   }
 
-  if (!upstream.ok) {
-    const txt = await upstream.text().catch(() => "");
-    return jsonError(upstream.status, cleanErrorMessage(upstream.status, txt));
+  const autoFallback = body.autoFallback !== false;
+  const candidates = rankGeminiModels(requestedModel, autoFallback);
+  const requestBody = JSON.stringify({
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: "user", parts: [{ text: query }] }],
+    generationConfig: { temperature }
+  });
+
+  let lastStatus = 504;
+  let lastMessage = "Todos los modelos Gemini están temporalmente saturados.";
+
+  for (let i = 0; i < candidates.length; i += 1) {
+    const candidate = candidates[i];
+    const isLast = i === candidates.length - 1;
+    const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(candidate)}:streamGenerateContent?alt=sse`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), GEMINI_ATTEMPT_TIMEOUT_MS);
+    const attemptStart = Date.now();
+
+    let upstream;
+    try {
+      upstream = await fetch(url, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key
+        },
+        body: requestBody
+      });
+    } catch (err) {
+      clearTimeout(timeoutId);
+      const isTimeout = err && err.name === "AbortError";
+      lastStatus = 504;
+      lastMessage = cleanErrorMessage(504, isTimeout ? `Timeout en ${candidate}` : err.message);
+      recordGeminiFailure(candidate, 504, true);
+      if (isLast || !autoFallback) {
+        return jsonError(504, lastMessage);
+      }
+      continue;
+    }
+
+    clearTimeout(timeoutId);
+
+    if (!upstream.ok) {
+      const txt = await upstream.text().catch(() => "");
+      const saturated = isSaturationError(upstream.status, txt);
+      lastStatus = upstream.status;
+      lastMessage = cleanErrorMessage(upstream.status, txt);
+      recordGeminiFailure(candidate, upstream.status, saturated);
+      if (!saturated || isLast || !autoFallback) {
+        return jsonError(upstream.status, lastMessage);
+      }
+      continue;
+    }
+
+    recordGeminiSuccess(candidate, Date.now() - attemptStart);
+
+    return pipeUpstreamSSE(
+      upstream.body,
+      (json) => (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join(""),
+      {
+        model: candidate,
+        provider: "gemini",
+        providerLabel: "Gemini API",
+        switchedFrom: candidate !== requestedModel ? requestedModel : null,
+        attempts: i + 1
+      }
+    );
   }
 
-  return pipeUpstreamSSE(
-    upstream.body,
-    (json) => (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join(""),
-    { model, provider: "gemini", providerLabel: "Gemini API" }
-  );
+  return jsonError(lastStatus, lastMessage);
 };

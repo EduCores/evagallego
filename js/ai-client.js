@@ -19,15 +19,88 @@ window.EG_AI = (function () {
   const GEMINI_MODELS = [
     { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash · Recomendado (rápido + capaz)" },
     { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite · Ultra rápido" },
-    { id: "gemini-helium", label: "Gemini Helium · Ligero general" },
-    { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen · Balanceado" },
-    { id: "gemini-4-neon", label: "Gemini 4 Neon · Razonamiento avanzado" },
-    { id: "gemini-4-carbon", label: "Gemini 4 Carbon · Máxima inteligencia" }
+    { id: "gemini-helium", label: "Gemini Helium · Ligero general" }
   ];
+
+  const ALLOWED_GEMINI_MODEL_IDS = new Set(GEMINI_MODELS.map((m) => m.id));
+  const GEMINI_ATTEMPT_TIMEOUT_MS = 12000;
+  const geminiHealth = new Map();
+
+  function isGeminiModelAllowed(modelId) {
+    return ALLOWED_GEMINI_MODEL_IDS.has(String(modelId || "").trim());
+  }
+
+  function isSaturationError(status, errText = "") {
+    if ([408, 429, 500, 502, 503, 504].includes(Number(status))) return true;
+    return /overload|saturat|resource_exhausted|unavailable|timeout|rate.?limit|quota|too many requests|capacity/i.test(
+      String(errText || "")
+    );
+  }
+
+  function getModelHealth(model) {
+    let h = geminiHealth.get(model);
+    if (!h) {
+      h = { avgLatencyMs: null, cooldownUntil: 0, errors: 0 };
+      geminiHealth.set(model, h);
+    }
+    return h;
+  }
+
+  function recordGeminiSuccess(model, latencyMs) {
+    const h = getModelHealth(model);
+    h.avgLatencyMs = h.avgLatencyMs == null ? latencyMs : Math.round(h.avgLatencyMs * 0.6 + latencyMs * 0.4);
+    h.errors = 0;
+    h.cooldownUntil = 0;
+  }
+
+  function recordGeminiFailure(model, status, saturated) {
+    const h = getModelHealth(model);
+    h.errors += 1;
+    if (saturated) {
+      const baseMs = Number(status) === 429 ? 60000 : 45000;
+      const backoffMs = Math.min(180000, baseMs * Math.min(h.errors, 3));
+      h.cooldownUntil = Date.now() + backoffMs;
+    }
+  }
+
+  function rankGeminiModels(preferredModel, autoFallback) {
+    if (!autoFallback) return [preferredModel];
+    const now = Date.now();
+    const pool = [...ALLOWED_GEMINI_MODEL_IDS];
+    const healthy = [];
+    const cooling = [];
+
+    pool.forEach((m, idx) => {
+      const h = getModelHealth(m);
+      if (h.cooldownUntil > now) {
+        cooling.push({ model: m, cooldownUntil: h.cooldownUntil, idx });
+      } else {
+        const score =
+          h.avgLatencyMs != null
+            ? h.avgLatencyMs - (m === preferredModel ? 250 : 0)
+            : m === preferredModel
+              ? -1
+              : idx + 1;
+        healthy.push({ model: m, measured: h.avgLatencyMs != null, score, idx });
+      }
+    });
+
+    healthy.sort((a, b) => {
+      if (a.measured && b.measured) return a.score - b.score;
+      if (a.model === preferredModel) return -1;
+      if (b.model === preferredModel) return 1;
+      if (a.measured !== b.measured) return a.measured ? -1 : 1;
+      return a.idx - b.idx;
+    });
+
+    cooling.sort((a, b) => a.cooldownUntil - b.cooldownUntil || a.idx - b.idx);
+    return [...healthy.map((x) => x.model), ...cooling.map((x) => x.model)];
+  }
 
   const DEFAULT_CONFIG = {
     provider: "claude", // "claude" | "gemini"
     enabled: false,
+    autoFallback: true,
     claudeApiKey: "",
     geminiApiKey: "",
     claudeModel: "claude-sonnet-4-6",
@@ -158,14 +231,21 @@ window.EG_AI = (function () {
   function getActiveModel(cfg) {
     // En Netlify, el modelo global guardado por Admin manda siempre para todos
     if (isServerReady() && serverStatus.model) {
+      if (getActiveProvider(cfg) === "gemini" && !isGeminiModelAllowed(serverStatus.model)) {
+        return DEFAULT_CONFIG.geminiModel;
+      }
       return serverStatus.model;
     }
     const c = cfg || getConfig();
-    if ((c.customModel || "").trim()) return c.customModel.trim();
     const prov = getActiveProvider(c);
-    return prov === "gemini"
-      ? c.geminiModel || DEFAULT_CONFIG.geminiModel
-      : c.claudeModel || DEFAULT_CONFIG.claudeModel;
+    const custom = (c.customModel || "").trim();
+    if (custom && (prov !== "gemini" || isGeminiModelAllowed(custom))) {
+      return custom;
+    }
+    if (prov === "gemini") {
+      return isGeminiModelAllowed(c.geminiModel) ? c.geminiModel : DEFAULT_CONFIG.geminiModel;
+    }
+    return c.claudeModel || DEFAULT_CONFIG.claudeModel;
   }
 
   function getActiveApiKey(cfg) {
@@ -340,33 +420,79 @@ ${sourcesBlock || "Sin extractos previos."}`;
     return { text: fullText, model, providerLabel: "Claude API" };
   }
 
-  /* Streaming SSE para Google Gemini API directo (local BYOK) */
-  async function streamGemini({ key, model, temperature, systemPrompt, query, onDelta, signal }) {
-    const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
-    const res = await fetch(url, {
-      method: "POST",
-      signal,
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": key
-      },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: "user", parts: [{ text: query }] }],
-        generationConfig: { temperature: Number(temperature) || 0.2 }
-      })
+  /* Streaming SSE para Google Gemini API directo (local BYOK) con cambio automático por saturación */
+  async function streamGemini({ key, model, temperature, systemPrompt, query, autoFallback = true, onDelta, signal }) {
+    const requestedModel = isGeminiModelAllowed(model) ? model : DEFAULT_CONFIG.geminiModel;
+    const candidates = rankGeminiModels(requestedModel, autoFallback);
+    const bodyPayload = JSON.stringify({
+      system_instruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: "user", parts: [{ text: query }] }],
+      generationConfig: { temperature: Number(temperature) || 0.2 }
     });
 
-    if (!res.ok) {
-      const errText = await res.text().catch(() => "");
-      let msg = `Error Gemini (${res.status})`;
+    let res = null;
+    let activeModel = requestedModel;
+    let attempts = 0;
+    let lastError = null;
+
+    for (let i = 0; i < candidates.length; i += 1) {
+      if (signal && signal.aborted) throw new DOMException("Aborted", "AbortError");
+      const candidate = candidates[i];
+      const isLast = i === candidates.length - 1;
+      const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(candidate)}:streamGenerateContent?alt=sse`;
+      const attemptController = new AbortController();
+      const onExternalAbort = () => attemptController.abort();
+      if (signal) signal.addEventListener("abort", onExternalAbort, { once: true });
+      const timeoutId = setTimeout(() => attemptController.abort(), GEMINI_ATTEMPT_TIMEOUT_MS);
+      const attemptStart = Date.now();
+      attempts = i + 1;
+
       try {
-        const parsed = JSON.parse(errText);
-        if (parsed.error && parsed.error.message) msg = parsed.error.message;
-      } catch (_) {
-        if (errText) msg += `: ${errText.slice(0, 160)}`;
+        res = await fetch(url, {
+          method: "POST",
+          signal: attemptController.signal,
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": key
+          },
+          body: bodyPayload
+        });
+      } catch (err) {
+        clearTimeout(timeoutId);
+        if (signal) signal.removeEventListener("abort", onExternalAbort);
+        if (signal && signal.aborted) throw err;
+        recordGeminiFailure(candidate, 504, true);
+        lastError = new Error(`Timeout o error de red en ${candidate}`);
+        if (isLast || !autoFallback) throw lastError;
+        continue;
       }
-      throw new Error(msg);
+
+      clearTimeout(timeoutId);
+      if (signal) signal.removeEventListener("abort", onExternalAbort);
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        let msg = `Error Gemini (${res.status})`;
+        try {
+          const parsed = JSON.parse(errText);
+          if (parsed.error && parsed.error.message) msg = parsed.error.message;
+        } catch (_) {
+          if (errText) msg += `: ${errText.slice(0, 160)}`;
+        }
+        const saturated = isSaturationError(res.status, errText);
+        recordGeminiFailure(candidate, res.status, saturated);
+        lastError = new Error(msg);
+        if (!saturated || isLast || !autoFallback) throw lastError;
+        continue;
+      }
+
+      recordGeminiSuccess(candidate, Date.now() - attemptStart);
+      activeModel = candidate;
+      break;
+    }
+
+    if (!res || !res.ok) {
+      throw lastError || new Error("Todos los modelos Gemini están saturados.");
     }
 
     const reader = res.body.getReader();
@@ -398,11 +524,17 @@ ${sourcesBlock || "Sin extractos previos."}`;
       }
     }
 
-    return { text: fullText, model, providerLabel: "Gemini API" };
+    return {
+      text: fullText,
+      model: activeModel,
+      providerLabel: "Gemini API",
+      switchedFrom: activeModel !== requestedModel ? requestedModel : null,
+      attempts
+    };
   }
 
   /* Streaming vía Netlify Function segura (/api/chat) */
-  async function streamServerProxy({ provider, model, temperature, query, citations, audience, mode, project, attachedFiles, onDelta, signal }) {
+  async function streamServerProxy({ provider, model, temperature, autoFallback = true, query, citations, audience, mode, project, attachedFiles, onDelta, signal }) {
     const res = await fetch("/api/chat", {
       method: "POST",
       signal,
@@ -411,6 +543,7 @@ ${sourcesBlock || "Sin extractos previos."}`;
         provider,
         model,
         temperature: Number(temperature) || 0.2,
+        autoFallback,
         query,
         citations,
         audience,
@@ -463,7 +596,9 @@ ${sourcesBlock || "Sin extractos previos."}`;
           if (json.done) {
             finalMeta = {
               model: json.model || finalMeta.model,
-              providerLabel: json.providerLabel || finalMeta.providerLabel
+              providerLabel: json.providerLabel || finalMeta.providerLabel,
+              switchedFrom: json.switchedFrom || null,
+              attempts: json.attempts || 1
             };
           }
         } catch (err) {
@@ -486,6 +621,7 @@ ${sourcesBlock || "Sin extractos previos."}`;
         provider,
         model,
         temperature: cfg.temperature,
+        autoFallback: cfg.autoFallback !== false,
         query,
         citations,
         audience,
@@ -505,7 +641,16 @@ ${sourcesBlock || "Sin extractos previos."}`;
     const systemPrompt = buildSystemPrompt({ audience, mode, project, citations, attachedFiles });
 
     if (provider === "gemini") {
-      return streamGemini({ key, model, temperature: cfg.temperature, systemPrompt, query, onDelta, signal });
+      return streamGemini({
+        key,
+        model,
+        temperature: cfg.temperature,
+        systemPrompt,
+        query,
+        autoFallback: cfg.autoFallback !== false,
+        onDelta,
+        signal
+      });
     }
     return streamClaude({ key, model, temperature: cfg.temperature, mode, systemPrompt, query, onDelta, signal });
   }
@@ -515,6 +660,7 @@ ${sourcesBlock || "Sin extractos previos."}`;
   return {
     CLAUDE_MODELS,
     GEMINI_MODELS,
+    isGeminiModelAllowed,
     getConfig,
     saveConfig,
     pushGlobalConfig,

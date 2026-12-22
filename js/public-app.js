@@ -137,9 +137,12 @@
           .then((res) => {
             lastCitations = citations;
             const pLabel = res.providerLabel || OR.getActiveProviderLabel();
+            const switchNote = res.switchedFrom
+              ? ` · <em>auto desde ${escapeHtml(res.switchedFrom)}</em>`
+              : "";
             loadingEl.innerHTML = `
               <div class="pub-bubble">${renderMarkdownLite(res.text, citations.length)}
-                <p style="margin-top:10px;font-size:11.5px;color:var(--ink-muted)">Respondido con <strong>${escapeHtml(pLabel)}</strong> · <code>${escapeHtml(res.model)}</code></p>
+                <p style="margin-top:10px;font-size:11.5px;color:var(--ink-muted)">Respondido con <strong>${escapeHtml(pLabel)}</strong> · <code>${escapeHtml(res.model)}</code>${switchNote}</p>
                 <div class="ai-cta-box">
                   <span>¿Necesitas revisar tu caso concreto o presentar un escrito?</span>
                   <div class="ai-cta-actions">
