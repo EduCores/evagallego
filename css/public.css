@@ -1,0 +1,1037 @@
+/* ==========================================================================
+   Eva Gallegos Abogados · Versión Pública (Layout Radicalmente Mejorado)
+   Orden: Topbar -> Prompteador IA -> Biblioteca Legal -> hero2 -> Estudio
+   ========================================================================== */
+
+body.public-body {
+  background: var(--bg-page-glow);
+}
+
+/* ---------- Header ---------- */
+.pub-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.pub-header-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 68px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+.brand-mark b {
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.brand-mark i {
+  width: 1px;
+  height: 18px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+.brand-mark span {
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+
+.pub-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.pub-nav a {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  transition: color 0.16s;
+}
+
+.pub-nav a:hover {
+  color: var(--ink-primary);
+}
+
+.pub-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--ink-on-gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ---------- SECCIÓN 1: Prompteador Público (Clean-Room) ---------- */
+.agent-stage {
+  padding: 46px 0 38px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.agent-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 28px;
+}
+
+.agent-head h1 {
+  margin: 14px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 4.6vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.agent-head h1 em {
+  font-style: normal;
+  color: var(--gold-bright);
+}
+
+.agent-head p {
+  margin: 0 auto;
+  max-width: 620px;
+  color: var(--ink-secondary);
+  font-size: 16px;
+}
+
+.prompt-shell {
+  max-width: 940px;
+  margin: 0 auto;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-gold);
+  background: var(--bg-shell);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(200, 169, 106, 0.08) inset;
+  overflow: hidden;
+}
+
+.prompt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--bg-topbar);
+  flex-wrap: wrap;
+}
+
+.prompt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 4px rgba(94, 192, 149, 0.18);
+}
+
+.prompt-feed {
+  max-height: 440px;
+  min-height: 210px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pub-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 88%;
+}
+
+.pub-msg.user {
+  align-self: flex-end;
+}
+
+.pub-msg.assistant {
+  align-self: flex-start;
+  max-width: 96%;
+}
+
+.pub-bubble {
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.pub-msg.user .pub-bubble {
+  background: linear-gradient(135deg, rgba(200, 169, 106, 0.22), rgba(200, 169, 106, 0.1));
+  border: 1px solid var(--line-gold);
+  color: var(--ink-primary);
+  border-bottom-right-radius: 4px;
+}
+
+.pub-msg.assistant .pub-bubble {
+  background: var(--bg-assistant-bubble);
+  border: 1px solid var(--line-subtle);
+  color: var(--ink-primary);
+  border-bottom-left-radius: 4px;
+}
+
+.pub-bubble h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  color: var(--gold-bright);
+}
+
+.pub-bubble p {
+  margin: 0 0 9px;
+}
+
+.pub-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.pub-bubble ul {
+  margin: 6px 0 10px;
+  padding-left: 18px;
+}
+
+.pub-bubble li {
+  margin-bottom: 6px;
+}
+
+.ai-cta-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-gold);
+  background: rgba(200, 169, 106, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.ai-cta-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cite-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cite-card-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-subtle);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  transition: border-color 0.16s, color 0.16s;
+}
+
+.cite-card-mini:hover {
+  border-color: var(--gold);
+  color: var(--ink-primary);
+}
+
+.prompt-composer {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line-subtle);
+  background: var(--bg-composer);
+}
+
+.composer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.file-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.file-tag button {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  padding: 0 2px;
+  font-size: 14px;
+}
+
+.composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  background: var(--bg-navy);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  transition: border-color 0.18s;
+}
+
+.composer-row:focus-within {
+  border-color: var(--gold);
+}
+
+.composer-row textarea {
+  flex: 1;
+  min-height: 44px;
+  max-height: 150px;
+  resize: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 8px 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.composer-row textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.q-chip {
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.q-chip:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: var(--gold-soft);
+}
+
+.composer-disclaimer {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* ---------- SECCIÓN 2: Biblioteca Legal (de PG-Panel-Abogado_1.html) ---------- */
+.library-section {
+  padding: 56px 0 64px;
+  background: var(--bg-lib-section);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.section-head p {
+  margin: 0;
+  max-width: 480px;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+.leychile-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.leychile-search input {
+  flex: 1;
+  min-width: 240px;
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 14.5px;
+}
+
+.leychile-search input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.leychile-result {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-gold);
+  background: var(--gold-soft);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.leychile-result a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lib-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.lib-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.lib-card small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.lib-card h3 {
+  margin: 4px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lib-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.lib-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.lib-link {
+  font-size: 12px;
+  color: var(--ink-muted);
+  transition: color 0.15s;
+}
+
+.lib-link:hover {
+  color: var(--gold-bright);
+}
+
+/* ---------- SECCIÓN 3: hero2 (#inicio) — Debajo del Agente y Biblioteca ---------- */
+.hero2 {
+  position: relative;
+  overflow: hidden;
+  padding: 78px 0;
+  border-bottom: 1px solid var(--line-subtle);
+  background:
+    var(--hero2-bg),
+    url("../assets/palacio-justicia.jpg") center / cover no-repeat;
+}
+
+.hero2-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 470px);
+  gap: 48px;
+  align-items: start;
+}
+
+.hero2 h2.hero2-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(36px, 4.8vw, 62px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.hero2 .lead {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.45;
+  max-width: 28em;
+  margin: 20px 0 0;
+  color: var(--ink-primary);
+}
+
+.hero2 .promise {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.hero2 .promise li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-subtle);
+  background: var(--promise-bg);
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+.hero2 .promise li::before {
+  content: "✓";
+  color: var(--gold-bright);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.hero2 .promise b {
+  color: var(--ink-primary);
+}
+
+/* Cotizador Judicial en hero2 */
+.cotizador-card {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-gold);
+  background: var(--cot-card-bg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.cot-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-topbar);
+}
+
+.cot-head strong {
+  font-family: var(--font-serif);
+  font-size: 17px;
+}
+
+.cot-body {
+  padding: 18px 20px 20px;
+}
+
+.cot-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cot-opt {
+  text-align: left;
+  padding: 13px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.16s, background 0.16s, transform 0.15s;
+}
+
+.cot-opt:hover {
+  border-color: var(--gold);
+  background: var(--bg-elevated);
+  transform: translateY(-1px);
+}
+
+.cot-opt b {
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.cot-opt small {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.cot-opt em {
+  margin-top: 4px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--gold-bright);
+}
+
+.cot-step-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cot-summary {
+  padding: 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-gold);
+  background: var(--gold-soft);
+}
+
+.cot-summary .price-big {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--gold-bright);
+}
+
+.cot-fine {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Trust Strip & Palacio ---------- */
+.trust-strip {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--bg-navy);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.trust-item {
+  padding: 14px 16px;
+  border-left: 2px solid var(--gold);
+  background: var(--bg-subtle);
+}
+
+.trust-item small {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.trust-item strong {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+
+/* ---------- Secciones generales del Estudio ---------- */
+.pub-section {
+  padding: 68px 0;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+/* Equipo */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.lawyer-card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 20px;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  align-items: center;
+}
+
+.lawyer-card img {
+  width: 160px;
+  height: 196px;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-gold);
+}
+
+.lawyer-card h3 {
+  margin: 6px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+}
+
+.lawyer-card p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* Ofertas / Packs */
+.packs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pack-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+}
+
+.pack-card.featured {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(200, 169, 106, 0.13) 0%, var(--bg-surface) 55%);
+  box-shadow: var(--shadow-md);
+}
+
+.pack-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.pack-price strong {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+
+.pack-price s {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.pack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.pack-list li::before {
+  content: "• ";
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Tarifario + Resumen */
+.tariff-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.tariff-list {
+  display: grid;
+  gap: 10px;
+}
+
+.tariff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s;
+}
+
+.tariff-row:hover {
+  border-color: var(--line-gold);
+}
+
+.tariff-row.selected {
+  border-color: var(--gold);
+  background: rgba(200, 169, 106, 0.1);
+}
+
+.tariff-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tariff-row-left input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.tariff-summary {
+  position: sticky;
+  top: 86px;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-gold);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tariff-total {
+  font-family: var(--font-display);
+  font-size: 34px;
+  color: var(--gold-bright);
+}
+
+/* FAQ */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.faq-item {
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  padding: 16px 18px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-primary);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* Footer */
+.pub-footer {
+  padding: 44px 0;
+  background: var(--bg-footer);
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+
+.pub-footer-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Drawers / Modals */
+.eg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--backdrop-bg);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.eg-backdrop.open {
+  display: flex;
+}
+
+.eg-modal {
+  width: min(620px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-gold);
+  background: var(--bg-navy);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  z-index: 95;
+  background: var(--bg-navy);
+  border-left: 1px solid var(--line-gold);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform 0.25s var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+.cart-drawer-head,
+.cart-drawer-foot {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.cart-drawer-foot {
+  border-bottom: none;
+  border-top: 1px solid var(--line-subtle);
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.cart-drawer-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero2-in { grid-template-columns: 1fr; }
+  .packs-grid { grid-template-columns: 1fr; }
+  .tariff-layout { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .pub-nav { display: none; }
+  .lib-grid { grid-template-columns: 1fr; }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-grid { grid-template-columns: 1fr; }
+  .cot-options { grid-template-columns: 1fr; }
+  .lawyer-card { grid-template-columns: 1fr; }
+  .lawyer-card img { width: 100%; height: 220px; }
+}

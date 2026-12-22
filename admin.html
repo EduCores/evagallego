@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace Legal IA (Admin) · Eva Gallegos Abogados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="admin-body">
+  <div class="ws-app" id="wsApp">
+    <!-- ================================================================
+         SIDEBAR IZQUIERDO: Módulos + Proyectos/Causas + Historial
+         ================================================================ -->
+    <aside class="ws-sidebar" id="wsSidebar" aria-label="Menú del workspace">
+      <div class="ws-brand">
+        <a class="brand-mark" href="admin.html" style="font-size:13.5px">
+          <b>Eva</b><i></i><span>Gallegos</span>
+        </a>
+        <span class="eg-pill" style="font-size:10px">Admin</span>
+      </div>
+
+      <div class="ws-side-scroll">
+        <button type="button" class="eg-btn primary" id="wsNewChatBtn">+ Nueva consulta</button>
+
+        <nav class="ws-nav-group" aria-label="Herramientas jurídicas">
+          <div class="ws-group-title"><span>Herramientas</span></div>
+          <button type="button" class="ws-nav-item active" data-ws-view="chat"><span>⚡ Chat Legal IA</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="jurisprudencia"><span>⚖️ Jurisprudencia & Normas</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="documentos"><span>📄 Analizar Documentos</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="redactor"><span>✍️ Redactor de Escritos</span></button>
+          <button type="button" class="ws-nav-item" data-ws-view="biblioteca"><span>📚 Biblioteca Legal</span></button>
+        </nav>
+
+        <div class="ws-nav-group">
+          <div class="ws-group-title">
+            <span>Proyectos / Causas</span>
+            <button type="button" class="eg-btn xs" id="wsNewProjectBtn" style="padding:2px 7px">+</button>
+          </div>
+          <div id="wsProjectList"></div>
+        </div>
+
+        <div class="ws-nav-group">
+          <div class="ws-group-title"><span>Historial</span></div>
+          <input class="ws-search-input" id="wsHistorySearch" type="search" placeholder="Buscar conversación…">
+          <div id="wsHistoryList" style="display:flex;flex-direction:column;gap:3px;margin-top:6px"></div>
+        </div>
+      </div>
+
+      <div class="ws-side-foot">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-secondary)">
+          <span id="wsQuotaText">34 / 150 consultas</span>
+          <span style="color:var(--gold-bright)">Plan Estudio</span>
+        </div>
+        <div class="quota-bar"><div class="quota-fill" id="wsQuotaFill"></div></div>
+        <div style="font-size:11px;color:var(--ink-muted)" id="wsEngineStatus">RAG Demo Local · Sin API key</div>
+        <a class="eg-btn xs" href="index.html">← Ver sitio público (Clientes)</a>
+      </div>
+    </aside>
+
+    <!-- ================================================================
+         ÁREA CENTRAL: Topbar + Vistas del Workspace
+         ================================================================ -->
+    <main class="ws-main">
+      <header class="ws-topbar">
+        <div class="ws-top-left">
+          <button type="button" class="eg-btn xs mobile-only" id="wsMobileMenuBtn">☰</button>
+          <strong id="wsTopTitle" style="font-family:var(--font-serif);font-size:16.5px">Chat Legal IA</strong>
+        </div>
+
+        <div class="ws-top-right">
+          <select class="ws-select" id="wsModelSelect" aria-label="Modelo OpenRouter" title="Modelo activo"></select>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsOpenRouterBtn">⚙️ OpenRouter</button>
+          <select class="ws-select" id="wsProjectSelect" aria-label="Proyecto activo"></select>
+          <button type="button" class="eg-btn xs theme-toggle" data-theme-toggle aria-label="Cambiar tema">☀️ <span>Claro</span></button>
+          <button type="button" class="eg-btn xs" id="wsExportChatBtn">Exportar .doc</button>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleInspectorBtn">Fuentes / Proyecto</button>
+        </div>
+      </header>
+
+      <!-- VISTA 1: CHAT LEGAL IA COMPLETO -->
+      <section class="ws-view" id="view-chat">
+        <div class="ws-context-bar">
+          <span id="wsContextProject">Proyecto activo</span>
+          <div class="ws-sources-pills">
+            <span class="ws-source-pill">BCN LeyChile</span>
+            <span class="ws-source-pill">Poder Judicial</span>
+            <span class="ws-source-pill">Contraloría</span>
+            <span class="ws-source-pill">DT</span>
+            <span class="ws-source-pill">SII</span>
+          </div>
+        </div>
+
+        <div class="ws-chat-feed" id="wsChatFeed" aria-live="polite"></div>
+
+        <div class="ws-composer-wrap">
+          <div class="ws-composer" id="wsComposerBox">
+            <div class="composer-files" id="wsPendingFiles"></div>
+            <textarea id="wsPromptInput" placeholder="Consulta normativa, jurisprudencia, analiza un contrato o pide redactar un escrito... (Arrastra PDFs aquí)"></textarea>
+            <div class="ws-composer-bar">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <label class="eg-btn xs" for="wsFileInput">📎 Adjuntar (hasta 10)</label>
+                <input id="wsFileInput" type="file" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png" hidden>
+                <div class="ws-mode-tabs" role="tablist" aria-label="Modo de análisis">
+                  <button type="button" class="ws-mode-btn" data-ai-mode="rapido">Rápido</button>
+                  <button type="button" class="ws-mode-btn active" data-ai-mode="profundo">Profundo</button>
+                  <button type="button" class="ws-mode-btn" data-ai-mode="redaccion">Redacción</button>
+                </div>
+              </div>
+              <button type="button" class="eg-btn primary sm" id="wsSendBtn">Enviar ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: JURISPRUDENCIA & NORMATIVA -->
+      <section class="ws-view" id="view-jurisprudencia" hidden>
+        <div class="ws-module-scroll">
+          <div class="ws-module-wrap">
+            <div class="ws-card">
+              <span class="eg-eyebrow">Búsqueda semántica</span>
+              <h2 style="margin:6px 0 12px;font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em">Jurisprudencia y normativa chilena</h2>
+              <form id="jurisForm" style="display:flex;gap:10px;flex-wrap:wrap">
+                <input id="jurisQuery" class="ws-search-input" style="flex:1;min-width:220px;padding:11px 14px" placeholder="Ej: despido art. 161, Ley 21.461 arriendo, excepciones juicio ejecutivo...">
+                <button type="submit" class="eg-btn primary">Buscar</button>
+              </form>
+            </div>
+            <div class="ws-grid-2" id="jurisResults"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: ANALIZADOR DE DOCUMENTOS & CONTRATOS -->
+      <section class="ws-view" id="view-documentos" hidden>
+        <div class="ws-module-scroll">
+          <div class="ws-module-wrap">
+            <div class="ws-card">
+              <span class="eg-eyebrow">Revisión asistida + OCR</span>
+              <h2 style="margin:6px 0 8px;font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em">Análisis de contratos, demandas y expedientes</h2>
+              <p style="margin:0 0 16px;color:var(--ink-secondary)">Sube uno o más documentos (PDF, DOCX o imágenes). El agente detectará cláusulas de riesgo, plazos procesales y normas chilenas aplicables.</p>
+              <label class="ws-dropzone" for="docDropInput">
+                <strong style="font-size:16px;color:var(--gold-bright)">Haz clic o arrastra documentos legales aquí</strong>
+                <div style="margin-top:6px;font-size:13px;color:var(--ink-secondary)">Soporta PDF nativos, escaneados (OCR), DOCX y TXT</div>
+              </label>
+              <input id="docDropInput" type="file" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png" hidden>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 4: REDACTOR DE ESCRITOS -->
+      <section class="ws-view" id="view-redactor" hidden>
+        <div class="ws-module-scroll">
+          <div class="ws-module-wrap">
+            <form class="ws-card" id="draftForm" style="display:flex;flex-direction:column;gap:14px">
+              <span class="eg-eyebrow">Redacción jurídica estructurada</span>
+              <h2 style="margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em">Generar borrador de escrito judicial</h2>
+              <div class="ws-grid-2">
+                <div class="ws-field">
+                  <label for="draftType">Tipo de escrito</label>
+                  <select id="draftType">
+                    <option>Demanda de despido injustificado y nulidad (art. 161 / 162 CT)</option>
+                    <option>Demanda monitoria de término de arriendo (Ley 21.461)</option>
+                    <option>Demanda ejecutiva de cobro de facturas / pagaré</option>
+                    <option>Contestación de demanda civil</option>
+                    <option>Recurso de protección (art. 20 CPR)</option>
+                    <option>Contrato de prestación de servicios B2B</option>
+                  </select>
+                </div>
+                <div class="ws-field">
+                  <label for="draftCourt">Tribunal / Destinatario</label>
+                  <input id="draftCourt" placeholder="Ej: 2° Juzgado de Letras del Trabajo de Santiago">
+                </div>
+              </div>
+              <div class="ws-field">
+                <label for="draftFacts">Hechos clave, montos y peticiones concretas</label>
+                <textarea id="draftFacts" rows="5" placeholder="Resume los hechos, fechas de notificación/despido, documentos disponibles y lo que necesitas pedir..."></textarea>
+              </div>
+              <div>
+                <button type="submit" class="eg-btn primary">Generar borrador en Chat IA ↗</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 5: BIBLIOTECA LEGAL OFICIAL -->
+      <section class="ws-view" id="view-biblioteca" hidden>
+        <div class="ws-module-scroll">
+          <div class="ws-module-wrap">
+            <div>
+              <span class="eg-eyebrow">Fuentes públicas oficiales</span>
+              <h2 style="margin:6px 0 0;font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em">Biblioteca legal</h2>
+            </div>
+            <div class="ws-grid-3" id="adminLibGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         INSPECTOR DERECHO: Fuentes Verificables + Proyecto/Archivos
+         ================================================================ -->
+    <aside class="ws-inspector" id="wsInspector" aria-label="Panel de fuentes y proyecto">
+      <div class="ws-insp-tabs">
+        <button type="button" class="ws-insp-tab active" data-insp-tab="sources">Fuentes verificables</button>
+        <button type="button" class="ws-insp-tab" data-insp-tab="project">Proyecto y archivos</button>
+      </div>
+      <div class="ws-insp-body" id="wsInspectorBody"></div>
+    </aside>
+  </div>
+
+  <!-- Modal Nuevo Proyecto -->
+  <div class="ws-modal-bg" id="wsProjModalBg" role="dialog" aria-modal="true" aria-labelledby="wsProjModalTitle">
+    <form class="ws-modal" id="wsProjForm">
+      <h3 id="wsProjModalTitle" style="margin:0;font-family:var(--font-serif);font-size:20px">Nuevo proyecto / causa</h3>
+      <div class="ws-field">
+        <label for="newProjName">Nombre del proyecto</label>
+        <input id="newProjName" required placeholder="Ej: Causa RIT O-912-2026 · Tutela Laboral">
+      </div>
+      <div class="ws-grid-2">
+        <div class="ws-field">
+          <label for="newProjArea">Área</label>
+          <select id="newProjArea">
+            <option>Laboral</option>
+            <option>Civil / Cobranza</option>
+            <option>Familia</option>
+            <option>Societario / Comercial</option>
+            <option>Penal</option>
+          </select>
+        </div>
+        <div class="ws-field">
+          <label for="newProjRit">RIT / ROL (opcional)</label>
+          <input id="newProjRit" placeholder="Ej: C-4821-2026">
+        </div>
+      </div>
+      <div class="ws-field">
+        <label for="newProjCourt">Tribunal</label>
+        <input id="newProjCourt" placeholder="Ej: 14° Juzgado Civil de Santiago">
+      </div>
+      <div class="ws-field">
+        <label for="newProjInstr">Instrucciones del caso para la IA</label>
+        <textarea id="newProjInstr" rows="3" placeholder="Criterios estratégicos o enfoque que debe mantener el agente en este proyecto..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="eg-btn sm" id="wsProjCancelBtn">Cancelar</button>
+        <button type="submit" class="eg-btn sm primary">Crear proyecto</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Configuración IA (OpenRouter / Google Gemini) -->
+  <div class="ws-modal-bg" id="wsOrModalBg" role="dialog" aria-modal="true" aria-labelledby="wsOrModalTitle">
+    <form class="ws-modal" id="wsOrForm">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h3 id="wsOrModalTitle" style="margin:0;font-family:var(--font-serif);font-size:20px">Configuración IA (API)</h3>
+        <span class="eg-pill" id="wsOrStatusPill">Demo local</span>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--ink-secondary);line-height:1.5">
+        <strong>Solo pruebas locales:</strong> las claves se guardan únicamente en el <code>localStorage</code> de tu navegador (no en el código). En producción muévelas a <code>/api/chat</code>.
+      </p>
+      <div class="ws-field">
+        <label for="orProviderSelect">Proveedor de IA</label>
+        <select id="orProviderSelect">
+          <option value="gemini">Google Gemini (API directa · AI Studio)</option>
+          <option value="openrouter">OpenRouter (multimodelo + :free)</option>
+        </select>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
+        <input type="checkbox" id="orEnabledCheck">
+        <span>Usar IA en vivo (chat streaming + RAG local)</span>
+      </label>
+      <div class="ws-field">
+        <label for="orApiKeyInput" id="orApiKeyLabel">API Key de Google Gemini</label>
+        <div style="display:flex;gap:6px">
+          <input id="orApiKeyInput" type="password" autocomplete="off" placeholder="AIza..." style="flex:1">
+          <button type="button" class="eg-btn xs" id="orToggleKeyBtn">Ver</button>
+        </div>
+      </div>
+      <div class="ws-grid-2">
+        <div class="ws-field">
+          <label for="orModelInput">Modelo por defecto</label>
+          <select id="orModelInput"></select>
+        </div>
+        <div class="ws-field">
+          <label for="orTempInput">Temperatura (0.0 – 1.0)</label>
+          <input id="orTempInput" type="number" min="0" max="1" step="0.1" value="0.2">
+        </div>
+      </div>
+      <div class="ws-field">
+        <label for="orCustomModelInput">ID de modelo personalizado (opcional)</label>
+        <input id="orCustomModelInput" placeholder="Ej: gemini-3.8-flash o openrouter/free">
+      </div>
+      <div id="orTestFeedback" style="font-size:12.5px;color:var(--ink-secondary);min-height:18px"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <button type="button" class="eg-btn sm ghost-gold" id="orTestBtn">Probar conexión</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="eg-btn sm" id="orClearKeyBtn">Borrar clave</button>
+          <button type="button" class="eg-btn sm" id="orCancelBtn">Cerrar</button>
+          <button type="submit" class="eg-btn sm primary">Guardar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="eg-toast" id="egToast" role="status" aria-live="polite"></div>
+
+  <script src="js/legal-data.js"></script>
+  <script src="js/rag-engine.js"></script>
+  <script src="js/openrouter-client.js"></script>
+  <script src="js/admin-app.js"></script>
+</body>
+</html>

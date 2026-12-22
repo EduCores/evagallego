@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eva Gallegos Abogados · Asistente Legal IA y Servicios Judiciales</title>
+  <meta name="description" content="Consulta legal asistida por IA con fuentes oficiales chilenas, Biblioteca Legal y servicios judiciales con precio fijo en Eva Gallegos Abogados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/public.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="public-body">
+
+  <!-- Topbar -->
+  <header class="pub-header">
+    <div class="wrap pub-header-in">
+      <a class="brand-mark" href="#agente-ia" aria-label="Eva Gallegos Abogados">
+        <b>Eva</b><i></i><span>Gallegos</span>
+      </a>
+
+      <nav class="pub-nav" aria-label="Navegación principal">
+        <a href="#agente-ia">Asistente IA</a>
+        <a href="#biblioteca-legal">Biblioteca legal</a>
+        <a href="#inicio">Servicios judiciales</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#tarifario">Tarifario</a>
+        <a href="#equipo">Equipo</a>
+      </nav>
+
+      <div class="pub-actions">
+        <button type="button" class="eg-btn sm theme-toggle" data-theme-toggle aria-label="Cambiar tema">☀️ <span>Claro</span></button>
+        <a class="eg-btn sm ghost-gold" href="admin.html" title="Workspace diario para abogados">Portal Abogados</a>
+        <button type="button" class="eg-btn sm" id="cartBtn" aria-label="Abrir carro">
+          Carro <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <a class="eg-btn sm wa" href="https://wa.me/56993640469" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         1. PROMPTEADOR PÚBLICO (Clean-Room Agente IA Legal para Clientes)
+         ================================================================ -->
+    <section class="agent-stage" id="agente-ia">
+      <div class="wrap">
+        <div class="agent-head">
+          <span class="eg-pill">IA Jurídica · Fuentes Oficiales de Chile</span>
+          <h1>Consulta tu caso legal con <em>fuentes verificables</em></h1>
+          <p>Asistente público de orientación jurídica basado en normativa de la Biblioteca del Congreso Nacional y jurisprudencia del Poder Judicial.</p>
+        </div>
+
+        <div class="prompt-shell" aria-label="Asistente IA público">
+          <div class="prompt-topbar">
+            <div class="prompt-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="pubEngineLabel"><strong>Asistente Público</strong> · Normativa chilena vigente</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <a class="eg-btn xs" href="admin.html">¿Eres abogado? Ir al Workspace Completo →</a>
+              <button type="button" class="eg-btn xs" id="pubClearBtn">Limpiar</button>
+            </div>
+          </div>
+
+          <div class="prompt-feed" id="pubFeed" aria-live="polite"></div>
+
+          <div class="prompt-composer">
+            <div class="composer-files" id="pubFileTags"></div>
+            <div class="composer-row">
+              <label class="eg-btn sm" for="pubFileInput" title="Adjuntar PDF o documento">📎</label>
+              <input id="pubFileInput" type="file" accept=".pdf,.doc,.docx,.txt,.jpg,.png" multiple hidden>
+              <textarea id="pubPromptInput" rows="1" placeholder="Escribe tu consulta legal... Ej: Me despidieron sin carta y me deben el finiquito"></textarea>
+              <button type="button" class="eg-btn primary" id="pubSendBtn">Consultar ↗</button>
+            </div>
+            <div class="composer-footer">
+              <div class="quick-chips">
+                <button type="button" class="q-chip" data-quick-prompt="Me despidieron por necesidades de la empresa (art. 161). ¿Qué plazo tengo para demandar y qué indemnización corresponde?">Despido art. 161</button>
+                <button type="button" class="q-chip" data-quick-prompt="Mi arrendatario debe 4 meses de arriendo. ¿Cómo funciona el procedimiento monitorio de la Ley 21.461?">Arrendatario moroso</button>
+                <button type="button" class="q-chip" data-quick-prompt="Me notificaron una demanda civil. ¿Qué plazo tengo para contestar o defenderme?">Me demandaron</button>
+                <button type="button" class="q-chip" data-quick-prompt="¿Cuáles son los requisitos para divorcio de mutuo acuerdo y pensión de alimentos en Chile?">Divorcio y alimentos</button>
+              </div>
+              <span class="composer-disclaimer">Orientación informativa; no reemplaza asesoría de un abogado.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. BIBLIOTECA LEGAL (de PG-Panel-Abogado_1.html) como Prompts Rápidos
+         ================================================================ -->
+    <section class="library-section" id="biblioteca-legal">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eg-eyebrow">Fuentes públicas oficiales · Ayuda rápida</span>
+            <h2>Biblioteca legal</h2>
+          </div>
+          <p>Haz clic en <strong>Prompt rápido</strong> en cualquier código o ley para consultar directo al agente de arriba, o abre el texto oficial actualizado en BCN y Poder Judicial.</p>
+        </div>
+
+        <form class="leychile-search" id="leyChileForm">
+          <input id="leyChileInput" type="search" placeholder="Buscar ley o artículo en Ley Chile, p. ej. «arrendamiento» o «Ley 21.461»">
+          <button type="submit" class="eg-btn primary">Buscar en Ley Chile ↗</button>
+        </form>
+        <p class="leychile-result" id="leyChileResult" hidden></p>
+
+        <div class="lib-grid" id="legalLibraryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. HERO2 (#inicio) — Debajo del Agente Clean-Room y Biblioteca Legal
+         ================================================================ -->
+    <section class="hero2" id="inicio">
+      <div class="wrap hero2-in">
+        <div>
+          <span class="eg-eyebrow">Consorcio Jurídico Eva Gallegos</span>
+          <h2 class="hero2-title">Servicios judiciales</h2>
+          <p class="lead">Demandas, defensas y cobranzas en tribunales civiles, comerciales y laborales. Cotiza con precios fijos, paga online y agenda directamente con el abogado del área.</p>
+          <ul class="promise">
+            <li><span><b>Tutoría online de 15 minutos por $30.000</b> cuando tu caso necesita revisión directa con un abogado.</span></li>
+            <li><span><b>Precios fijos y transparentes</b>: conoces el total por escrito antes de empezar.</span></li>
+            <li><span><b>Te atiende el abogado del área</b>, desde la auditoría inicial hasta la sentencia.</span></li>
+          </ul>
+        </div>
+
+        <div class="cotizador-card" id="cotizar">
+          <div class="cot-head">
+            <strong>Cotizador Judicial Rápido</strong>
+            <span class="eg-pill ok">Auditoría inicial gratis</span>
+          </div>
+          <div class="cot-body">
+            <div id="cotizadorBody"></div>
+            <p class="cot-fine">Honorarios referenciales en pesos chilenos (más IVA cuando corresponda). Tasas fiscales de INAPI se pagan aparte.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Garantías del estudio">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><small>Primer paso</small><strong>Auditoría gratis</strong></div>
+        <div class="trust-item"><small>Tribunales</small><strong>Civiles, comerciales y laborales</strong></div>
+        <div class="trust-item"><small>Cobranzas</small><strong>Éxito solo si se recupera</strong></div>
+        <div class="trust-item"><small>Transparencia</small><strong>Valor por escrito antes de iniciar</strong></div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="pub-section" id="equipo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eg-eyebrow">Quiénes llevan tu caso</span>
+            <h2>Dos abogados, dos áreas, un mismo estudio</h2>
+          </div>
+          <p>Cada causa la atiende directamente el abogado especialista del área, sin intermediarios, desde la primera revisión hasta la sentencia.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="lawyer-card">
+            <img src="assets/luis-selim.jpg" alt="Luis Selim Eva Torres" loading="lazy">
+            <div>
+              <span class="eg-pill">Civil y comercial</span>
+              <h3>Luis Selim Eva Torres</h3>
+              <p>Juicios civiles, cobranzas judiciales y extrajudiciales, juicios de arriendo (Ley 21.461) y conflictos contractuales.</p>
+              <a class="eg-btn xs ghost-gold" href="#cotizar">Cotizar caso civil →</a>
+            </div>
+          </article>
+
+          <article class="lawyer-card">
+            <img src="assets/patricio-gallegos.jpg" alt="Patricio Nicolás Gallegos Valenzuela" loading="lazy">
+            <div>
+              <span class="eg-pill">Societario y laboral</span>
+              <h3>Patricio Nicolás Gallegos Valenzuela</h3>
+              <p>Derecho laboral para trabajadores y empleadores, constitución y modificación de sociedades y registro de marcas ante INAPI.</p>
+              <a class="eg-btn xs ghost-gold" href="#cotizar">Cotizar caso laboral / empresa →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ofertas / Paquetes -->
+    <section class="pub-section" id="ofertas">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eg-eyebrow">Ofertas</span>
+            <h2>Paquetes con descuento</h2>
+          </div>
+          <p>Servicios combinados a menor precio que por separado. Valores en pesos chilenos más IVA cuando corresponda.</p>
+        </div>
+        <div class="packs-grid" id="packsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Tarifario Interactivo -->
+    <section class="pub-section" id="tarifario">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eg-eyebrow">Tarifario completo</span>
+            <h2>Arma tu propia cotización</h2>
+          </div>
+          <p>Selecciona uno o más servicios para calcular tu total referencial al instante y enviarlo directo al equipo.</p>
+        </div>
+
+        <div class="tariff-layout">
+          <div class="tariff-list" id="tariffList"></div>
+          <aside class="tariff-summary">
+            <span class="eg-eyebrow">Tu cotización</span>
+            <div class="tariff-total" id="tariffTotal">$0</div>
+            <p id="tariffCountText" style="margin:0;font-size:13.5px;color:var(--ink-secondary)"></p>
+            <button type="button" class="eg-btn primary" id="tariffAddCartBtn">Agregar al carro</button>
+            <a class="eg-btn wa" id="tariffWaBtn" href="https://wa.me/56993640469" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="pub-section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eg-eyebrow">Preguntas frecuentes</span>
+            <h2>Claridad antes de decidir</h2>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>¿La cotización web es el precio final?</summary>
+            <p>Es un valor referencial según el tipo de caso. El honorario final se confirma por escrito después de la auditoría gratuita, antes de iniciar cualquier trabajo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto cuesta cobrar una deuda?</summary>
+            <p>La cobranza judicial y extrajudicial se paga con un porcentaje de lo recuperado (10% a 20%). Si no se recupera, no se paga ese porcentaje. Con el paquete Cobro Seguro el éxito baja a 10%.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Me llegó una demanda, ¿qué hago?</summary>
+            <p>Los plazos para contestar son breves y fatales. Envíanos una foto o copia de la demanda y la fecha exacta de notificación por WhatsApp para revisarla de inmediato.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿El Asistente IA reemplaza al abogado?</summary>
+            <p>No. El Asistente IA entrega orientación inicial rápida con citas a leyes oficiales chilenas para que entiendas tus derechos y plazos, pero cada causa real la revisa y tramita un abogado del estudio.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pub-footer">
+    <div class="wrap pub-footer-in">
+      <div>
+        <strong style="color:var(--ink-primary)">Eva Gallegos Abogados</strong> · Palacio de los Tribunales · Santiago, Chile (33°26′ S · 70°39′ O)
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="#agente-ia">Asistente IA</a>
+        <a href="#biblioteca-legal">Biblioteca legal</a>
+        <a href="#inicio">Servicios judiciales</a>
+        <a href="admin.html" style="color:var(--gold-bright)">Portal Abogados (Admin)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Cita Verificable -->
+  <div class="eg-backdrop" id="citeBackdrop" role="dialog" aria-modal="true" aria-labelledby="citeModalTitle">
+    <div class="eg-modal">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:10px">
+        <div>
+          <span class="eg-pill">Fuente oficial verificable</span>
+          <h3 id="citeModalTitle" style="margin:10px 0 4px;font-family:var(--font-serif);font-size:21px"></h3>
+          <div id="citeModalMeta" style="font-size:12.5px;color:var(--ink-muted)"></div>
+        </div>
+        <button type="button" class="eg-btn xs" id="citeCloseBtn">Cerrar ✕</button>
+      </div>
+      <blockquote id="citeModalExcerpt" style="margin:14px 0 18px;padding:14px 16px;border-left:3px solid var(--gold);background:var(--bg-surface);border-radius:var(--r-xs);color:var(--ink-primary);font-size:14.5px;line-height:1.65"></blockquote>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <a id="citeModalLink" class="eg-btn primary sm" href="#" target="_blank" rel="noopener">Abrir texto oficial ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carro Lateral -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carro de servicios">
+    <div class="cart-drawer-head" style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-family:var(--font-serif);font-size:19px">Tu carro de servicios</strong>
+      <button type="button" class="eg-btn xs" id="cartCloseBtn">Cerrar ✕</button>
+    </div>
+    <div class="cart-drawer-body" id="cartBody"></div>
+    <div class="cart-drawer-foot">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="color:var(--ink-secondary)">Total referencial</span>
+        <strong id="cartTotal" style="font-family:var(--font-display);font-size:24px;color:var(--gold-bright)">$0</strong>
+      </div>
+      <a class="eg-btn primary" id="cartWaCheckout" href="https://wa.me/56993640469" target="_blank" rel="noopener">Confirmar por WhatsApp ↗</a>
+    </div>
+  </aside>
+
+  <div class="eg-toast" id="egToast" role="status" aria-live="polite"></div>
+
+  <script src="js/legal-data.js"></script>
+  <script src="js/rag-engine.js"></script>
+  <script src="js/openrouter-client.js"></script>
+  <script src="js/public-app.js"></script>
+</body>
+</html>

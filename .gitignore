@@ -1,0 +1,12 @@
+# Respaldos locales originales (no necesarios en deploy)
+Eva Gallegos Abogados.html
+PG-Panel-Abogado_1.html
+
+# Secrets y archivos locales (NO subir a GitHub)
+.env
+.env.local
+.env.*.local
+.netlify/
+node_modules/
+.DS_Store
+Thumbs.db
