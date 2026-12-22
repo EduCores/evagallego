@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=glass2">
-  <link rel="stylesheet" href="css/admin.css?v=glass2">
+  <link rel="stylesheet" href="css/tokens.css?v=glass4">
+  <link rel="stylesheet" href="css/admin.css?v=glass4">
   <script src="js/theme.js"></script>
 </head>
 <body class="admin-body">
@@ -21,7 +21,10 @@
         <a class="brand-mark" href="admin.html" style="font-size:13.5px">
           <b>Eva</b><i></i><span>Gallegos</span>
         </a>
-        <span class="eg-pill" style="font-size:10px">Admin</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="eg-pill" style="font-size:10px">Admin</span>
+          <button type="button" class="eg-btn xs ws-col-collapse-btn" id="wsCollapseSidebarBtn" title="Ocultar columna izquierda" aria-label="Ocultar columna izquierda">«</button>
+        </div>
       </div>
 
       <div class="ws-side-scroll">
@@ -68,7 +71,7 @@
     <main class="ws-main">
       <header class="ws-topbar">
         <div class="ws-top-left">
-          <button type="button" class="eg-btn xs mobile-only" id="wsMobileMenuBtn">☰</button>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleSidebarBtn" aria-expanded="true" aria-controls="wsSidebar" title="Ocultar o mostrar menú lateral">◧ Ocultar menú</button>
           <strong id="wsTopTitle" style="font-family:var(--font-serif);font-size:16.5px">Chat Legal IA</strong>
         </div>
 
@@ -78,7 +81,7 @@
           <select class="ws-select" id="wsProjectSelect" aria-label="Proyecto activo"></select>
           <button type="button" class="eg-btn xs theme-toggle" data-theme-toggle aria-label="Cambiar tema">☀️ <span>Claro</span></button>
           <button type="button" class="eg-btn xs" id="wsExportChatBtn">Exportar .doc</button>
-          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleInspectorBtn">Fuentes / Proyecto</button>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsToggleInspectorBtn" aria-expanded="true" aria-controls="wsInspector" title="Ocultar o mostrar panel derecho">◨ Ocultar panel</button>
         </div>
       </header>
 
@@ -209,6 +212,7 @@
       <div class="ws-insp-tabs">
         <button type="button" class="ws-insp-tab active" data-insp-tab="sources">Fuentes verificables</button>
         <button type="button" class="ws-insp-tab" data-insp-tab="project">Proyecto y archivos</button>
+        <button type="button" class="eg-btn xs ws-col-collapse-btn" id="wsCollapseInspectorBtn" title="Ocultar panel derecho" aria-label="Ocultar panel derecho">»</button>
       </div>
       <div class="ws-insp-body" id="wsInspectorBody"></div>
     </aside>
@@ -315,7 +319,7 @@
 
   <script src="js/legal-data.js"></script>
   <script src="js/rag-engine.js"></script>
-  <script src="js/ai-client.js"></script>
-  <script src="js/admin-app.js"></script>
+  <script src="js/ai-client.js?v=glass4"></script>
+  <script src="js/admin-app.js?v=glass4"></script>
 </body>
 </html>

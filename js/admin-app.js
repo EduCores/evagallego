@@ -182,6 +182,7 @@
       v.hidden = v.id !== "view-" + viewName;
     });
     $("wsSidebar").classList.remove("mobile-open");
+    syncPanelButtons();
 
     const titles = {
       chat: getActiveConv()?.title || "Chat Legal IA",
@@ -429,10 +430,72 @@
   /* ------------------------------------------------------------------------
      Inspector Derecho (Fuentes Verificables + Proyecto/Archivos)
      ------------------------------------------------------------------------ */
+  function isSidebarVisible() {
+    if (window.innerWidth <= 820) return $("wsSidebar").classList.contains("mobile-open");
+    return !$("wsApp").classList.contains("sidebar-hidden");
+  }
+
+  function isInspectorVisible() {
+    if (window.innerWidth <= 1140) return $("wsApp").classList.contains("inspector-force-open");
+    return !$("wsApp").classList.contains("inspector-hidden");
+  }
+
+  function syncPanelButtons() {
+    const sbBtn = $("wsToggleSidebarBtn");
+    const inspBtn = $("wsToggleInspectorBtn");
+    if (sbBtn) {
+      const open = isSidebarVisible();
+      sbBtn.setAttribute("aria-expanded", String(open));
+      sbBtn.textContent = open ? "◧ Ocultar menú" : "◧ Mostrar menú";
+      sbBtn.title = open ? "Ocultar columna izquierda" : "Mostrar columna izquierda";
+    }
+    if (inspBtn) {
+      const open = isInspectorVisible();
+      inspBtn.setAttribute("aria-expanded", String(open));
+      inspBtn.textContent = open ? "◨ Ocultar panel" : "◨ Mostrar panel";
+      inspBtn.title = open ? "Ocultar columna derecha (Fuentes / Proyecto)" : "Mostrar columna derecha (Fuentes / Proyecto)";
+    }
+  }
+
+  function toggleSidebar(forceState) {
+    const app = $("wsApp");
+    const sb = $("wsSidebar");
+    if (window.innerWidth <= 820) {
+      const nextOpen = typeof forceState === "boolean" ? forceState : !sb.classList.contains("mobile-open");
+      sb.classList.toggle("mobile-open", nextOpen);
+      if (nextOpen) app.classList.remove("inspector-force-open");
+    } else {
+      const nextHidden = typeof forceState === "boolean" ? !forceState : !app.classList.contains("sidebar-hidden");
+      app.classList.toggle("sidebar-hidden", nextHidden);
+      state.sidebarHidden = nextHidden;
+      saveState();
+    }
+    syncPanelButtons();
+  }
+
+  function toggleInspector(forceState) {
+    const app = $("wsApp");
+    const sb = $("wsSidebar");
+    if (window.innerWidth <= 1140) {
+      const nextOpen = typeof forceState === "boolean" ? forceState : !app.classList.contains("inspector-force-open");
+      app.classList.toggle("inspector-force-open", nextOpen);
+      if (nextOpen && window.innerWidth <= 820) sb.classList.remove("mobile-open");
+    } else {
+      const nextHidden = typeof forceState === "boolean" ? !forceState : !app.classList.contains("inspector-hidden");
+      app.classList.toggle("inspector-hidden", nextHidden);
+      state.inspectorHidden = nextHidden;
+      saveState();
+    }
+    syncPanelButtons();
+  }
+
   function openInspectorOnNarrow() {
     const app = $("wsApp");
     app.classList.remove("inspector-hidden");
     app.classList.add("inspector-force-open");
+    state.inspectorHidden = false;
+    saveState();
+    syncPanelButtons();
   }
 
   function renderInspector(highlightIdx = -1) {
@@ -870,15 +933,25 @@
       };
     });
 
-    $("wsToggleInspectorBtn").onclick = () => {
-      const app = $("wsApp");
-      if (window.innerWidth <= 1140) app.classList.toggle("inspector-force-open");
-      else app.classList.toggle("inspector-hidden");
-    };
+    if (state.sidebarHidden && window.innerWidth > 820) {
+      $("wsApp").classList.add("sidebar-hidden");
+    }
+    if (state.inspectorHidden && window.innerWidth > 1140) {
+      $("wsApp").classList.add("inspector-hidden");
+    }
+    syncPanelButtons();
+    window.addEventListener("resize", syncPanelButtons);
 
-    $("wsMobileMenuBtn").onclick = () => {
-      $("wsSidebar").classList.toggle("mobile-open");
-    };
+    $("wsToggleInspectorBtn").onclick = () => toggleInspector();
+    if ($("wsCollapseInspectorBtn")) {
+      $("wsCollapseInspectorBtn").onclick = () => toggleInspector(false);
+    }
+    if ($("wsToggleSidebarBtn")) {
+      $("wsToggleSidebarBtn").onclick = () => toggleSidebar();
+    }
+    if ($("wsCollapseSidebarBtn")) {
+      $("wsCollapseSidebarBtn").onclick = () => toggleSidebar(false);
+    }
 
     $("wsExportChatBtn").onclick = () => {
       const conv = getActiveConv();
