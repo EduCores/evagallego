@@ -46,9 +46,8 @@
       feed.innerHTML = `
         <div class="pub-msg assistant">
           <div class="pub-bubble">
-            <h4>Hola, soy el Asistente Jurídico IA de Eva Gallegos</h4>
-            <p>Cuéntame tu problema legal en Chile con tus palabras (despido, arriendo, cobranza, demanda, familia o empresa) o elige un cuerpo legal en la <strong>Biblioteca Legal</strong> de abajo como prompt rápido.</p>
-            <p>Te respondo con <strong>citas verificables</strong> de la Biblioteca del Congreso Nacional y el Poder Judicial.</p>
+            <h4>Asistente Jurídico IA · Eva Gallegos</h4>
+            <p>Consulta tu caso legal en Chile con <strong>citas verificables</strong> de la BCN y el Poder Judicial, o usa un prompt rápido abajo.</p>
           </div>
         </div>
       `;
