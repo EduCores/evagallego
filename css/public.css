@@ -302,11 +302,22 @@ body.public-body {
 }
 
 .file-tag button {
-  background: none;
-  border: none;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
   color: var(--ink-muted);
-  padding: 0 2px;
-  font-size: 14px;
+  padding: 0 5px;
+  font-size: 13px;
+  line-height: 1.3;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.file-tag button:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--gold);
+  color: var(--ink-primary);
 }
 
 .composer-row {
@@ -358,19 +369,24 @@ body.public-body {
 }
 
 .q-chip {
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--line-subtle);
-  background: var(--bg-subtle);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), 0 4px 12px rgba(0, 0, 0, 0.12);
   color: var(--ink-secondary);
   font-size: 12.5px;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background 0.15s var(--ease), transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
 
 .q-chip:hover {
   border-color: var(--gold);
   color: var(--gold-bright);
-  background: var(--gold-soft);
+  background: var(--glass-gold-soft-bg);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+  transform: translateY(-1px);
 }
 
 .composer-disclaimer {

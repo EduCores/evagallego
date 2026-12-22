@@ -71,6 +71,21 @@ html[data-theme="dark"] {
   --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.34);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.48);
 
+  /* Glassmorphism botones (Oscuro) */
+  --glass-blur: blur(14px) saturate(160%);
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --glass-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(200, 169, 106, 0.24);
+  --glass-gold-bg: linear-gradient(135deg, rgba(224, 197, 138, 0.86) 0%, rgba(181, 146, 76, 0.72) 100%);
+  --glass-gold-border: rgba(224, 197, 138, 0.65);
+  --glass-gold-soft-bg: linear-gradient(135deg, rgba(200, 169, 106, 0.24) 0%, rgba(200, 169, 106, 0.09) 100%);
+  --glass-gold-soft-hover: linear-gradient(135deg, rgba(200, 169, 106, 0.34) 0%, rgba(200, 169, 106, 0.14) 100%);
+  --glass-wa-bg: linear-gradient(135deg, rgba(94, 192, 149, 0.24) 0%, rgba(94, 192, 149, 0.09) 100%);
+  --glass-wa-hover: linear-gradient(135deg, rgba(94, 192, 149, 0.34) 0%, rgba(94, 192, 149, 0.14) 100%);
+
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --container: 1220px;
 }
@@ -130,6 +145,20 @@ html[data-theme="light"] {
   --shadow-sm: 0 4px 14px rgba(11, 21, 38, 0.07);
   --shadow-md: 0 12px 30px rgba(11, 21, 38, 0.1);
   --shadow-lg: 0 22px 54px rgba(11, 21, 38, 0.13);
+
+  /* Glassmorphism botones (Claro) */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.5) 100%);
+  --glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.68) 100%);
+  --glass-border: rgba(11, 21, 38, 0.14);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(11, 21, 38, 0.06);
+  --glass-shadow: 0 6px 18px rgba(11, 21, 38, 0.08);
+  --glass-shadow-hover: 0 10px 24px rgba(11, 21, 38, 0.12), 0 0 0 1px rgba(154, 116, 43, 0.22);
+  --glass-gold-bg: linear-gradient(135deg, rgba(11, 21, 38, 0.88) 0%, rgba(26, 45, 74, 0.76) 100%);
+  --glass-gold-border: rgba(11, 21, 38, 0.55);
+  --glass-gold-soft-bg: linear-gradient(135deg, rgba(154, 116, 43, 0.22) 0%, rgba(154, 116, 43, 0.08) 100%);
+  --glass-gold-soft-hover: linear-gradient(135deg, rgba(154, 116, 43, 0.32) 0%, rgba(154, 116, 43, 0.14) 100%);
+  --glass-wa-bg: linear-gradient(135deg, rgba(31, 122, 84, 0.2) 0%, rgba(31, 122, 84, 0.08) 100%);
+  --glass-wa-hover: linear-gradient(135deg, rgba(31, 122, 84, 0.28) 0%, rgba(31, 122, 84, 0.13) 100%);
 }
 
 *,
@@ -186,7 +215,7 @@ button {
   margin-inline: auto;
 }
 
-/* Botones globales */
+/* Botones globales (Glassmorphism) */
 .eg-btn {
   display: inline-flex;
   align-items: center;
@@ -194,62 +223,69 @@ button {
   gap: 8px;
   padding: 10px 18px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--line-strong);
-  background: transparent;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
   color: var(--ink-primary);
   font-weight: 500;
   font-size: 14px;
   line-height: 1;
-  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.15s var(--ease), color 0.18s var(--ease);
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), transform 0.15s var(--ease), color 0.18s var(--ease), filter 0.18s var(--ease);
   white-space: nowrap;
 }
 
 .eg-btn:hover {
-  background: var(--bg-hover);
+  background: var(--glass-bg-hover);
   border-color: var(--gold);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+  transform: translateY(-1px);
 }
 
 .eg-btn:active {
-  transform: translateY(1px);
+  transform: translateY(0.5px) scale(0.99);
 }
 
 .eg-btn.primary {
-  background: linear-gradient(135deg, var(--gold) 0%, #b5924c 100%);
-  border-color: var(--gold);
+  background: var(--glass-gold-bg);
+  border-color: var(--glass-gold-border);
   color: var(--ink-on-gold);
   font-weight: 600;
 }
 
 html[data-theme="light"] .eg-btn.primary {
-  background: linear-gradient(135deg, #0b1526 0%, #1a2d4a 100%);
-  border-color: #0b1526;
+  background: var(--glass-gold-bg);
+  border-color: var(--glass-gold-border);
   color: #f8f6f1;
 }
 
 .eg-btn.primary:hover {
+  background: var(--glass-gold-bg);
   filter: brightness(1.08);
+  border-color: var(--gold-bright);
 }
 
 .eg-btn.ghost-gold {
   border-color: var(--line-gold);
   color: var(--gold-bright);
-  background: var(--gold-soft);
+  background: var(--glass-gold-soft-bg);
 }
 
 .eg-btn.ghost-gold:hover {
-  background: rgba(200, 169, 106, 0.24);
+  background: var(--glass-gold-soft-hover);
   border-color: var(--gold);
 }
 
 .eg-btn.wa {
-  border-color: rgba(94, 192, 149, 0.42);
+  border-color: rgba(94, 192, 149, 0.45);
   color: var(--ok-ink);
-  background: var(--ok-soft);
+  background: var(--glass-wa-bg);
 }
 
 .eg-btn.wa:hover {
+  background: var(--glass-wa-hover);
   border-color: var(--ok);
-  filter: brightness(1.05);
 }
 
 .eg-btn.sm {
@@ -303,7 +339,7 @@ html[data-theme="light"] .eg-btn.primary {
   background: var(--gold);
 }
 
-/* Badges de cita clickeables */
+/* Badges de cita clickeables (Glassmorphism) */
 .cite-chip {
   display: inline-flex;
   align-items: center;
@@ -314,17 +350,20 @@ html[data-theme="light"] .eg-btn.primary {
   margin-inline: 2px;
   border-radius: 5px;
   border: 1px solid var(--line-gold);
-  background: var(--gold-soft);
+  background: var(--glass-gold-soft-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight);
   color: var(--gold-bright);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   vertical-align: middle;
-  transition: background 0.15s, transform 0.12s;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.12s;
 }
 
 .cite-chip:hover {
-  background: var(--gold);
+  background: var(--glass-gold-bg);
   color: var(--ink-on-gold);
   transform: translateY(-1px);
 }
