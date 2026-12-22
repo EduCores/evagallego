@@ -1,34 +1,19 @@
 /* ==========================================================================
-   Cliente Multi-Proveedor IA (OpenRouter + Google Gemini API directa)
-   IMPORTANTE: En producción, mover las llamadas a un backend (/api/chat)
-   para NO exponer las API keys en el navegador.
+   Cliente IA Directo (Anthropic Claude API + Google Gemini API)
+   - En Netlify: autodetecta /api/status y usa /api/chat (keys ocultas en servidor).
+   - En local (sin Netlify): modo BYOK en localStorage solo para pruebas.
    ========================================================================== */
 
-window.EG_OPENROUTER = (function () {
-  const STORE_KEY = "eg_openrouter_v1";
-  const OR_API_URL = "https://openrouter.ai/api/v1/chat/completions";
+window.EG_AI = (function () {
+  const STORE_KEY = "eg_ai_config_v2";
+  const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
   const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
   const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("eg_ai_config") : null;
 
-  const CURATED_MODELS = [
-    /* Modelos gratuitos ($0) para pruebas sin créditos */
-    { id: "openrouter/free", label: "GRATIS · Auto Router (elige modelo libre disponible)" },
-    { id: "google/gemma-4-31b-it:free", label: "GRATIS · Google Gemma 4 31B (recomendado español)" },
-    { id: "google/gemma-4-26b-a4b-it:free", label: "GRATIS · Google Gemma 4 26B A4B" },
-    { id: "z-ai/glm-5.3:free", label: "GRATIS · Z.ai GLM 5.3 (1M contexto)" },
-    { id: "nvidia/nemotron-3-ultra-550b-a55b:free", label: "GRATIS · NVIDIA Nemotron 3 Ultra 550B" },
-    { id: "nvidia/nemotron-3.5-lightning:free", label: "GRATIS · NVIDIA Nemotron 3.5 Lightning (rápido)" },
-    { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", label: "GRATIS · NVIDIA Nemotron 3 Nano Reasoning" },
-    /* Modelos de pago (requieren créditos en OpenRouter) */
-    { id: "openai/gpt-5-mini", label: "PAGO · GPT-5 Mini ($0.25/$2)" },
-    { id: "openai/gpt-5", label: "PAGO · GPT-5 ($1.25/$10)" },
-    { id: "anthropic/claude-sonnet-4.6", label: "PAGO · Claude Sonnet 4.6 ($3/$15)" },
-    { id: "anthropic/claude-haiku-4.5", label: "PAGO · Claude Haiku 4.5 ($1/$5)" },
-    { id: "anthropic/claude-opus-4.6", label: "PAGO · Claude Opus 4.6 ($5/$25)" },
-    { id: "google/gemini-3.8-flash", label: "PAGO · Gemini 3.8 Flash ($0.83/$4.13)" },
-    { id: "deepseek/deepseek-chat", label: "PAGO · DeepSeek Chat ($0.26/$1.03)" },
-    { id: "openai/gpt-4.1-mini", label: "PAGO · GPT-4.1 Mini ($0.40/$1.60)" },
-    { id: "openai/gpt-4.1", label: "PAGO · GPT-4.1 ($2/$8)" }
+  const CLAUDE_MODELS = [
+    { id: "claude-sonnet-4-6", label: "Claude Sonnet 4.6 · Recomendado (redacción legal)" },
+    { id: "claude-opus-4-6", label: "Claude Opus 4.6 · Máximo razonamiento" },
+    { id: "claude-haiku-4-5", label: "Claude Haiku 4.5 · Rápido y económico" }
   ];
 
   const GEMINI_MODELS = [
@@ -41,14 +26,25 @@ window.EG_OPENROUTER = (function () {
   ];
 
   const DEFAULT_CONFIG = {
-    provider: "openrouter", // "openrouter" | "gemini"
+    provider: "claude", // "claude" | "gemini"
     enabled: false,
-    apiKey: "",
+    claudeApiKey: "",
     geminiApiKey: "",
-    model: "openrouter/free",
+    claudeModel: "claude-sonnet-4-6",
     geminiModel: "gemini-3.8-flash",
     customModel: "",
-    temperature: 0.2
+    temperature: 0.2,
+    userPickedModel: false
+  };
+
+  let serverStatus = {
+    checked: false,
+    serverReady: false,
+    provider: "none",
+    providerLabel: "RAG Local",
+    model: null,
+    hasClaude: false,
+    hasGemini: false
   };
 
   function getConfig() {
@@ -67,7 +63,7 @@ window.EG_OPENROUTER = (function () {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(next));
     } catch (_) {}
-    window.dispatchEvent(new CustomEvent("eg:openrouter-changed", { detail: next }));
+    window.dispatchEvent(new CustomEvent("eg:ai-changed", { detail: next }));
     if (syncChannel) {
       try {
         syncChannel.postMessage(next);
@@ -78,19 +74,9 @@ window.EG_OPENROUTER = (function () {
 
   if (syncChannel) {
     syncChannel.onmessage = (e) => {
-      window.dispatchEvent(new CustomEvent("eg:openrouter-changed", { detail: e.data }));
+      window.dispatchEvent(new CustomEvent("eg:ai-changed", { detail: e.data }));
     };
   }
-
-  let serverStatus = {
-    checked: false,
-    serverReady: false,
-    provider: "none",
-    providerLabel: "RAG Local",
-    model: null,
-    hasGemini: false,
-    hasOpenRouter: false
-  };
 
   /* Detecta automáticamente si corre sobre Netlify Functions (/api/status) */
   async function checkServerStatus() {
@@ -105,7 +91,7 @@ window.EG_OPENROUTER = (function () {
       if (!ct.includes("application/json")) throw new Error("not json");
       const data = await res.json();
       serverStatus = { checked: true, ...data };
-      window.dispatchEvent(new CustomEvent("eg:openrouter-changed", { detail: { serverStatus } }));
+      window.dispatchEvent(new CustomEvent("eg:ai-changed", { detail: { serverStatus } }));
     } catch (_) {
       serverStatus.checked = true;
       serverStatus.serverReady = false;
@@ -123,25 +109,25 @@ window.EG_OPENROUTER = (function () {
 
   function getActiveProvider(cfg) {
     const c = cfg || getConfig();
-    if (c.provider === "gemini" || c.provider === "openrouter") {
+    if (c.provider === "claude" || c.provider === "gemini") {
       if (isServerReady()) {
-        if (c.provider === "gemini" && !serverStatus.hasGemini && serverStatus.hasOpenRouter) return "openrouter";
-        if (c.provider === "openrouter" && !serverStatus.hasOpenRouter && serverStatus.hasGemini) return "gemini";
+        if (c.provider === "claude" && !serverStatus.hasClaude && serverStatus.hasGemini) return "gemini";
+        if (c.provider === "gemini" && !serverStatus.hasGemini && serverStatus.hasClaude) return "claude";
       }
       return c.provider;
     }
-    if (isServerReady() && (serverStatus.provider === "gemini" || serverStatus.provider === "openrouter")) {
+    if (isServerReady() && (serverStatus.provider === "claude" || serverStatus.provider === "gemini")) {
       return serverStatus.provider;
     }
-    return "openrouter";
+    return "claude";
   }
 
   function getActiveProviderLabel(cfg) {
-    return getActiveProvider(cfg) === "gemini" ? "Gemini API" : "OpenRouter";
+    return getActiveProvider(cfg) === "gemini" ? "Gemini API" : "Claude API";
   }
 
   function getModelsForProvider(provider) {
-    return provider === "gemini" ? GEMINI_MODELS : CURATED_MODELS;
+    return provider === "gemini" ? GEMINI_MODELS : CLAUDE_MODELS;
   }
 
   function getActiveModel(cfg) {
@@ -153,12 +139,12 @@ window.EG_OPENROUTER = (function () {
     }
     return prov === "gemini"
       ? c.geminiModel || DEFAULT_CONFIG.geminiModel
-      : c.model || DEFAULT_CONFIG.model;
+      : c.claudeModel || DEFAULT_CONFIG.claudeModel;
   }
 
   function getActiveApiKey(cfg) {
     const c = cfg || getConfig();
-    const raw = getActiveProvider(c) === "gemini" ? c.geminiApiKey : c.apiKey;
+    const raw = getActiveProvider(c) === "gemini" ? c.geminiApiKey : c.claudeApiKey;
     return (raw || "").trim();
   }
 
@@ -195,7 +181,7 @@ window.EG_OPENROUTER = (function () {
 
     const filesBlock =
       attachedFiles && attachedFiles.length
-        ? `\nArchivos referenciados por el usuario (solo metadata en prototipo local): ${attachedFiles.map((f) => f.name).join(", ")}.`
+        ? `\nArchivos referenciados por el usuario: ${attachedFiles.map((f) => f.name).join(", ")}.`
         : "";
 
     return `Eres el asistente jurídico de Eva Gallegos Abogados (Chile).
@@ -212,7 +198,7 @@ Fuentes oficiales recuperadas para esta consulta:
 ${sourcesBlock || "Sin extractos previos."}`;
   }
 
-  /* Verifica la API key del proveedor seleccionado */
+  /* Verifica la API key del proveedor seleccionado en pruebas locales */
   async function testConnection(apiKeyOverride, providerOverride) {
     const provider = providerOverride || getActiveProvider();
     const key = (apiKeyOverride !== undefined ? apiKeyOverride : getActiveApiKey()).trim();
@@ -220,94 +206,77 @@ ${sourcesBlock || "Sin extractos previos."}`;
       throw new Error(
         provider === "gemini"
           ? "Ingresa tu API key de Google Gemini (AI Studio) primero."
-          : "Ingresa tu API key de OpenRouter primero."
+          : "Ingresa tu API key de Anthropic Claude primero."
       );
     }
 
     if (provider === "gemini") {
       const res = await fetch(`${GEMINI_BASE_URL}/models?pageSize=100`, {
         method: "GET",
-        headers: {
-          "x-goog-api-key": key
-        }
+        headers: { "x-goog-api-key": key }
       });
-
       if (!res.ok) {
         const txt = await res.text().catch(() => "");
         throw new Error(`Gemini respondió HTTP ${res.status}: ${txt.slice(0, 140) || "key inválida o sin acceso"}`);
       }
-
       const json = await res.json();
       const models = (json.models || [])
         .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
         .map((m) => m.name.replace(/^models\//, ""));
-      return {
-        label: `Gemini API válida (${models.length} modelos disponibles)`,
-        usage: null,
-        models
-      };
+      return { label: `Gemini API válida (${models.length} modelos disponibles)`, models };
     }
 
-    const res = await fetch("https://openrouter.ai/api/v1/key", {
-      method: "GET",
+    // Anthropic Claude (test ligero directo desde navegador)
+    const res = await fetch(ANTHROPIC_URL, {
+      method: "POST",
       headers: {
-        Authorization: `Bearer ${key}`
-      }
+        "Content-Type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: getConfig().claudeModel || "claude-haiku-4-5",
+        max_tokens: 8,
+        messages: [{ role: "user", content: "OK" }]
+      })
     });
-
     if (!res.ok) {
       const txt = await res.text().catch(() => "");
-      throw new Error(`OpenRouter respondió HTTP ${res.status}: ${txt.slice(0, 140) || "key inválida o sin acceso"}`);
+      throw new Error(`Claude respondió HTTP ${res.status}: ${txt.slice(0, 160) || "key inválida o sin créditos"}`);
     }
-
-    const json = await res.json();
-    const d = json.data || {};
-    return {
-      label: d.label || "API Key válida",
-      usage: typeof d.usage === "number" ? d.usage : null,
-      limit: typeof d.limit === "number" ? d.limit : null
-    };
+    return { label: "Claude API válida (Anthropic conectada)" };
   }
 
-  /* Streaming SSE para Google Gemini API directa */
-  async function streamGemini({ key, model, temperature, systemPrompt, query, onDelta, signal }) {
-    const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
-    const res = await fetch(url, {
+  /* Streaming SSE para Anthropic Claude directo (local BYOK) */
+  async function streamClaude({ key, model, temperature, mode, systemPrompt, query, onDelta, signal }) {
+    const res = await fetch(ANTHROPIC_URL, {
       method: "POST",
       signal,
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": key
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
       },
       body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: systemPrompt }]
-        },
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: query }]
-          }
-        ],
-        generationConfig: {
-          temperature: Number(temperature) || 0.2
-        }
+        model,
+        max_tokens: mode === "redaccion" ? 3072 : mode === "rapido" ? 1024 : 2048,
+        temperature: Number(temperature) || 0.2,
+        stream: true,
+        system: systemPrompt,
+        messages: [{ role: "user", content: query }]
       })
     });
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
-      let msg = `Error Gemini (${res.status})`;
+      let msg = `Error Claude (${res.status})`;
       try {
         const parsed = JSON.parse(errText);
         if (parsed.error && parsed.error.message) msg = parsed.error.message;
       } catch (_) {
         if (errText) msg += `: ${errText.slice(0, 160)}`;
-      }
-      if (res.status === 429) {
-        msg += " — Cuota gratuita momentáneamente excedida; espera unos segundos o elige `gemini-3.5-flash-lite`.";
-      } else if (res.status === 404) {
-        msg += " — Modelo no disponible en tu cuenta; haz clic en 'Probar conexión' o prueba `gemini-3.8-flash`.";
       }
       throw new Error(msg);
     }
@@ -321,7 +290,68 @@ ${sourcesBlock || "Sin extractos previos."}`;
       const { value, done } = await reader.read();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop() || "";
 
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line.startsWith("data:")) continue;
+        const payload = line.slice(5).trim();
+        if (!payload || payload === "[DONE]") continue;
+        try {
+          const json = JSON.parse(payload);
+          if (json.type === "content_block_delta" && json.delta?.type === "text_delta") {
+            const delta = json.delta.text || "";
+            if (delta) {
+              fullText += delta;
+              if (onDelta) onDelta(fullText, delta);
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
+    return { text: fullText, model, providerLabel: "Claude API" };
+  }
+
+  /* Streaming SSE para Google Gemini API directo (local BYOK) */
+  async function streamGemini({ key, model, temperature, systemPrompt, query, onDelta, signal }) {
+    const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
+    const res = await fetch(url, {
+      method: "POST",
+      signal,
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": key
+      },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: "user", parts: [{ text: query }] }],
+        generationConfig: { temperature: Number(temperature) || 0.2 }
+      })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      let msg = `Error Gemini (${res.status})`;
+      try {
+        const parsed = JSON.parse(errText);
+        if (parsed.error && parsed.error.message) msg = parsed.error.message;
+      } catch (_) {
+        if (errText) msg += `: ${errText.slice(0, 160)}`;
+      }
+      throw new Error(msg);
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+    let fullText = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split("\n");
       buffer = lines.pop() || "";
 
@@ -345,77 +375,6 @@ ${sourcesBlock || "Sin extractos previos."}`;
     return { text: fullText, model, providerLabel: "Gemini API" };
   }
 
-  /* Streaming SSE para OpenRouter */
-  async function streamOpenRouter({ key, model, temperature, systemPrompt, query, onDelta, signal }) {
-    const res = await fetch(OR_API_URL, {
-      method: "POST",
-      signal,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${key}`,
-        "HTTP-Referer": window.location.origin || "http://localhost",
-        "X-Title": "Eva Gallegos Abogados"
-      },
-      body: JSON.stringify({
-        model,
-        temperature: Number(temperature) || 0.2,
-        stream: true,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: query }
-        ]
-      })
-    });
-
-    if (!res.ok) {
-      const errText = await res.text().catch(() => "");
-      let msg = `Error OpenRouter (${res.status})`;
-      try {
-        const parsed = JSON.parse(errText);
-        if (parsed.error && parsed.error.message) msg = parsed.error.message;
-      } catch (_) {
-        if (errText) msg += `: ${errText.slice(0, 160)}`;
-      }
-      if (res.status === 429) {
-        msg += " — Límite de tasa del modelo gratuito alcanzado; prueba otro modelo GRATIS o `openrouter/free`.";
-      } else if (res.status === 402) {
-        msg += " — Sin créditos: cambia el selector arriba a un modelo `GRATIS` (ej. `openrouter/free` o `google/gemma-4-31b-it:free`).";
-      }
-      throw new Error(msg);
-    }
-
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder("utf-8");
-    let buffer = "";
-    let fullText = "";
-
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-
-      const lines = buffer.split("\n");
-      buffer = lines.pop() || "";
-
-      for (const raw of lines) {
-        const line = raw.trim();
-        if (!line.startsWith("data:")) continue;
-        const payload = line.slice(5).trim();
-        if (payload === "[DONE]") continue;
-        try {
-          const json = JSON.parse(payload);
-          const delta = json.choices?.[0]?.delta?.content;
-          if (delta) {
-            fullText += delta;
-            if (onDelta) onDelta(fullText, delta);
-          }
-        } catch (_) {}
-      }
-    }
-
-    return { text: fullText, model, providerLabel: "OpenRouter" };
-  }
-
   /* Streaming vía Netlify Function segura (/api/chat) */
   async function streamServerProxy({ provider, model, temperature, query, citations, audience, mode, project, attachedFiles, onDelta, signal }) {
     const res = await fetch("/api/chat", {
@@ -437,6 +396,9 @@ ${sourcesBlock || "Sin extractos previos."}`;
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
+      if (/<html/i.test(errText) || res.status === 504) {
+        throw new Error("El proveedor tardó demasiado en responder (timeout). Reintenta.");
+      }
       let msg = `Error servidor IA (${res.status})`;
       try {
         const parsed = JSON.parse(errText);
@@ -451,7 +413,7 @@ ${sourcesBlock || "Sin extractos previos."}`;
     const decoder = new TextDecoder("utf-8");
     let buffer = "";
     let fullText = "";
-    let finalMeta = { model, providerLabel: provider === "gemini" ? "Gemini API" : "OpenRouter" };
+    let finalMeta = { model, providerLabel: provider === "gemini" ? "Gemini API" : "Claude API" };
 
     while (true) {
       const { value, done } = await reader.read();
@@ -519,14 +481,13 @@ ${sourcesBlock || "Sin extractos previos."}`;
     if (provider === "gemini") {
       return streamGemini({ key, model, temperature: cfg.temperature, systemPrompt, query, onDelta, signal });
     }
-    return streamOpenRouter({ key, model, temperature: cfg.temperature, systemPrompt, query, onDelta, signal });
+    return streamClaude({ key, model, temperature: cfg.temperature, mode, systemPrompt, query, onDelta, signal });
   }
 
-  // Chequear backend Netlify apenas carga el script
   checkServerStatus();
 
   return {
-    CURATED_MODELS,
+    CLAUDE_MODELS,
     GEMINI_MODELS,
     getConfig,
     saveConfig,

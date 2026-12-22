@@ -73,8 +73,8 @@
         </div>
 
         <div class="ws-top-right">
-          <select class="ws-select" id="wsModelSelect" aria-label="Modelo OpenRouter" title="Modelo activo"></select>
-          <button type="button" class="eg-btn xs ghost-gold" id="wsOpenRouterBtn">⚙️ OpenRouter</button>
+          <select class="ws-select" id="wsModelSelect" aria-label="Modelo IA" title="Modelo activo"></select>
+          <button type="button" class="eg-btn xs ghost-gold" id="wsOpenRouterBtn">⚙️ IA / API</button>
           <select class="ws-select" id="wsProjectSelect" aria-label="Proyecto activo"></select>
           <button type="button" class="eg-btn xs theme-toggle" data-theme-toggle aria-label="Cambiar tema">☀️ <span>Claro</span></button>
           <button type="button" class="eg-btn xs" id="wsExportChatBtn">Exportar .doc</button>
@@ -266,8 +266,8 @@
       <div class="ws-field">
         <label for="orProviderSelect">Proveedor de IA</label>
         <select id="orProviderSelect">
+          <option value="claude">Anthropic Claude (API directa)</option>
           <option value="gemini">Google Gemini (API directa · AI Studio)</option>
-          <option value="openrouter">OpenRouter (multimodelo + :free)</option>
         </select>
       </div>
       <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
@@ -275,9 +275,9 @@
         <span>Usar IA en vivo (chat streaming + RAG local)</span>
       </label>
       <div class="ws-field">
-        <label for="orApiKeyInput" id="orApiKeyLabel">API Key de Google Gemini</label>
+        <label for="orApiKeyInput" id="orApiKeyLabel">API Key de Anthropic Claude</label>
         <div style="display:flex;gap:6px">
-          <input id="orApiKeyInput" type="password" autocomplete="off" placeholder="AIza..." style="flex:1">
+          <input id="orApiKeyInput" type="password" autocomplete="off" placeholder="sk-ant-..." style="flex:1">
           <button type="button" class="eg-btn xs" id="orToggleKeyBtn">Ver</button>
         </div>
       </div>
@@ -293,7 +293,7 @@
       </div>
       <div class="ws-field">
         <label for="orCustomModelInput">ID de modelo personalizado (opcional)</label>
-        <input id="orCustomModelInput" placeholder="Ej: gemini-3.8-flash o openrouter/free">
+        <input id="orCustomModelInput" placeholder="Ej: claude-sonnet-4-6 o gemini-3.8-flash">
       </div>
       <div id="orTestFeedback" style="font-size:12.5px;color:var(--ink-secondary);min-height:18px"></div>
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
@@ -311,7 +311,7 @@
 
   <script src="js/legal-data.js"></script>
   <script src="js/rag-engine.js"></script>
-  <script src="js/openrouter-client.js"></script>
+  <script src="js/ai-client.js"></script>
   <script src="js/admin-app.js"></script>
 </body>
 </html>

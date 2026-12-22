@@ -11,7 +11,7 @@
     DEFAULT_PROJECTS
   } = window.EG_DATA;
   const { buildAnswer, retrieve, renderMarkdownLite, escapeHtml, exportToWord } = window.EG_RAG;
-  const OR = window.EG_OPENROUTER;
+  const OR = window.EG_AI;
 
   const $ = (id) => document.getElementById(id);
 
@@ -331,7 +331,7 @@
     const feed = $("wsChatFeed");
     const loader = document.createElement("div");
     loader.className = "ws-msg assistant";
-    loader.innerHTML = `<div class="ws-bubble"><span class="typing-dots"><span></span><span></span><span></span></span> <span style="margin-left:8px;color:var(--ink-secondary);font-size:13px">${OR && OR.isReady() ? "Consultando OpenRouter (" + escapeHtml(OR.getActiveModel()) + ")…" : "Recuperando normativa, jurisprudencia y contexto de causa…"}</span></div>`;
+    loader.innerHTML = `<div class="ws-bubble"><span class="typing-dots"><span></span><span></span><span></span></span> <span style="margin-left:8px;color:var(--ink-secondary);font-size:13px">${OR && OR.isReady() ? "Consultando " + escapeHtml(OR.getActiveProviderLabel()) + " (" + escapeHtml(OR.getActiveModel()) + ")…" : "Recuperando normativa, jurisprudencia y contexto de causa…"}</span></div>`;
     feed.appendChild(loader);
     feed.scrollTop = feed.scrollHeight;
 
@@ -649,13 +649,13 @@
       const isGemini = provider === "gemini";
       $("orApiKeyLabel").textContent = isGemini
         ? "API Key de Google Gemini (AI Studio)"
-        : "API Key de OpenRouter (sk-or-v1-...)";
-      $("orApiKeyInput").placeholder = isGemini ? "AIza..." : "sk-or-v1-...";
-      $("orApiKeyInput").value = isGemini ? cfg.geminiApiKey || "" : cfg.apiKey || "";
+        : "API Key de Anthropic Claude (sk-ant-...)";
+      $("orApiKeyInput").placeholder = isGemini ? "AIza..." : "sk-ant-...";
+      $("orApiKeyInput").value = isGemini ? cfg.geminiApiKey || "" : cfg.claudeApiKey || "";
       $("orCustomModelInput").placeholder = isGemini
         ? "Ej: gemini-3.8-flash o gemini-4-neon"
-        : "Ej: openrouter/free o anthropic/claude-sonnet-4.6";
-      populateModels($("orModelInput"), provider, isGemini ? cfg.geminiModel : cfg.model);
+        : "Ej: claude-sonnet-4-6 o claude-opus-4-6";
+      populateModels($("orModelInput"), provider, isGemini ? cfg.geminiModel : cfg.claudeModel);
       $("orTestFeedback").textContent = "";
     }
 
@@ -665,7 +665,7 @@
       const pLabel = OR.getActiveProviderLabel(cfg);
       const ready = OR.isReady();
       const activeModel = OR.getActiveModel(cfg);
-      const selectedForTop = provider === "gemini" ? cfg.geminiModel : cfg.model;
+      const selectedForTop = provider === "gemini" ? cfg.geminiModel : cfg.claudeModel;
 
       populateModels($("wsModelSelect"), provider, selectedForTop);
 
@@ -683,7 +683,7 @@
       const provider = OR.getActiveProvider();
       const patch = provider === "gemini"
         ? { geminiModel: e.target.value, customModel: "", userPickedModel: true }
-        : { model: e.target.value, customModel: "", userPickedModel: true };
+        : { claudeModel: e.target.value, customModel: "", userPickedModel: true };
       OR.saveConfig(patch);
       syncStatus();
       showToast(`Modelo seleccionado: ${e.target.value}`);
@@ -718,7 +718,7 @@
       const provider = $("orProviderSelect").value;
       const patch = provider === "gemini"
         ? { geminiApiKey: "", enabled: false }
-        : { apiKey: "", enabled: false };
+        : { claudeApiKey: "", enabled: false };
       OR.saveConfig(patch);
       $("orApiKeyInput").value = "";
       $("orEnabledCheck").checked = false;
@@ -730,13 +730,11 @@
       const provider = $("orProviderSelect").value;
       const fb = $("orTestFeedback");
       fb.style.color = "var(--ink-secondary)";
-      fb.textContent = `Probando conexión con ${provider === "gemini" ? "Gemini API" : "OpenRouter"}…`;
+      fb.textContent = `Probando conexión con ${provider === "gemini" ? "Gemini API" : "Claude API"}…`;
       try {
         const res = await OR.testConnection($("orApiKeyInput").value, provider);
         fb.style.color = "var(--ok)";
-        const usageTxt = res.usage !== null ? ` · Uso: $${res.usage.toFixed(4)} USD` : "";
-        fb.textContent = `✓ Conectado (${res.label})${usageTxt}`;
-        // Si Gemini devuelve modelos vivos, agregarlos si no estaban en el selector
+        fb.textContent = `✓ Conectado (${res.label})`;
         if (provider === "gemini" && Array.isArray(res.models) && res.models.length) {
           const sel = $("orModelInput");
           const currentVal = sel.value;
@@ -759,7 +757,7 @@
 
     $("wsOrForm").onsubmit = (e) => {
       e.preventDefault();
-      const provider = $("orProviderSelect").value === "gemini" ? "gemini" : "openrouter";
+      const provider = $("orProviderSelect").value === "gemini" ? "gemini" : "claude";
       const keyVal = $("orApiKeyInput").value.trim();
       const modelVal = $("orModelInput").value;
       const patch = {
@@ -773,8 +771,8 @@
         patch.geminiApiKey = keyVal;
         patch.geminiModel = modelVal;
       } else {
-        patch.apiKey = keyVal;
-        patch.model = modelVal;
+        patch.claudeApiKey = keyVal;
+        patch.claudeModel = modelVal;
       }
       OR.saveConfig(patch);
       syncStatus();
@@ -788,7 +786,7 @@
 
     syncStatus();
     window.addEventListener("storage", syncStatus);
-    window.addEventListener("eg:openrouter-changed", syncStatus);
+    window.addEventListener("eg:ai-changed", syncStatus);
     window.addEventListener("focus", syncStatus);
   }
 

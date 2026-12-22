@@ -1,9 +1,9 @@
 // Netlify Function: POST /api/chat
-// Proxy seguro con streaming SSE para Google Gemini API y OpenRouter.
+// Proxy seguro con streaming SSE para Anthropic Claude API y Google Gemini API.
 // Las API keys viven SOLO en variables de entorno de Netlify.
 
+const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
-const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 function buildSystemPrompt({ audience, mode, project, citations, attachedFiles }) {
   const sourcesBlock = (Array.isArray(citations) ? citations : [])
@@ -48,6 +48,21 @@ ${projectBlock}${filesBlock}
 
 Fuentes oficiales recuperadas para esta consulta:
 ${sourcesBlock || "Sin extractos previos."}`;
+}
+
+function cleanErrorMessage(status, rawText) {
+  const txt = String(rawText || "").trim();
+  if (/<html/i.test(txt) || status === 504) {
+    return "El proveedor tardó demasiado en responder (timeout). Reintenta o cambia a un modelo más rápido.";
+  }
+  try {
+    const parsed = JSON.parse(txt);
+    if (parsed.error && typeof parsed.error === "object" && parsed.error.message) {
+      return parsed.error.message;
+    }
+    if (typeof parsed.error === "string") return parsed.error;
+  } catch (_) {}
+  return txt.slice(0, 220) || `Error proveedor IA (HTTP ${status})`;
 }
 
 function jsonError(status, message) {
@@ -128,28 +143,73 @@ export default async (req) => {
   if (!query) return jsonError(400, "Falta la consulta (query).");
   if (query.length > 12000) return jsonError(400, "Consulta demasiado larga.");
 
+  const hasClaude = Boolean((process.env.ANTHROPIC_API_KEY || "").trim());
   const hasGemini = Boolean((process.env.GEMINI_API_KEY || "").trim());
-  const hasOpenRouter = Boolean((process.env.OPENROUTER_API_KEY || "").trim());
-  if (!hasGemini && !hasOpenRouter) {
-    return jsonError(503, "Falta configurar GEMINI_API_KEY o OPENROUTER_API_KEY en Netlify.");
+  if (!hasClaude && !hasGemini) {
+    return jsonError(503, "Falta configurar ANTHROPIC_API_KEY o GEMINI_API_KEY en Netlify.");
   }
 
   let provider = String(body.provider || process.env.AI_PROVIDER || "").toLowerCase().trim();
-  if (provider !== "gemini" && provider !== "openrouter") {
-    provider = hasGemini ? "gemini" : "openrouter";
+  if (provider !== "claude" && provider !== "gemini") {
+    provider = hasClaude ? "claude" : "gemini";
   }
-  if (provider === "gemini" && !hasGemini) provider = "openrouter";
-  if (provider === "openrouter" && !hasOpenRouter) provider = "gemini";
+  if (provider === "claude" && !hasClaude) provider = "gemini";
+  if (provider === "gemini" && !hasGemini) provider = "claude";
 
   const temperature = Math.min(1, Math.max(0, Number(body.temperature ?? 0.2) || 0.2));
   const systemPrompt = buildSystemPrompt(body);
 
-  if (provider === "gemini") {
-    const key = process.env.GEMINI_API_KEY.trim();
-    const model = String(body.model || process.env.GEMINI_MODEL || "gemini-3.8-flash").trim();
-    const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
+  if (provider === "claude") {
+    const key = process.env.ANTHROPIC_API_KEY.trim();
+    const model = String(body.model || process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6").trim();
 
-    const upstream = await fetch(url, {
+    let upstream;
+    try {
+      upstream = await fetch(ANTHROPIC_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": key,
+          "anthropic-version": "2023-06-01"
+        },
+        body: JSON.stringify({
+          model,
+          max_tokens: body.mode === "redaccion" ? 3072 : body.mode === "rapido" ? 1024 : 2048,
+          temperature,
+          stream: true,
+          system: systemPrompt,
+          messages: [{ role: "user", content: query }]
+        })
+      });
+    } catch (err) {
+      return jsonError(504, cleanErrorMessage(504, err.message));
+    }
+
+    if (!upstream.ok) {
+      const txt = await upstream.text().catch(() => "");
+      return jsonError(upstream.status, cleanErrorMessage(upstream.status, txt));
+    }
+
+    return pipeUpstreamSSE(
+      upstream.body,
+      (json) => {
+        if (json.type === "content_block_delta" && json.delta?.type === "text_delta") {
+          return json.delta.text || "";
+        }
+        return "";
+      },
+      { model, provider: "claude", providerLabel: "Claude API" }
+    );
+  }
+
+  // Google Gemini API
+  const key = process.env.GEMINI_API_KEY.trim();
+  const model = String(body.model || process.env.GEMINI_MODEL || "gemini-3.8-flash").trim();
+  const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
+
+  let upstream;
+  try {
+    upstream = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -161,50 +221,18 @@ export default async (req) => {
         generationConfig: { temperature }
       })
     });
-
-    if (!upstream.ok) {
-      const txt = await upstream.text().catch(() => "");
-      return jsonError(upstream.status, txt.slice(0, 240) || `Error Gemini HTTP ${upstream.status}`);
-    }
-
-    return pipeUpstreamSSE(
-      upstream.body,
-      (json) => (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join(""),
-      { model, provider: "gemini", providerLabel: "Gemini API" }
-    );
+  } catch (err) {
+    return jsonError(504, cleanErrorMessage(504, err.message));
   }
-
-  // OpenRouter
-  const key = process.env.OPENROUTER_API_KEY.trim();
-  const model = String(body.model || process.env.OPENROUTER_MODEL || "openrouter/free").trim();
-
-  const upstream = await fetch(OPENROUTER_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${key}`,
-      "HTTP-Referer": process.env.SITE_URL || "https://netlify.app",
-      "X-Title": process.env.APP_NAME || "Eva Gallegos Abogados"
-    },
-    body: JSON.stringify({
-      model,
-      temperature,
-      stream: true,
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: query }
-      ]
-    })
-  });
 
   if (!upstream.ok) {
     const txt = await upstream.text().catch(() => "");
-    return jsonError(upstream.status, txt.slice(0, 240) || `Error OpenRouter HTTP ${upstream.status}`);
+    return jsonError(upstream.status, cleanErrorMessage(upstream.status, txt));
   }
 
   return pipeUpstreamSSE(
     upstream.body,
-    (json) => json.choices?.[0]?.delta?.content || "",
-    { model, provider: "openrouter", providerLabel: "OpenRouter" }
+    (json) => (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join(""),
+    { model, provider: "gemini", providerLabel: "Gemini API" }
   );
 };

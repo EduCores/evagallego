@@ -14,7 +14,7 @@
     waUrl
   } = window.EG_DATA;
   const { buildAnswer, retrieve, renderMarkdownLite, escapeHtml } = window.EG_RAG;
-  const OR = window.EG_OPENROUTER;
+  const OR = window.EG_AI;
 
   const $ = (id) => document.getElementById(id);
 
@@ -540,7 +540,7 @@
     };
     syncEngineLabel();
     window.addEventListener("storage", syncEngineLabel);
-    window.addEventListener("eg:openrouter-changed", syncEngineLabel);
+    window.addEventListener("eg:ai-changed", syncEngineLabel);
     window.addEventListener("focus", syncEngineLabel);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) syncEngineLabel();

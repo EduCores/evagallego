@@ -1,32 +1,32 @@
 // Netlify Function: GET /api/status
-// Indica al frontend si el servidor tiene API key configurada (sin exponer la clave).
+// Indica al frontend si el servidor tiene API key configurada (Claude o Gemini), sin exponer claves.
 
 export default async () => {
+  const hasClaude = Boolean((process.env.ANTHROPIC_API_KEY || "").trim());
   const hasGemini = Boolean((process.env.GEMINI_API_KEY || "").trim());
-  const hasOpenRouter = Boolean((process.env.OPENROUTER_API_KEY || "").trim());
 
   let provider = (process.env.AI_PROVIDER || "").toLowerCase().trim();
-  if (provider !== "gemini" && provider !== "openrouter") {
-    provider = hasGemini ? "gemini" : hasOpenRouter ? "openrouter" : "none";
+  if (provider !== "claude" && provider !== "gemini") {
+    provider = hasClaude ? "claude" : hasGemini ? "gemini" : "none";
   }
-  if (provider === "gemini" && !hasGemini && hasOpenRouter) provider = "openrouter";
-  if (provider === "openrouter" && !hasOpenRouter && hasGemini) provider = "gemini";
+  if (provider === "claude" && !hasClaude && hasGemini) provider = "gemini";
+  if (provider === "gemini" && !hasGemini && hasClaude) provider = "claude";
 
   const model =
-    provider === "gemini"
-      ? process.env.GEMINI_MODEL || "gemini-3.8-flash"
-      : provider === "openrouter"
-        ? process.env.OPENROUTER_MODEL || "openrouter/free"
+    provider === "claude"
+      ? process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6"
+      : provider === "gemini"
+        ? process.env.GEMINI_MODEL || "gemini-3.8-flash"
         : null;
 
   return new Response(
     JSON.stringify({
-      serverReady: hasGemini || hasOpenRouter,
+      serverReady: hasClaude || hasGemini,
       provider,
-      providerLabel: provider === "gemini" ? "Gemini API" : provider === "openrouter" ? "OpenRouter" : "RAG Local",
+      providerLabel: provider === "claude" ? "Claude API" : provider === "gemini" ? "Gemini API" : "RAG Local",
       model,
-      hasGemini,
-      hasOpenRouter
+      hasClaude,
+      hasGemini
     }),
     {
       status: 200,
