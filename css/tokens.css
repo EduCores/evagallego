@@ -71,23 +71,42 @@ html[data-theme="dark"] {
   --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.34);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.48);
 
-  /* Glassmorphism botones (Oscuro — efecto cristal marcado) */
+  /* Glassmorphism 3D Crystal-Capsule botones (Oscuro · Gama Navy & Gold) */
   --glass-blur: blur(18px) saturate(190%);
-  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.14) 100%);
-  --glass-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.11) 52%, rgba(255, 255, 255, 0.22) 100%);
-  --glass-border: rgba(255, 255, 255, 0.32);
-  --glass-border-bottom: rgba(255, 255, 255, 0.12);
-  --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.52), inset 0 -1px 2px rgba(0, 0, 0, 0.28);
-  --glass-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.22);
-  --glass-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.44), 0 0 18px rgba(200, 169, 106, 0.28);
-  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 46%, transparent 52%);
-  --glass-gold-bg: linear-gradient(145deg, rgba(232, 206, 148, 0.5) 0%, rgba(181, 146, 76, 0.26) 55%, rgba(200, 169, 106, 0.42) 100%);
-  --glass-gold-border: rgba(232, 206, 148, 0.72);
-  --glass-gold-ink: #fff8e7;
-  --glass-gold-soft-bg: linear-gradient(145deg, rgba(200, 169, 106, 0.34) 0%, rgba(200, 169, 106, 0.12) 55%, rgba(200, 169, 106, 0.22) 100%);
-  --glass-gold-soft-hover: linear-gradient(145deg, rgba(200, 169, 106, 0.46) 0%, rgba(200, 169, 106, 0.18) 55%, rgba(200, 169, 106, 0.3) 100%);
-  --glass-wa-bg: linear-gradient(145deg, rgba(94, 192, 149, 0.38) 0%, rgba(94, 192, 149, 0.12) 55%, rgba(94, 192, 149, 0.26) 100%);
-  --glass-wa-hover: linear-gradient(145deg, rgba(94, 192, 149, 0.5) 0%, rgba(94, 192, 149, 0.18) 55%, rgba(94, 192, 149, 0.34) 100%);
+  --glass-bg: linear-gradient(180deg, rgba(46, 86, 146, 0.72) 0%, rgba(17, 36, 68, 0.86) 54%, rgba(28, 58, 104, 0.78) 100%);
+  --glass-bg-hover: linear-gradient(180deg, rgba(235, 207, 144, 0.92) 0%, rgba(200, 169, 106, 0.82) 52%, rgba(168, 132, 62, 0.9) 100%);
+  --glass-bg-focus: linear-gradient(180deg, rgba(20, 42, 78, 0.94) 0%, rgba(8, 18, 36, 0.98) 100%);
+  --glass-bg-active: linear-gradient(180deg, rgba(244, 241, 234, 0.94) 0%, rgba(220, 226, 236, 0.86) 100%);
+  --glass-ink-hover: #09111f;
+  --glass-ink-active: #09111f;
+  --glass-border: rgba(164, 198, 248, 0.5);
+  --glass-border-bottom: rgba(88, 145, 230, 0.55);
+  --glass-ring: rgba(120, 168, 240, 0.16);
+  --glass-ring-hover: rgba(224, 197, 138, 0.34);
+  --glass-highlight:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -3px 7px rgba(84, 146, 238, 0.42),
+    inset 0 -1px 1px rgba(190, 220, 255, 0.45);
+  --glass-highlight-hover:
+    inset 0 1.5px 1.5px rgba(255, 252, 240, 0.88),
+    inset 0 -3px 8px rgba(154, 110, 32, 0.5),
+    inset 0 -1px 1.5px rgba(255, 240, 196, 0.85);
+  --glass-highlight-active:
+    inset 0 2px 4px rgba(11, 21, 38, 0.22),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 0 0 3px var(--glass-ring), 0 10px 22px rgba(4, 10, 24, 0.52), 0 3px 8px rgba(32, 82, 160, 0.28);
+  --glass-shadow-hover: 0 0 0 3px var(--glass-ring-hover), 0 12px 28px rgba(200, 169, 106, 0.42), 0 2px 10px rgba(235, 207, 144, 0.35);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 68%, transparent 100%);
+  --glass-flare: radial-gradient(circle at 86% 88%, rgba(255, 248, 220, 0.95) 0%, rgba(232, 202, 134, 0.45) 28%, transparent 62%),
+                 radial-gradient(circle at 14% 14%, rgba(255, 255, 255, 0.75) 0%, transparent 48%);
+  --glass-gold-bg: linear-gradient(180deg, rgba(238, 214, 156, 0.95) 0%, rgba(200, 169, 106, 0.9) 52%, rgba(164, 127, 56, 0.94) 100%);
+  --glass-gold-border: rgba(250, 234, 194, 0.82);
+  --glass-gold-ink: #09111f;
+  --glass-gold-shadow: 0 0 0 3px rgba(200, 169, 106, 0.2), 0 10px 24px rgba(180, 140, 62, 0.38), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --glass-gold-soft-bg: linear-gradient(180deg, rgba(200, 169, 106, 0.36) 0%, rgba(124, 96, 42, 0.26) 55%, rgba(200, 169, 106, 0.34) 100%);
+  --glass-gold-soft-hover: linear-gradient(180deg, rgba(235, 207, 144, 0.9) 0%, rgba(200, 169, 106, 0.82) 55%, rgba(168, 132, 62, 0.9) 100%);
+  --glass-wa-bg: linear-gradient(180deg, rgba(94, 192, 149, 0.56) 0%, rgba(34, 118, 82, 0.72) 55%, rgba(62, 162, 120, 0.64) 100%);
+  --glass-wa-hover: linear-gradient(180deg, rgba(122, 218, 174, 0.84) 0%, rgba(56, 154, 112, 0.86) 55%, rgba(84, 186, 142, 0.84) 100%);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --container: 1220px;
@@ -149,22 +168,41 @@ html[data-theme="light"] {
   --shadow-md: 0 12px 30px rgba(11, 21, 38, 0.1);
   --shadow-lg: 0 22px 54px rgba(11, 21, 38, 0.13);
 
-  /* Glassmorphism botones (Claro — efecto cristal marcado) */
-  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.38) 55%, rgba(255, 255, 255, 0.68) 100%);
-  --glass-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.56) 55%, rgba(255, 255, 255, 0.82) 100%);
-  --glass-border: rgba(255, 255, 255, 0.9);
-  --glass-border-bottom: rgba(11, 21, 38, 0.18);
-  --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 -1px 2px rgba(11, 21, 38, 0.08);
-  --glass-shadow: 0 8px 22px rgba(11, 21, 38, 0.12), 0 1px 4px rgba(11, 21, 38, 0.08);
-  --glass-shadow-hover: 0 12px 28px rgba(11, 21, 38, 0.16), 0 0 14px rgba(154, 116, 43, 0.2);
-  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 46%, transparent 52%);
-  --glass-gold-bg: linear-gradient(145deg, rgba(11, 21, 38, 0.68) 0%, rgba(26, 45, 74, 0.46) 55%, rgba(11, 21, 38, 0.6) 100%);
-  --glass-gold-border: rgba(11, 21, 38, 0.52);
+  /* Glassmorphism 3D Crystal-Capsule botones (Claro · Gama Marfil, Navy & Gold) */
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 234, 224, 0.82) 56%, rgba(248, 245, 238, 0.94) 100%);
+  --glass-bg-hover: linear-gradient(180deg, rgba(226, 194, 126, 0.95) 0%, rgba(186, 146, 68, 0.9) 54%, rgba(154, 116, 43, 0.94) 100%);
+  --glass-bg-focus: linear-gradient(180deg, rgba(22, 44, 78, 0.95) 0%, rgba(11, 21, 38, 0.98) 100%);
+  --glass-bg-active: linear-gradient(180deg, rgba(246, 244, 239, 0.98) 0%, rgba(228, 223, 212, 0.92) 100%);
+  --glass-ink-hover: #ffffff;
+  --glass-ink-active: #0b1526;
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-border-bottom: rgba(11, 21, 38, 0.22);
+  --glass-ring: rgba(11, 21, 38, 0.08);
+  --glass-ring-hover: rgba(154, 116, 43, 0.26);
+  --glass-highlight:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(11, 21, 38, 0.1),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.85);
+  --glass-highlight-hover:
+    inset 0 1.5px 1.5px rgba(255, 250, 235, 0.9),
+    inset 0 -3px 7px rgba(110, 78, 20, 0.45),
+    inset 0 -1px 1.5px rgba(255, 236, 184, 0.8);
+  --glass-highlight-active:
+    inset 0 2px 4px rgba(11, 21, 38, 0.18),
+    inset 0 -1px 1px rgba(255, 255, 255, 1);
+  --glass-shadow: 0 0 0 3px var(--glass-ring), 0 8px 18px rgba(11, 21, 38, 0.13), 0 2px 5px rgba(11, 21, 38, 0.08);
+  --glass-shadow-hover: 0 0 0 3px var(--glass-ring-hover), 0 10px 24px rgba(154, 116, 43, 0.34), 0 2px 8px rgba(154, 116, 43, 0.22);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.24) 68%, transparent 100%);
+  --glass-flare: radial-gradient(circle at 86% 88%, rgba(255, 248, 224, 0.95) 0%, rgba(214, 174, 96, 0.42) 28%, transparent 62%),
+                 radial-gradient(circle at 14% 14%, rgba(255, 255, 255, 0.85) 0%, transparent 48%);
+  --glass-gold-bg: linear-gradient(180deg, rgba(36, 66, 112, 0.94) 0%, rgba(15, 31, 58, 0.96) 54%, rgba(22, 46, 84, 0.95) 100%);
+  --glass-gold-border: rgba(132, 168, 224, 0.65);
   --glass-gold-ink: #ffffff;
-  --glass-gold-soft-bg: linear-gradient(145deg, rgba(154, 116, 43, 0.3) 0%, rgba(154, 116, 43, 0.1) 55%, rgba(154, 116, 43, 0.2) 100%);
-  --glass-gold-soft-hover: linear-gradient(145deg, rgba(154, 116, 43, 0.42) 0%, rgba(154, 116, 43, 0.16) 55%, rgba(154, 116, 43, 0.28) 100%);
-  --glass-wa-bg: linear-gradient(145deg, rgba(31, 122, 84, 0.28) 0%, rgba(31, 122, 84, 0.1) 55%, rgba(31, 122, 84, 0.2) 100%);
-  --glass-wa-hover: linear-gradient(145deg, rgba(31, 122, 84, 0.38) 0%, rgba(31, 122, 84, 0.15) 55%, rgba(31, 122, 84, 0.28) 100%);
+  --glass-gold-shadow: 0 0 0 3px rgba(11, 21, 38, 0.12), 0 10px 22px rgba(11, 21, 38, 0.28), 0 2px 6px rgba(11, 21, 38, 0.18);
+  --glass-gold-soft-bg: linear-gradient(180deg, rgba(232, 210, 162, 0.64) 0%, rgba(186, 148, 72, 0.36) 55%, rgba(212, 178, 108, 0.56) 100%);
+  --glass-gold-soft-hover: linear-gradient(180deg, rgba(226, 194, 126, 0.95) 0%, rgba(186, 146, 68, 0.9) 55%, rgba(154, 116, 43, 0.94) 100%);
+  --glass-wa-bg: linear-gradient(180deg, rgba(64, 166, 122, 0.88) 0%, rgba(31, 122, 84, 0.92) 55%, rgba(44, 144, 102, 0.9) 100%);
+  --glass-wa-hover: linear-gradient(180deg, rgba(78, 184, 138, 0.96) 0%, rgba(36, 138, 96, 0.95) 55%, rgba(52, 158, 114, 0.96) 100%);
 }
 
 *,
@@ -221,101 +259,156 @@ button {
   margin-inline: auto;
 }
 
-/* Botones globales (Glassmorphism) */
+/* Botones globales (3D Crystal-Capsule Glassmorphism · Gama Navy & Gold) */
 .eg-btn {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--glass-border);
+  padding: 11px 22px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--glass-border);
   border-bottom-color: var(--glass-border-bottom);
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
   color: var(--ink-primary);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
   line-height: 1;
-  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), transform 0.15s var(--ease), color 0.18s var(--ease), filter 0.18s var(--ease);
+  letter-spacing: -0.01em;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.22s var(--ease), transform 0.16s var(--ease), color 0.18s var(--ease), filter 0.18s var(--ease);
   white-space: nowrap;
 }
 
 .eg-btn::before {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 6px;
+  right: 6px;
+  top: 2px;
+  height: 46%;
+  border-radius: var(--r-pill);
   background: var(--glass-sheen);
   pointer-events: none;
+  z-index: 0;
+}
+
+.eg-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-pill);
+  background: var(--glass-flare);
+  opacity: 0;
+  transition: opacity 0.22s var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eg-btn > * {
+  position: relative;
+  z-index: 1;
 }
 
 .eg-btn:hover {
   background: var(--glass-bg-hover);
-  border-color: var(--gold);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
-  transform: translateY(-1px);
+  border-color: var(--gold-bright);
+  color: var(--glass-ink-hover);
+  box-shadow: var(--glass-highlight-hover), var(--glass-shadow-hover);
+  transform: translateY(-1.5px);
+}
+
+.eg-btn:hover::after {
+  opacity: 0.9;
+}
+
+.eg-btn:focus-visible {
+  outline: none;
+  background: var(--glass-bg-focus);
+  color: #f8fafc;
+  border-color: var(--gold-bright);
+  box-shadow: var(--glass-highlight), 0 0 0 3px rgba(224, 197, 138, 0.55), 0 10px 24px rgba(7, 14, 26, 0.55);
 }
 
 .eg-btn:active {
-  transform: translateY(0.5px) scale(0.99);
+  background: var(--glass-bg-active);
+  color: var(--glass-ink-active);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--glass-highlight-active), 0 0 0 3px var(--glass-ring), 0 3px 10px rgba(0, 0, 0, 0.22);
+  transform: translateY(1px) scale(0.975);
 }
 
 .eg-btn.primary {
   background: var(--glass-gold-bg);
   border-color: var(--glass-gold-border);
   color: var(--glass-gold-ink);
-  font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  font-weight: 700;
+  box-shadow: var(--glass-highlight-hover), var(--glass-gold-shadow);
 }
 
 html[data-theme="light"] .eg-btn.primary {
   background: var(--glass-gold-bg);
   border-color: var(--glass-gold-border);
   color: var(--glass-gold-ink);
+  box-shadow: var(--glass-highlight), var(--glass-gold-shadow);
 }
 
 .eg-btn.primary:hover {
-  background: var(--glass-gold-bg);
-  filter: brightness(1.08);
-  border-color: var(--gold-bright);
+  background: var(--glass-bg-hover);
+  color: var(--glass-ink-hover);
+  border-color: #fff3d1;
+  box-shadow: var(--glass-highlight-hover), var(--glass-shadow-hover);
 }
 
 .eg-btn.ghost-gold {
-  border-color: var(--line-gold);
+  border-color: rgba(224, 197, 138, 0.58);
   color: var(--gold-bright);
   background: var(--glass-gold-soft-bg);
 }
 
 .eg-btn.ghost-gold:hover {
   background: var(--glass-gold-soft-hover);
-  border-color: var(--gold);
+  color: var(--glass-ink-hover);
+  border-color: #fff3d1;
 }
 
 .eg-btn.wa {
-  border-color: rgba(94, 192, 149, 0.45);
-  color: var(--ok-ink);
+  border-color: rgba(142, 232, 190, 0.65);
+  color: #f4fff9;
   background: var(--glass-wa-bg);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -3px 7px rgba(20, 90, 62, 0.45),
+    0 0 0 3px rgba(94, 192, 149, 0.18),
+    0 10px 22px rgba(20, 96, 66, 0.34);
 }
 
 .eg-btn.wa:hover {
   background: var(--glass-wa-hover);
-  border-color: var(--ok);
+  color: #ffffff;
+  border-color: #b4f5d6;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 8px rgba(20, 90, 62, 0.45),
+    0 0 0 3px rgba(94, 192, 149, 0.32),
+    0 12px 28px rgba(48, 168, 120, 0.45);
 }
 
 .eg-btn.sm {
-  padding: 7px 12px;
+  padding: 8px 15px;
   font-size: 13px;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-pill);
 }
 
 .eg-btn.xs {
-  padding: 5px 9px;
+  padding: 6px 12px;
   font-size: 12px;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-pill);
 }
 
 .eg-pill {

@@ -370,24 +370,46 @@ body.public-body {
 }
 
 .q-chip {
-  padding: 6px 12px;
+  position: relative;
+  overflow: hidden;
+  padding: 6px 14px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--glass-border);
+  border: 1.5px solid var(--glass-border);
+  border-bottom-color: var(--glass-border-bottom);
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-highlight), 0 4px 12px rgba(0, 0, 0, 0.12);
-  color: var(--ink-secondary);
+  box-shadow: var(--glass-highlight), 0 0 0 2px var(--glass-ring), 0 6px 14px rgba(0, 0, 0, 0.22);
+  color: var(--ink-primary);
   font-size: 12.5px;
-  transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background 0.15s var(--ease), transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+  font-weight: 500;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease), transform 0.15s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.q-chip::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 2px;
+  height: 44%;
+  border-radius: var(--r-pill);
+  background: var(--glass-sheen);
+  pointer-events: none;
 }
 
 .q-chip:hover {
-  border-color: var(--gold);
-  color: var(--gold-bright);
-  background: var(--glass-gold-soft-bg);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
-  transform: translateY(-1px);
+  border-color: var(--gold-bright);
+  color: var(--glass-ink-hover);
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-highlight-hover), var(--glass-shadow-hover);
+  transform: translateY(-1.5px);
+}
+
+.q-chip:active {
+  background: var(--glass-bg-active);
+  color: var(--glass-ink-active);
+  transform: translateY(1px) scale(0.98);
 }
 
 .composer-disclaimer {
