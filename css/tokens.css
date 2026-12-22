@@ -399,11 +399,28 @@ html[data-theme="light"] .eg-btn.primary:hover {
   transform: translateY(-1px);
 }
 
-/* Botón Toggle Tema */
+/* Toggle Tema (solo icono) */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 4px 6px;
+  font-size: 18px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.12);
+  opacity: 0.9;
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
 }
 
 /* Toast notifications */
