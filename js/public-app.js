@@ -378,8 +378,10 @@
      4. Paquetes (Ofertas), Tarifario y Carro
      ------------------------------------------------------------------------ */
   function initPacksAndTariff() {
-    $("packsGrid").innerHTML = PACKS.map(
-      (p) => `
+    const packsGrid = $("packsGrid");
+    if (packsGrid) {
+      packsGrid.innerHTML = PACKS.map(
+        (p) => `
       <article class="pack-card ${p.featured ? "featured" : ""}">
         <div>
           <span class="eg-pill">${escapeHtml(p.badge)}</span>
@@ -400,17 +402,18 @@
         </div>
       </article>
     `
-    ).join("");
+      ).join("");
 
-    document.querySelectorAll("[data-add-pack]").forEach((btn) => {
-      btn.onclick = () => {
-        const pk = PACKS.find((x) => x.id === btn.dataset.addPack);
-        if (pk) {
-          addToCart({ id: pk.id, name: pk.name, price: pk.price });
-          openCart();
-        }
-      };
-    });
+      document.querySelectorAll("[data-add-pack]").forEach((btn) => {
+        btn.onclick = () => {
+          const pk = PACKS.find((x) => x.id === btn.dataset.addPack);
+          if (pk) {
+            addToCart({ id: pk.id, name: pk.name, price: pk.price });
+            openCart();
+          }
+        };
+      });
+    }
 
     // Tarifario en tarjetas estilo Ofertas (sin precios $, 3 columnas en notebook/desktop)
     const tList = $("tariffList");
@@ -427,10 +430,17 @@
             <p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted)">${escapeHtml(item.note)}</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="eg-btn primary sm" href="${waUrl(`Hola, necesito asesoría sobre: ${item.name} (${item.area}).`)}" target="_blank" rel="noopener">Asesoría</a>
+            <button type="button" class="eg-btn primary sm" data-tariff-ask="${escapeHtml(`Necesito asesoría sobre ${item.name} (${item.area}) en Chile. ¿Qué requisitos, plazos y pasos debo considerar?`)}">Asesoría</button>
+            <a class="eg-btn wa sm" href="${waUrl(`Hola, necesito asesoría sobre: ${item.name} (${item.area}).`)}" target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </article>
       `).join("");
+
+      tList.querySelectorAll("[data-tariff-ask]").forEach((btn) => {
+        btn.onclick = () => {
+          if (window.EG_PUBLIC_ASK) window.EG_PUBLIC_ASK(btn.dataset.tariffAsk);
+        };
+      });
     }
 
     renderTariff();
