@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
   <link rel="stylesheet" href="css/tokens.css?v=resp10">
-  <link rel="stylesheet" href="css/admin.css?v=resp14">
+  <link rel="stylesheet" href="css/admin.css?v=resp15">
   <script src="js/theme.js?v=uicons2"></script>
 </head>
 <body class="admin-body">
@@ -23,7 +23,10 @@
         <a class="brand-mark" href="admin.html" style="font-size:13.5px">
           <b>Eva</b><i></i><span>Gallegos</span>
         </a>
-        <span class="eg-pill" style="font-size:10px">Admin</span>
+        <div class="ws-brand-actions">
+          <span class="eg-pill" style="font-size:10px">Admin</span>
+          <button type="button" class="eg-btn xs mobile-only ws-drawer-close" id="wsCloseSidebarBtn" aria-label="Cerrar menú"><i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
+        </div>
       </div>
 
       <div class="ws-side-scroll">
@@ -212,9 +215,11 @@
       <div class="ws-insp-tabs">
         <button type="button" class="ws-insp-tab active" data-insp-tab="sources">Fuentes verificables</button>
         <button type="button" class="ws-insp-tab" data-insp-tab="project">Proyecto y archivos</button>
+        <button type="button" class="eg-btn xs mobile-only ws-drawer-close" id="wsCloseInspectorBtn" aria-label="Cerrar panel"><i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
       </div>
       <div class="ws-insp-body" id="wsInspectorBody"></div>
     </aside>
+    <div class="ws-drawer-backdrop" id="wsDrawerBackdrop" aria-hidden="true"></div>
   </div>
 
   <!-- Modal Nuevo Proyecto -->
@@ -319,6 +324,6 @@
   <script src="js/legal-data.js?v=uicons6"></script>
   <script src="js/rag-engine.js?v=resp7"></script>
   <script src="js/ai-client.js?v=resp13"></script>
-  <script src="js/admin-app.js?v=uicons3"></script>
+  <script src="js/admin-app.js?v=uicons4"></script>
 </body>
 </html>

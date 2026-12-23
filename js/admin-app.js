@@ -443,22 +443,35 @@
   function syncPanelButtons() {
     const sbBtn = $("wsToggleSidebarBtn");
     const inspBtn = $("wsToggleInspectorBtn");
+    const backdrop = $("wsDrawerBackdrop");
+    const sbOpen = isSidebarVisible();
+    const inspOpen = isInspectorVisible();
+
     if (sbBtn) {
-      const open = isSidebarVisible();
-      sbBtn.setAttribute("aria-expanded", String(open));
-      sbBtn.innerHTML = open
+      sbBtn.setAttribute("aria-expanded", String(sbOpen));
+      sbBtn.innerHTML = sbOpen
         ? '<i class="fi fi-rr-sidebar" aria-hidden="true"></i> Ocultar menú'
         : '<i class="fi fi-rr-sidebar" aria-hidden="true"></i> Mostrar menú';
-      sbBtn.title = open ? "Ocultar columna izquierda" : "Mostrar columna izquierda";
+      sbBtn.title = sbOpen ? "Ocultar columna izquierda" : "Mostrar columna izquierda";
     }
     if (inspBtn) {
-      const open = isInspectorVisible();
-      inspBtn.setAttribute("aria-expanded", String(open));
-      inspBtn.innerHTML = open
+      inspBtn.setAttribute("aria-expanded", String(inspOpen));
+      inspBtn.innerHTML = inspOpen
         ? '<i class="fi fi-rr-sidebar-flip" aria-hidden="true"></i> Ocultar panel'
         : '<i class="fi fi-rr-sidebar-flip" aria-hidden="true"></i> Mostrar panel';
-      inspBtn.title = open ? "Ocultar columna derecha (Fuentes / Proyecto)" : "Mostrar columna derecha (Fuentes / Proyecto)";
+      inspBtn.title = inspOpen ? "Ocultar columna derecha (Fuentes / Proyecto)" : "Mostrar columna derecha (Fuentes / Proyecto)";
     }
+    if (backdrop) {
+      backdrop.classList.toggle("open", window.innerWidth <= 820 && (sbOpen || inspOpen));
+    }
+  }
+
+  function closeMobileDrawers() {
+    const app = $("wsApp");
+    const sb = $("wsSidebar");
+    if (sb) sb.classList.remove("mobile-open");
+    if (app && window.innerWidth <= 820) app.classList.remove("inspector-force-open");
+    syncPanelButtons();
   }
 
   function toggleSidebar(forceState) {
@@ -495,6 +508,8 @@
 
   function openInspectorOnNarrow() {
     const app = $("wsApp");
+    const sb = $("wsSidebar");
+    if (window.innerWidth <= 820 && sb) sb.classList.remove("mobile-open");
     app.classList.remove("inspector-hidden");
     app.classList.add("inspector-force-open");
     state.inspectorHidden = false;
@@ -955,6 +970,20 @@
     if ($("wsToggleSidebarBtn")) {
       $("wsToggleSidebarBtn").onclick = () => toggleSidebar();
     }
+    if ($("wsCloseSidebarBtn")) {
+      $("wsCloseSidebarBtn").onclick = () => toggleSidebar(false);
+    }
+    if ($("wsCloseInspectorBtn")) {
+      $("wsCloseInspectorBtn").onclick = () => toggleInspector(false);
+    }
+    if ($("wsDrawerBackdrop")) {
+      $("wsDrawerBackdrop").onclick = closeMobileDrawers;
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || window.innerWidth > 820) return;
+      if ($("wsProjModalBg")?.classList.contains("open") || $("wsOrModalBg")?.classList.contains("open")) return;
+      closeMobileDrawers();
+    });
 
     $("wsExportChatBtn").onclick = () => {
       const conv = getActiveConv();
