@@ -341,7 +341,7 @@ body.public-body {
 .composer-row {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 10px;
   border: 2px solid transparent;
   border-radius: var(--r-md);
@@ -394,15 +394,16 @@ html[data-theme="light"] .composer-row:focus-within {
 
 .composer-row textarea {
   flex: 1;
+  height: 44px;
   min-height: 44px;
   max-height: 150px;
   resize: none;
   background: transparent;
   border: none;
   outline: none;
-  padding: 8px 6px;
+  padding: 11px 8px;
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 22px;
   color: var(--ink-primary);
 }
 
@@ -1249,9 +1250,11 @@ html[data-theme="light"] .composer-row:focus-within {
   }
   .composer-row textarea {
     grid-column: 1 / -1;
-    min-height: 52px;
+    height: 46px;
+    min-height: 46px;
     font-size: 16px;
-    padding: 4px 2px;
+    line-height: 24px;
+    padding: 11px 4px;
   }
   .composer-row label.eg-btn {
     grid-row: 2;
