@@ -656,11 +656,7 @@ html[data-theme="light"] .composer-row:focus-within {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(7, 14, 26, 0.34);
-}
-
-html[data-theme="light"] .cot-head {
-  background: rgba(255, 255, 255, 0.44);
+  background: transparent;
 }
 
 .cot-head strong {
