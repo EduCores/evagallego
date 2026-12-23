@@ -742,7 +742,7 @@ html[data-theme="light"] .cot-opt:hover {
 /* Slider vertical de conceptos en #cotizar */
 .cot-vslider {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 36px;
+  grid-template-columns: minmax(0, 1fr) 32px;
   gap: 10px;
   align-items: stretch;
   outline: none;
@@ -819,15 +819,16 @@ html[data-theme="light"] .cot-opt:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  align-self: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .cot-vnav {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  min-height: 32px;
+  min-height: 28px;
   justify-content: center;
 }
 
@@ -835,12 +836,12 @@ html[data-theme="light"] .cot-opt:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
 }
 
 .cot-vdot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   padding: 0;
   border: none;
   border-radius: 4px;
@@ -850,7 +851,7 @@ html[data-theme="light"] .cot-opt:hover {
 }
 
 .cot-vdot.active {
-  height: 22px;
+  height: 16px;
   background: var(--gold);
 }
 
