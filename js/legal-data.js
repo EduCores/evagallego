@@ -275,6 +275,7 @@ window.EG_DATA = (function () {
   const DEMAND_TYPES = [
     {
       id: "deuda",
+      icon: "fi-rr-hand-holding-usd",
       title: "Me deben dinero",
       subtitle: "Facturas, cheques, pagarés",
       lawyer: "LE",
@@ -291,6 +292,7 @@ window.EG_DATA = (function () {
     },
     {
       id: "arriendo",
+      icon: "fi-rr-home",
       title: "Mi arrendatario no paga",
       subtitle: "Término de arriendo y desalojo (Ley 21.461)",
       lawyer: "LE",
@@ -308,6 +310,7 @@ window.EG_DATA = (function () {
     },
     {
       id: "demandado",
+      icon: "fi-rr-shield-exclamation",
       title: "Me demandaron",
       subtitle: "Defensa urgente en tribunales",
       lawyer: "LE",
@@ -326,6 +329,7 @@ window.EG_DATA = (function () {
     },
     {
       id: "laboral",
+      icon: "fi-rr-briefcase",
       title: "Conflicto laboral",
       subtitle: "Despidos, finiquitos, tutela",
       lawyer: "PG",
@@ -343,6 +347,7 @@ window.EG_DATA = (function () {
     },
     {
       id: "civil",
+      icon: "fi-rr-scale",
       title: "Demanda civil o comercial",
       subtitle: "Contratos, daños, incumplimientos",
       lawyer: "LE",
@@ -359,6 +364,7 @@ window.EG_DATA = (function () {
     },
     {
       id: "otro",
+      icon: "fi-rr-building",
       title: "Empresa, contrato o marca",
       subtitle: "SpA, pactos de socios, registro INAPI",
       lawyer: "PG",
