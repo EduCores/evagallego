@@ -209,7 +209,7 @@
     if (!conv || !conv.messages.length) {
       feed.innerHTML = `
         <div class="ws-empty">
-          <span class="eg-pill">Workspace Diario · Eva Gallegos Abogados</span>
+          <span class="eg-pill">Workspace Jurídico</span>
           <h1>Investigación jurídica, documentos y escritos</h1>
           <p>Trabaja con citas verificables de BCN, Poder Judicial, Contraloría, DT y SII, combinadas con los archivos del proyecto activo.</p>
           <div class="tpl-grid">
@@ -608,7 +608,7 @@
         <article class="ws-card" style="display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
             <span class="eg-pill">${escapeHtml(doc.origin)}</span>
-            <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted)">${escapeHtml(doc.date)}</span>
+            <span style="font-family:var(--font-sans);font-size:11.5px;color:var(--ink-muted)">${escapeHtml(doc.date)}</span>
           </div>
           <h3 style="margin:2px 0;font-family:var(--font-serif);font-size:18px">${escapeHtml(doc.source)} · ${escapeHtml(doc.ref)}</h3>
           <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">${escapeHtml(doc.excerpt)}</p>
@@ -666,7 +666,7 @@
       (item) => `
       <article class="ws-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
         <div>
-          <small style="font-family:var(--font-mono);color:var(--gold);text-transform:uppercase;font-size:11px">${escapeHtml(item.kind)}</small>
+          <small style="font-family:var(--font-sans);font-weight:600;letter-spacing:0.06em;color:var(--gold);text-transform:uppercase;font-size:11px">${escapeHtml(item.kind)}</small>
           <h3 style="margin:4px 0;font-family:var(--font-serif);font-size:17px">${escapeHtml(item.title)}</h3>
           <p style="margin:0;font-size:13px;color:var(--ink-secondary)">${escapeHtml(item.subtitle)}</p>
         </div>
@@ -949,14 +949,8 @@
     window.addEventListener("resize", syncPanelButtons);
 
     $("wsToggleInspectorBtn").onclick = () => toggleInspector();
-    if ($("wsCollapseInspectorBtn")) {
-      $("wsCollapseInspectorBtn").onclick = () => toggleInspector(false);
-    }
     if ($("wsToggleSidebarBtn")) {
       $("wsToggleSidebarBtn").onclick = () => toggleSidebar();
-    }
-    if ($("wsCollapseSidebarBtn")) {
-      $("wsCollapseSidebarBtn").onclick = () => toggleSidebar(false);
     }
 
     $("wsExportChatBtn").onclick = () => {

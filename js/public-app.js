@@ -306,30 +306,158 @@
      ------------------------------------------------------------------------ */
   function initCotizador() {
     const body = $("cotizadorBody");
+    let activeIdx = 0;
+    let autoTimer = null;
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
 
     function renderStep0() {
+      stopAuto();
+      const total = DEMAND_TYPES.length;
+
       body.innerHTML = `
-        <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:14px">Elige tu situación para recibir evaluación directa con un abogado especialista:</p>
-        <div class="cot-options">
-          ${DEMAND_TYPES.map(
-            (d) => `
-            <button type="button" class="cot-opt" data-demand-id="${d.id}">
-              <b>${escapeHtml(d.title)}</b>
-              <small>${escapeHtml(d.subtitle)}</small>
-            </button>
-          `
-          ).join("")}
-        </div>
-        <div style="margin-top:14px">
-          <a class="eg-btn wa sm" style="width:100%" href="${waUrl("Hola, necesito orientación judicial con un abogado de Eva Gallegos.")}" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+        <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:13.5px">Desliza o selecciona tu situación para evaluación directa con un abogado especialista:</p>
+        <div class="cot-vslider" tabindex="0" aria-roledescription="carousel" aria-label="Conceptos judiciales">
+          <div class="cot-vslider-viewport">
+            <div class="cot-vslider-track" id="cotVTrack">
+              ${DEMAND_TYPES.map(
+                (d, i) => `
+                <article class="cot-vslide" data-slide="${i}" aria-hidden="${i !== activeIdx}">
+                  <div>
+                    <div class="cot-vslide-head">
+                      <span class="eg-pill">${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")} · ${escapeHtml(LAWYERS[d.lawyer].role)}</span>
+                      ${d.urgent ? `<span class="eg-pill ok">Urgente</span>` : ""}
+                    </div>
+                    <h4 class="cot-vslide-title">${escapeHtml(d.title)}</h4>
+                    <p class="cot-vslide-sub">${escapeHtml(d.subtitle)}</p>
+                    <ul class="cot-vslide-list">
+                      ${d.includes
+                        .slice(0, 2)
+                        .map((inc) => `<li>${escapeHtml(inc)}</li>`)
+                        .join("")}
+                    </ul>
+                  </div>
+                  <div class="cot-vslide-actions">
+                    <button type="button" class="eg-btn primary sm" data-demand-id="${d.id}">Evaluar caso <i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>
+                    <a class="eg-btn wa sm" href="${waUrl("Hola, necesito evaluación judicial en Eva Gallegos sobre: " + d.title)}" target="_blank" rel="noopener">WhatsApp</a>
+                  </div>
+                </article>
+              `
+              ).join("")}
+            </div>
+          </div>
+          <div class="cot-vslider-rail">
+            <button type="button" class="eg-btn xs cot-vnav" id="cotPrevSlide" aria-label="Concepto anterior"><i class="fi fi-rr-angle-small-up" aria-hidden="true"></i></button>
+            <div class="cot-vslider-dots">
+              ${DEMAND_TYPES.map(
+                (d, i) =>
+                  `<button type="button" class="cot-vdot${i === activeIdx ? " active" : ""}" data-slide-idx="${i}" aria-label="${escapeHtml(d.title)}"${i === activeIdx ? ' aria-current="true"' : ""}></button>`
+              ).join("")}
+            </div>
+            <button type="button" class="eg-btn xs cot-vnav" id="cotNextSlide" aria-label="Siguiente concepto"><i class="fi fi-rr-angle-small-down" aria-hidden="true"></i></button>
+          </div>
         </div>
       `;
-      body.querySelectorAll("[data-demand-id]").forEach((btn) => {
-        btn.onclick = () => renderStep1(DEMAND_TYPES.find((x) => x.id === btn.dataset.demandId));
+
+      const slider = body.querySelector(".cot-vslider");
+      const viewport = body.querySelector(".cot-vslider-viewport");
+      const track = $("cotVTrack");
+      const slides = [...body.querySelectorAll(".cot-vslide")];
+      const dots = [...body.querySelectorAll(".cot-vdot")];
+
+      function goTo(idx) {
+        activeIdx = (idx + total) % total;
+        track.style.transform = `translateY(-${activeIdx * 100}%)`;
+        slides.forEach((s, i) => s.setAttribute("aria-hidden", String(i !== activeIdx)));
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIdx;
+          dot.classList.toggle("active", isActive);
+          if (isActive) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+
+      function startAuto() {
+        if (prefersReduced) return;
+        stopAuto();
+        autoTimer = setInterval(() => goTo(activeIdx + 1), 5500);
+      }
+
+      goTo(activeIdx);
+
+      $("cotPrevSlide").onclick = () => {
+        goTo(activeIdx - 1);
+        startAuto();
+      };
+      $("cotNextSlide").onclick = () => {
+        goTo(activeIdx + 1);
+        startAuto();
+      };
+      dots.forEach((dot) => {
+        dot.onclick = () => {
+          goTo(Number(dot.dataset.slideIdx));
+          startAuto();
+        };
       });
+
+      slider.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          goTo(activeIdx - 1);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          goTo(activeIdx + 1);
+        }
+      });
+
+      let touchStartY = null;
+      viewport.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      viewport.addEventListener(
+        "touchend",
+        (e) => {
+          if (touchStartY == null) return;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          touchStartY = null;
+          if (Math.abs(dy) >= 36) {
+            goTo(activeIdx + (dy < 0 ? 1 : -1));
+            startAuto();
+          }
+        },
+        { passive: true }
+      );
+
+      slider.addEventListener("mouseenter", stopAuto);
+      slider.addEventListener("focusin", stopAuto);
+      slider.addEventListener("mouseleave", startAuto);
+      slider.addEventListener("focusout", (e) => {
+        if (!slider.contains(e.relatedTarget)) startAuto();
+      });
+
+      body.querySelectorAll("[data-demand-id]").forEach((btn) => {
+        btn.onclick = () => {
+          stopAuto();
+          renderStep1(DEMAND_TYPES.find((x) => x.id === btn.dataset.demandId));
+        };
+      });
+
+      startAuto();
     }
 
     function renderStep1(demand) {
+      stopAuto();
       const choices =
         demand.kind === "amount"
           ? ["Cuantía menor", "Cuantía media", "Cuantía alta", "Gran cuantía / corporativa"]
@@ -356,6 +484,7 @@
     }
 
     function renderStep2(demand, choice) {
+      stopAuto();
       const lawyer = LAWYERS[demand.lawyer];
       body.innerHTML = `
         <div class="cot-step-box">
