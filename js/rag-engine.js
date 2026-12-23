@@ -140,8 +140,8 @@ window.EG_RAG = (function () {
         <div class="ai-cta-box">
           <span>¿Necesitas revisar tu caso concreto o presentar un escrito?</span>
           <div class="ai-cta-actions">
-            <a class="eg-btn xs primary" href="#inicio">Cotizar caso abajo ↓</a>
-            <a class="eg-btn xs wa" href="${window.EG_DATA.waUrl("Hola, hice una consulta en el Asistente IA de Eva Gallegos sobre: " + query.slice(0, 120))}" target="_blank" rel="noopener">Hablar con un abogado</a>
+            <a class="eg-btn sm primary" href="#inicio">Cotizar caso abajo ↓</a>
+            <a class="eg-btn sm wa" href="${window.EG_DATA.waUrl("Hola, hice una consulta en el Asistente IA de Eva Gallegos sobre: " + query.slice(0, 120))}" target="_blank" rel="noopener">Hablar con un abogado</a>
           </div>
         </div>
       `;
