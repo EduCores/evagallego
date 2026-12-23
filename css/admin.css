@@ -248,8 +248,13 @@ body.admin-body {
 
 .ws-top-left {
   flex: 1;
-  min-width: 0;
+  min-width: 140px;
   flex-wrap: nowrap;
+}
+
+.ws-top-right {
+  margin-left: auto;
+  justify-content: flex-end;
 }
 
 #wsTopTitle {
@@ -261,7 +266,6 @@ body.admin-body {
 }
 
 #wsToggleInspectorBtn {
-  margin-left: auto;
   flex-shrink: 0;
 }
 
@@ -797,17 +801,31 @@ body.admin-body {
     transform: translateX(0);
   }
   .ws-topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     padding: 8px 12px;
     gap: 8px;
     min-height: auto;
   }
   .ws-top-left {
-    width: 100%;
-    justify-content: space-between;
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    justify-content: flex-start;
     gap: 8px;
   }
+  #wsToggleInspectorBtn {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
   .ws-top-right {
+    grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
