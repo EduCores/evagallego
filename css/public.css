@@ -321,28 +321,15 @@ body.public-body {
   color: var(--ink-primary);
 }
 
-@keyframes composerGlow {
-  0%, 100% {
-    border-color: var(--line-gold);
-    box-shadow: 0 0 0 1px rgba(200, 169, 106, 0.12), 0 4px 18px rgba(200, 169, 106, 0.08);
-  }
-  50% {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 2px rgba(200, 169, 106, 0.22), 0 6px 26px rgba(200, 169, 106, 0.18);
-  }
+@property --composer-angle {
+  syntax: "<angle>";
+  initial-value: 135deg;
+  inherits: false;
 }
 
-@keyframes composerEdgeSweep {
-  0% {
-    background-position: 200% 0;
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.95;
-  }
-  100% {
-    background-position: -200% 0;
-    opacity: 0.35;
+@keyframes composerOrbit {
+  to {
+    --composer-angle: 495deg;
   }
 }
 
@@ -351,45 +338,51 @@ body.public-body {
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  background: var(--bg-navy);
-  border: 1px solid var(--line-gold);
+  border: 2px solid transparent;
   border-radius: var(--r-md);
   padding: 8px 10px;
-  transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-  animation: composerGlow 4.2s ease-in-out infinite;
+  background:
+    linear-gradient(var(--bg-navy), var(--bg-navy)) padding-box,
+    conic-gradient(
+      from var(--composer-angle),
+      rgba(200, 169, 106, 0.2) 0deg,
+      rgba(200, 169, 106, 0.2) 250deg,
+      rgba(200, 169, 106, 0.72) 295deg,
+      #f3dfae 325deg,
+      rgba(200, 169, 106, 0.65) 345deg,
+      rgba(200, 169, 106, 0.2) 360deg
+    ) border-box;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(200, 169, 106, 0.08);
+  animation: composerOrbit 6.5s linear infinite;
+  transition: box-shadow 0.22s var(--ease);
 }
 
-.composer-row::before {
-  content: "";
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(224, 197, 138, 0.85) 50%, transparent 100%);
-  background-size: 200% 100%;
-  animation: composerEdgeSweep 5.5s ease-in-out infinite;
-  pointer-events: none;
+html[data-theme="light"] .composer-row {
+  background:
+    linear-gradient(var(--bg-navy), var(--bg-navy)) padding-box,
+    conic-gradient(
+      from var(--composer-angle),
+      rgba(154, 116, 43, 0.2) 0deg,
+      rgba(154, 116, 43, 0.2) 250deg,
+      rgba(154, 116, 43, 0.78) 295deg,
+      #d8b36a 325deg,
+      rgba(154, 116, 43, 0.68) 345deg,
+      rgba(154, 116, 43, 0.2) 360deg
+    ) border-box;
+  box-shadow: 0 4px 16px rgba(11, 21, 38, 0.08);
 }
 
 .composer-row:focus-within {
-  animation: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(200, 169, 106, 0.22), 0 8px 24px rgba(200, 169, 106, 0.16);
-}
-
-.composer-row:focus-within::before {
-  animation: none;
-  opacity: 0.75;
+  animation-duration: 9s;
+  box-shadow: 0 0 0 3px rgba(200, 169, 106, 0.18), 0 8px 26px rgba(0, 0, 0, 0.3);
 }
 
 html[data-theme="light"] .composer-row:focus-within {
-  box-shadow: 0 0 0 3px rgba(154, 116, 43, 0.18), 0 8px 22px rgba(154, 116, 43, 0.14);
+  box-shadow: 0 0 0 3px rgba(154, 116, 43, 0.16), 0 8px 22px rgba(11, 21, 38, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .composer-row,
-  .composer-row::before {
+  .composer-row {
     animation: none;
   }
 }
