@@ -99,10 +99,8 @@
       feed.scrollTop = feed.scrollHeight;
 
       const labelEl = $("pubEngineLabel");
-      if (labelEl && OR) {
-        labelEl.innerHTML = OR.isReady()
-          ? `<strong>Asistente Público</strong> · ${escapeHtml(OR.getActiveProviderLabel())} (${escapeHtml(OR.getActiveModel())})`
-          : `<strong>Asistente Público</strong> · Normativa chilena vigente`;
+      if (labelEl) {
+        labelEl.innerHTML = "<strong>Asistente Público</strong>";
       }
 
       const citations = retrieve(text, 3);
@@ -510,10 +508,8 @@
 
     const syncEngineLabel = () => {
       const labelEl = $("pubEngineLabel");
-      if (labelEl && OR) {
-        labelEl.innerHTML = OR.isReady()
-          ? `<strong>Asistente Público</strong> · ${escapeHtml(OR.getActiveProviderLabel())} (${escapeHtml(OR.getActiveModel())})`
-          : `<strong>Asistente Público</strong> · Normativa chilena vigente`;
+      if (labelEl) {
+        labelEl.innerHTML = "<strong>Asistente Público</strong>";
       }
     };
     const refreshGlobal = () => {
