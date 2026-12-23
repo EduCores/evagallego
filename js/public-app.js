@@ -13,7 +13,14 @@
     clp,
     waUrl
   } = window.EG_DATA;
-  const { buildAnswer, retrieve, renderMarkdownLite, escapeHtml } = window.EG_RAG;
+  const {
+    buildAnswer,
+    retrieve,
+    isGreeting,
+    buildGreetingResponse,
+    renderMarkdownLite,
+    escapeHtml
+  } = window.EG_RAG;
   const OR = window.EG_AI;
 
   const $ = (id) => document.getElementById(id);
@@ -103,7 +110,14 @@
         labelEl.innerHTML = "<strong>Asistente Público</strong>";
       }
 
-      const citations = retrieve(text, 3);
+      if (isGreeting(text) && filesSnapshot.length === 0) {
+        const greet = buildGreetingResponse("public");
+        loadingEl.innerHTML = `<div class="pub-bubble">${greet.html}</div>`;
+        feed.scrollTop = feed.scrollHeight;
+        return;
+      }
+
+      const citations = retrieve(text, 3, { allowFallback: false });
 
       const attachCiteButtons = (container, cites) => {
         container.querySelectorAll("[data-cite-idx]").forEach((btn) => {
@@ -149,7 +163,7 @@
                   </div>
                 </div>
               </div>
-              <div class="cite-strip">${renderCitesStrip(citations)}</div>
+              ${citations.length > 0 ? `<div class="cite-strip">${renderCitesStrip(citations)}</div>` : ""}
             `;
             attachCiteButtons(loadingEl, citations);
             feed.scrollTop = feed.scrollHeight;
@@ -163,7 +177,7 @@
             lastCitations = res.citations;
             loadingEl.innerHTML = `
               <div class="pub-bubble"><p style="color:var(--danger);font-size:13px"><strong>Error ${escapeHtml(OR.getActiveProviderLabel())}:</strong> ${escapeHtml(err.message)} — mostrando orientación RAG local.</p>${res.html}</div>
-              <div class="cite-strip">${renderCitesStrip(res.citations)}</div>
+              ${res.citations.length > 0 ? `<div class="cite-strip">${renderCitesStrip(res.citations)}</div>` : ""}
             `;
             attachCiteButtons(loadingEl, res.citations);
             feed.scrollTop = feed.scrollHeight;
@@ -181,7 +195,7 @@
 
         loadingEl.innerHTML = `
           <div class="pub-bubble">${res.html}</div>
-          <div class="cite-strip">${renderCitesStrip(res.citations)}</div>
+          ${res.citations.length > 0 ? `<div class="cite-strip">${renderCitesStrip(res.citations)}</div>` : ""}
         `;
         attachCiteButtons(loadingEl, res.citations);
         feed.scrollTop = feed.scrollHeight;

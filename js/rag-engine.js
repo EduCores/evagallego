@@ -12,25 +12,125 @@ window.EG_RAG = (function () {
       .replace(/[\u0300-\u036f]/g, "");
   }
 
+  const LEGAL_SCOPE_RE =
+    /\b(abogad[oa]s?|legal(es)?|ley(es)?|codigo|articulo|norma(tiva)?|tribunal(es)?|juzgado|corte|juicio|demanda\w*|denuncia\w*|querella\w*|recurso|apelacion|sentencia|plazo|notific\w*|despido\w*|despidieron|finiquito|laboral|trabaj\w*|sueldo|remuneracion|cotizacion\w*|bustos|karin|40\s*horas|empleador\w*|sindicato|licencia|arriend\w*|arrendatari\w*|desalojo|inmueble|renta\w*|propiedad|deuda\w*|deben|cobranza|factura\w*|cheque\w*|pagare\w*|embargo\w*|terceria|prescrip\w*|ejecutivo|contrato\w*|incumplimiento|indemniz\w*|perjuicio\w*|civil|comercial|penal|delito|imputado|fiscalia|familia|divorcio|alimentos?|pension|mediacion|tuicion|cuidado\s+personal|visitas|herencia|sucesion|posesion\s+efectiva|testamento|sociedad\w*|spa|ltda|eirl|empresa\w*|pyme\w*|estatuto\w*|pacto\s+de\s+socios|socios|diario\s+oficial|notaria|notarial|escritura|marca\w*|inapi|patente|propiedad\s+industrial|sii|ojv|oficina\s+judicial|pjud|bcn|clave\s+unica|tutoria|asesoria|cotiz\w*|honorario\w*|servicio\w*|eva\s+gallegos|luis\s+selim|patricio|whatsapp|contacto|consulta\w*|caso|causa|escrito\w*|poder|patrocinio|multa\w*|inspeccion|echaron|pega|garantia|choque|accidente|vecino\w*)\b/;
+
+  function isGreeting(query) {
+    const cleaned = normalize(query)
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleaned || cleaned.length > 60) return false;
+    return /^(hola+|buen(os|as)?\s+(dias?|tardes?|noches?)|buen\s+dia|saludos(\s+cordiales)?|que\s+tal|estimad[oa]s?|hey|hi|hello)(\s+(a\s+todos|equipo|abogados?|doctor(a)?|buen(os|as)?\s+(dias?|tardes?|noches?)|como\s+estan?|que\s+tal))*$/.test(
+      cleaned
+    );
+  }
+
+  function isLegalOrFirmTopic(query) {
+    return LEGAL_SCOPE_RE.test(normalize(query));
+  }
+
+  function getTimeGreeting() {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Buenos días";
+    if (hour < 20) return "Buenas tardes";
+    return "Buenas noches";
+  }
+
+  function buildGreetingResponse(audience = "public") {
+    const salutation = getTimeGreeting();
+    if (audience === "admin") {
+      return {
+        html: `
+          <h4>${salutation}, equipo de Eva Gallegos Abogados</h4>
+          <p>Estoy disponible para apoyar en análisis jurídico chileno, revisión de normativa vigente y redacción de escritos. <strong>¿En qué asunto o causa puedo ayudarle hoy?</strong></p>
+        `,
+        citations: [],
+        isGreeting: true,
+        modelTag: "Asistente Jurídico · Eva Gallegos"
+      };
+    }
+    return {
+      html: `
+        <h4>${salutation}, bienvenido a Eva Gallegos Abogados</h4>
+        <p>Soy el Asistente Jurídico IA del estudio. <strong>¿En qué asunto legal en Chile puedo ayudarle hoy?</strong></p>
+        <ul>
+          <li><strong>Laboral:</strong> despidos, finiquitos, tutela laboral y contratos de trabajo.</li>
+          <li><strong>Arriendos y Civil/Comercial:</strong> desalojos (Ley 21.461), cobranza de facturas/pagarés y defensa ante demandas.</li>
+          <li><strong>Empresas y Marcas:</strong> constitución de SpA, pactos de socios, asesoría pyme y registro ante INAPI.</li>
+          <li><strong>Familia y Normativa Chilena:</strong> divorcio, alimentos, mediación y consultas de la Biblioteca Legal.</li>
+        </ul>
+      `,
+      citations: [],
+      isGreeting: true,
+      modelTag: "Asistente Jurídico · Eva Gallegos"
+    };
+  }
+
+  function buildOutOfScopeResponse() {
+    return {
+      html: `
+        <h4>Consulta fuera de ámbito</h4>
+        <p>Agradecemos su mensaje. Este asistente está limitado exclusivamente a brindar orientación jurídica en Chile y a informar sobre los servicios de <strong>Eva Gallegos Abogados</strong>. No puedo responder consultas externas o genéricas ajenas al ámbito legal.</p>
+        <p>Con gusto puedo ayudarle con temas de derecho <strong>laboral</strong>, <strong>civil y comercial</strong>, <strong>arriendos (Ley 21.461)</strong>, <strong>cobranzas</strong>, <strong>constitución de sociedades (SpA)</strong>, <strong>marcas ante INAPI</strong> o <strong>familia</strong>.</p>
+        <div class="ai-cta-box">
+          <span>¿Necesitas revisar tu caso concreto o hablar con un abogado especialista?</span>
+          <div class="ai-cta-actions">
+            <a class="eg-btn sm primary" href="#inicio">Cotizar caso abajo ↓</a>
+            <a class="eg-btn sm wa" href="${window.EG_DATA.waUrl("Hola, quiero realizar una consulta legal en Eva Gallegos Abogados.")}" target="_blank" rel="noopener">Hablar con un abogado</a>
+          </div>
+        </div>
+      `,
+      citations: [],
+      outOfScope: true,
+      modelTag: "Ámbito Jurídico · Eva Gallegos"
+    };
+  }
+
+  const STOPWORDS = new Set([
+    "una", "uno", "unos", "unas", "los", "las", "del", "por", "para", "con", "sin",
+    "que", "como", "cual", "cuales", "cuando", "donde", "quien", "quienes", "esta",
+    "este", "estos", "estas", "ese", "esa", "esos", "esas", "sobre", "entre", "hacia",
+    "hasta", "desde", "pero", "mas", "muy", "tambien", "todo", "toda", "todos", "todas",
+    "algo", "algun", "alguno", "alguna", "cada", "otro", "otra", "otros", "otras",
+    "mis", "tus", "sus", "nos", "hay", "ser", "son", "fue", "puede", "puedo", "pueden",
+    "tengo", "tener", "tiene", "hacer", "hace", "dame", "dime", "hola", "buen", "bueno",
+    "buena", "buenos", "buenas", "dia", "dias", "tarde", "tardes", "noche", "noches",
+    "gracias", "favor", "saludos", "quiero", "necesito", "solo", "aun", "aqui", "ahi",
+    "alli", "asi", "bien", "mal", "sino", "cuyo", "cuya", "segun", "bajo", "ante",
+    "tras", "era", "sido", "estan", "estar", "han", "habia", "haber", "esto", "eso",
+    "aquel", "aquella", "saber", "ayuda", "ayudar", "puedes", "podria", "me", "mi", "tu"
+  ]);
+
   /* Recupera top-K normas/sentencias relevantes del corpus */
-  function retrieve(query, limit = 3) {
+  function retrieve(query, limit = 3, options = {}) {
+    const { allowFallback = true } = options;
     const q = normalize(query);
-    const tokens = q.split(/[^a-z0-9]+/).filter((t) => t.length > 2);
+    const tokens = q
+      .split(/[^a-z0-9]+/)
+      .filter((t) => t.length > 2 && !STOPWORDS.has(t));
 
     const scored = LEGAL_CORPUS.map((doc) => {
       let score = 0;
       const hay = normalize(doc.source + " " + doc.ref + " " + doc.excerpt + " " + doc.tags.join(" "));
+      const hayWords = hay.split(/[^a-z0-9]+/).filter(Boolean);
+      const haySet = new Set(hayWords);
       for (const tag of doc.tags) {
-        if (q.includes(normalize(tag))) score += 5;
+        const nt = normalize(tag);
+        const tagRe = new RegExp(`(^|[^a-z0-9])${nt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
+        if (tagRe.test(q)) score += 5;
       }
       for (const tok of tokens) {
-        if (hay.includes(tok)) score += 1.5;
+        if (haySet.has(tok) || (tok.length >= 5 && hayWords.some((w) => w.startsWith(tok)))) {
+          score += 1.5;
+        }
       }
       return { doc, score };
     }).sort((a, b) => b.score - a.score);
 
     const hits = scored.filter((s) => s.score > 0).slice(0, limit).map((s) => s.doc);
     if (hits.length > 0) return hits;
+    if (!allowFallback) return [];
     // Fallback general (Código Civil + CPC)
     return [LEGAL_CORPUS[2], LEGAL_CORPUS[4]];
   }
@@ -44,8 +144,17 @@ window.EG_RAG = (function () {
       attachedFiles = []
     } = options;
 
+    if (isGreeting(query) && attachedFiles.length === 0) {
+      return buildGreetingResponse(audience);
+    }
+
     const q = normalize(query);
-    const citations = retrieve(query, mode === "rapido" ? 2 : 3);
+    const citations = retrieve(query, mode === "rapido" ? 2 : 3, { allowFallback: false });
+
+    if (audience === "public" && citations.length === 0 && !isLegalOrFirmTopic(query) && attachedFiles.length === 0) {
+      return buildOutOfScopeResponse();
+    }
+
     const c1 = citations[0];
     const c2 = citations[1];
 
@@ -68,10 +177,10 @@ window.EG_RAG = (function () {
         <h4>Borrador estructurado de escrito</h4>
         <p><strong>EN LO PRINCIPAL:</strong> Deduce demanda / presentación que indica. <strong>PRIMER OTROSÍ:</strong> Acompaña documentos. <strong>SEGUNDO OTROSÍ:</strong> Patrocinio y poder conforme a Ley 20.886.</p>
         <p><strong>S.J.L. / Tribunal Competente:</strong></p>
-        <p>Comparece parte interesada, deduciendo acción fundada en los hechos descritos en su consulta y en las normas vigentes aplicables: <strong>${escapeHtml(c1.source)} (${escapeHtml(c1.ref)})</strong> ${citeBtn(0)}${c2 ? ` y <strong>${escapeHtml(c2.source)} (${escapeHtml(c2.ref)})</strong> ${citeBtn(1)}` : ""}.</p>
+        <p>Comparece parte interesada, deduciendo acción fundada en los hechos descritos en su consulta${c1 ? ` y en las normas vigentes aplicables: <strong>${escapeHtml(c1.source)} (${escapeHtml(c1.ref)})</strong> ${citeBtn(0)}${c2 ? ` y <strong>${escapeHtml(c2.source)} (${escapeHtml(c2.ref)})</strong> ${citeBtn(1)}` : ""}` : ""}.</p>
         <h4>Fundamentos de derecho clave</h4>
         <ul>
-          <li><strong>Marco normativo principal:</strong> ${escapeHtml(c1.excerpt)} ${citeBtn(0)}</li>
+          ${c1 ? `<li><strong>Marco normativo principal:</strong> ${escapeHtml(c1.excerpt)} ${citeBtn(0)}</li>` : `<li><em>Sin extractos específicos en el corpus local; verifique la norma aplicable en BCN LeyChile antes de presentar.</em></li>`}
           ${c2 ? `<li><strong>Norma / criterio complementario:</strong> ${escapeHtml(c2.excerpt)} ${citeBtn(1)}</li>` : ""}
         </ul>
         <p><strong>POR TANTO,</strong> en mérito de lo expuesto y normas citadas, solicito a S.S. tener por interpuesta la presentación, someterla a tramitación y acogerla en todas sus partes, con costas.</p>
@@ -118,7 +227,7 @@ window.EG_RAG = (function () {
           ${c2 ? `<li><strong>Respaldo contractual:</strong> ${escapeHtml(c2.excerpt)} ${citeBtn(1)}</li>` : ""}
         </ul>
       `;
-    } else {
+    } else if (citations.length > 0) {
       body = `
         ${projNote}${filesNote}
         <h4>Orientación jurídica basada en fuentes oficiales</h4>
@@ -131,6 +240,12 @@ window.EG_RAG = (function () {
             )
             .join("")}
         </ul>
+      `;
+    } else {
+      body = `
+        ${projNote}${filesNote}
+        <h4>Sin extractos específicos en el corpus local</h4>
+        <p>No encontramos un extracto oficial específico en la base local para esta consulta. Para evitar entregar información inexacta o ajena al caso, te recomendamos revisar directamente la <strong>Biblioteca Legal</strong> del sitio o coordinar una evaluación con un abogado especialista de <strong>Eva Gallegos Abogados</strong>.</p>
       `;
     }
 
@@ -244,6 +359,10 @@ window.EG_RAG = (function () {
   return {
     retrieve,
     buildAnswer,
+    isGreeting,
+    isLegalOrFirmTopic,
+    buildGreetingResponse,
+    buildOutOfScopeResponse,
     renderMarkdownLite,
     escapeHtml,
     exportToWord
