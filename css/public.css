@@ -1472,7 +1472,6 @@ html[data-theme="light"] .cot-includes-box {
 }
 
 @media (max-width: 640px) {
-  .cot-case-grid,
   .cot-choice-grid,
   .cot-form-grid,
   .cot-summary-grid,
@@ -1480,13 +1479,49 @@ html[data-theme="light"] .cot-includes-box {
   .cot-channel-row {
     grid-template-columns: 1fr;
   }
+  .cot-case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cot-case-btn {
+    padding: 10px;
+  }
   .cot-step-label {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .cot-step-item:not(:last-child)::after {
     left: calc(50% + 14px);
     right: calc(-50% + 14px);
   }
+  .cot-panel-intro { font-size: 15px; }
+  .cot-panel-title { font-size: 18px; }
+  .cot-case-meta b { font-size: 14px; }
+  .cot-case-meta small { font-size: 12.5px; }
+  .cot-case-tag { font-size: 11px; }
+  .cot-lawyer-preview { font-size: 14px; }
+  .cot-lawyer-preview strong { font-size: 14.5px; }
+  .cot-group-label { font-size: 13px; }
+  .cot-choice-btn { font-size: 15px; }
+  .cot-urgency-btn { font-size: 14px; }
+  .cot-doc-chip { font-size: 13.5px; }
+  .cot-label { font-size: 13.5px; }
+  .cot-input,
+  .cot-textarea { font-size: 16px; }
+  .cot-char-row { font-size: 12.5px; }
+  .cot-channel-btn { font-size: 14px; }
+  .cot-field-err { font-size: 13px; }
+  .cot-inline-err { font-size: 14px; }
+  .cot-sent-banner strong { font-size: 15.5px; }
+  .cot-sent-banner span { font-size: 14px; }
+  .cot-assigned-info strong { font-size: 15.5px; }
+  .cot-assigned-info small { font-size: 13.5px; }
+  .cot-summary-head span { font-size: 12px; }
+  .cot-link-btn { font-size: 13.5px; }
+  .cot-summary-item small { font-size: 12.5px; }
+  .cot-summary-item strong { font-size: 14px; }
+  .cot-includes-box { font-size: 14px; }
+  .cot-nav-hint { font-size: 13px; }
+  .cot-fine { font-size: 13.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1905,7 +1940,7 @@ html[data-theme="light"] .cot-includes-box {
     gap: 10px;
   }
   .brand-mark {
-    font-size: 13px;
+    font-size: 13.5px;
     letter-spacing: 0.08em;
     gap: 7px;
   }
@@ -1915,19 +1950,20 @@ html[data-theme="light"] .cot-includes-box {
     flex-shrink: 0;
   }
   .pub-actions .eg-btn.sm {
-    min-height: 34px;
-    padding: 6px 10px;
-    font-size: 12.5px;
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 13.5px;
   }
   .agent-stage { padding: 28px 0 26px; }
   .agent-head { margin-bottom: 18px; }
-  .agent-head h1 { font-size: clamp(26px, 7.5vw, 36px); }
-  .agent-head p { font-size: 14.5px; }
+  .agent-head h1 { font-size: clamp(28px, 7.8vw, 38px); }
+  .agent-head p { font-size: 16px; }
   .prompt-shell { border-radius: var(--r-md); }
   .prompt-topbar {
     padding: 10px 14px;
     gap: 8px;
   }
+  .prompt-status { font-size: 14.5px; }
   .prompt-feed {
     padding: 12px 14px;
     min-height: 0;
@@ -1942,9 +1978,15 @@ html[data-theme="light"] .cot-includes-box {
     max-width: 100%;
   }
   .pub-bubble {
-    padding: 12px 14px;
-    font-size: 14px;
+    padding: 13px 15px;
+    font-size: 15.5px;
+    line-height: 1.62;
   }
+  .pub-bubble h4 { font-size: 18px; }
+  .ai-cta-box { font-size: 14.5px; }
+  .cite-card-mini { font-size: 13.5px; }
+  .file-tag { font-size: 13.5px; }
+  .composer-disclaimer { font-size: 13px; }
   .library-section,
   .pub-section {
     padding: 40px 0;
@@ -1953,22 +1995,85 @@ html[data-theme="light"] .cot-includes-box {
     gap: 10px;
     margin-bottom: 18px;
   }
-  .lib-grid { grid-template-columns: 1fr; }
+  .section-head p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .leychile-result { font-size: 15px; }
+  .lib-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .lib-card {
+    padding: 12px;
+    gap: 10px;
+  }
+  .lib-card-head {
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .lib-card-ico {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  .lib-card small { font-size: 11.5px; }
+  .lib-card h3 {
+    font-size: 15.5px;
+    line-height: 1.25;
+  }
+  .lib-card p {
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .lib-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding-top: 8px;
+  }
+  .lib-card-actions .eg-btn.xs {
+    width: 100%;
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 12.5px;
+    white-space: normal;
+    text-align: center;
+  }
+  .lib-link {
+    font-size: 12.5px;
+    text-align: center;
+  }
   .hero2 { padding: 42px 0; }
   .hero2-in { gap: 24px; }
+  .hero2 .lead { font-size: 19px; }
+  .hero2 .promise li {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .cot-head strong { font-size: 18px; }
   .trust-strip { padding: 20px 0; }
   .trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .trust-item { padding: 10px 12px; }
+  .trust-item small { font-size: 12.5px; }
+  .trust-item strong { font-size: 18px; }
   .faq-grid { grid-template-columns: 1fr; }
   .faq-item summary {
     padding: 14px 15px;
-    font-size: 14.5px;
+    font-size: 16px;
   }
-  .faq-item p { padding: 0 15px 14px; }
+  .faq-item p {
+    padding: 0 15px 14px;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
   .cot-options { grid-template-columns: 1fr; }
+  .cot-opt b { font-size: 15.5px; }
+  .cot-opt small { font-size: 14px; }
+  .cot-opt em { font-size: 13px; }
   .lawyer-card {
     grid-template-columns: 1fr;
     padding: 16px;
@@ -1976,14 +2081,35 @@ html[data-theme="light"] .cot-includes-box {
   }
   .lawyer-card img {
     width: 100%;
-    height: 220px;
-    object-position: top center;
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin-inline: auto;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+  .lawyer-card img[src*="patricio-gallegos"] {
+    object-position: 50% 80%;
+  }
+  .lawyer-card h3 { font-size: 22px; }
+  .lawyer-card p {
+    font-size: 15.5px;
+    line-height: 1.55;
   }
   .pack-card {
     padding: 18px;
     gap: 14px;
   }
-  .pub-footer { padding: 28px 0; }
+  .pack-price s { font-size: 15.5px; }
+  .pack-list {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .pub-footer {
+    padding: 28px 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
   .pub-footer-in {
     flex-direction: column;
     align-items: flex-start;
@@ -2013,8 +2139,9 @@ html[data-theme="light"] .cot-includes-box {
     width: 100%;
     min-width: 0;
     height: auto;
-    min-height: 68px;
+    min-height: 0;
     max-height: 180px;
+    field-sizing: content;
     font-size: 16px;
     line-height: 1.45;
     padding: 8px 4px;
@@ -2030,13 +2157,13 @@ html[data-theme="light"] .cot-includes-box {
     justify-self: end;
     min-height: 40px;
     padding: 9px 18px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .composer-footer { gap: 8px; }
   .q-chip {
-    min-height: 30px;
-    padding: 5px 10px;
-    font-size: 12px;
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 13.5px;
   }
   .leychile-search { flex-direction: column; }
   .leychile-search input {
@@ -2052,7 +2179,7 @@ html[data-theme="light"] .cot-includes-box {
     gap: 8px;
   }
   .brand-mark {
-    font-size: 12px;
+    font-size: 12.5px;
     gap: 5px;
     letter-spacing: 0.06em;
   }
@@ -2063,8 +2190,8 @@ html[data-theme="light"] .cot-includes-box {
     gap: 5px;
   }
   .pub-actions .eg-btn.sm {
-    min-height: 32px;
-    padding: 5px 8px;
-    font-size: 11.5px;
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 12.5px;
   }
 }

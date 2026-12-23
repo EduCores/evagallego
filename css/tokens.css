@@ -538,13 +538,36 @@ i.fi {
 .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
 
 @media (max-width: 640px) {
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
   .wrap {
     width: min(var(--container), calc(100% - 28px));
+  }
+  .eg-btn {
+    font-size: 15.5px;
+  }
+  .eg-btn.sm {
+    font-size: 14.5px;
+  }
+  .eg-btn.xs {
+    font-size: 13.5px;
+  }
+  .eg-pill {
+    font-size: 12px;
+  }
+  .eg-eyebrow {
+    font-size: 12.5px;
+  }
+  .cite-chip {
+    font-size: 12px;
   }
   .eg-toast {
     right: 12px;
     left: 12px;
     bottom: 14px;
     text-align: center;
+    font-size: 14.5px;
   }
 }
