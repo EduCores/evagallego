@@ -127,7 +127,7 @@ body.public-body {
   max-width: none;
   margin: 0 auto;
   border-radius: var(--r-lg);
-  border: 1px solid var(--line-gold);
+  border: 2px solid var(--line-gold);
   background: var(--bg-shell);
   box-shadow: var(--shadow-lg), 0 0 0 1px rgba(200, 169, 106, 0.08) inset;
   overflow: hidden;
