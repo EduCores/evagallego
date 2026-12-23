@@ -21,7 +21,6 @@
   let attachedFiles = [];
   let lastCitations = [];
   let cart = [];
-  let selectedTariffIds = new Set();
 
   function showToast(msg) {
     const t = $("egToast");
@@ -413,63 +412,28 @@
       };
     });
 
-    // Tarifario interactivo
+    // Tarifario en tarjetas estilo Ofertas (sin precios $, 3 columnas en notebook/desktop)
     const tList = $("tariffList");
     function renderTariff() {
-      tList.innerHTML = TARIFF.map((item) => {
-        const checked = selectedTariffIds.has(item.id);
-        return `
-          <label class="tariff-row ${checked ? "selected" : ""}">
-            <div class="tariff-row-left">
-              <input type="checkbox" data-tariff-id="${item.id}" ${checked ? "checked" : ""}>
-              <div>
-                <div style="font-weight:600">${escapeHtml(item.name)}</div>
-                <div style="font-size:12.5px;color:var(--ink-muted)">${escapeHtml(item.area)} · ${escapeHtml(item.note)}</div>
-              </div>
-            </div>
-            <strong style="font-family:var(--font-mono);color:var(--gold-bright)">${clp(item.price)}</strong>
-          </label>
-        `;
-      }).join("");
-
-      tList.querySelectorAll("[data-tariff-id]").forEach((cb) => {
-        cb.onchange = () => {
-          if (cb.checked) selectedTariffIds.add(cb.dataset.tariffId);
-          else selectedTariffIds.delete(cb.dataset.tariffId);
-          renderTariff();
-          updateTariffSummary();
-        };
-      });
+      tList.innerHTML = TARIFF.map((item) => `
+        <article class="pack-card">
+          <div>
+            <span class="eg-pill">${escapeHtml(item.area)}</span>
+            <h3 style="margin:12px 0 6px;font-family:var(--font-serif);font-size:21px">${escapeHtml(item.name)}</h3>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14px">${escapeHtml(item.desc || item.note)}</p>
+            ${Array.isArray(item.features) && item.features.length
+              ? `<ul class="pack-list" style="margin-top:14px">${item.features.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul>`
+              : ""}
+            <p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted)">${escapeHtml(item.note)}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="eg-btn primary sm" href="${waUrl(`Hola, necesito asesoría sobre: ${item.name} (${item.area}).`)}" target="_blank" rel="noopener">Asesoría</a>
+          </div>
+        </article>
+      `).join("");
     }
-
-    function updateTariffSummary() {
-      const items = TARIFF.filter((t) => selectedTariffIds.has(t.id));
-      const total = items.reduce((acc, x) => acc + x.price, 0);
-      $("tariffTotal").textContent = clp(total);
-      $("tariffCountText").textContent =
-        items.length === 0
-          ? "Marca uno o más servicios para calcular tu cotización referencial."
-          : `${items.length} servicio(s) seleccionado(s): ${items.map((i) => i.name).join(", ")}.`;
-
-      $("tariffWaBtn").href = waUrl(
-        items.length
-          ? `Hola, armé esta cotización en Eva Gallegos: ${items.map((i) => `${i.name} (${clp(i.price)})`).join(" + ")}. Total referencial: ${clp(total)}.`
-          : "Hola, quiero cotizar un servicio legal en Eva Gallegos Abogados."
-      );
-    }
-
-    $("tariffAddCartBtn").onclick = () => {
-      const items = TARIFF.filter((t) => selectedTariffIds.has(t.id));
-      if (!items.length) {
-        showToast("Marca al menos un servicio primero");
-        return;
-      }
-      items.forEach((i) => addToCart({ id: i.id, name: i.name, price: i.price }));
-      openCart();
-    };
 
     renderTariff();
-    updateTariffSummary();
   }
 
   function addToCart(item) {

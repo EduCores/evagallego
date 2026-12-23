@@ -1123,12 +1123,21 @@ html[data-theme="light"] .composer-row:focus-within {
 }
 
 /* Responsive */
+.packs-grid.tariff-cards-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 @media (max-width: 1040px) {
   .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero2-in { grid-template-columns: 1fr; }
   .packs-grid { grid-template-columns: 1fr; }
+  .packs-grid.tariff-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tariff-layout { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 960px) {
+  .packs-grid.tariff-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
@@ -1139,4 +1148,8 @@ html[data-theme="light"] .composer-row:focus-within {
   .cot-options { grid-template-columns: 1fr; }
   .lawyer-card { grid-template-columns: 1fr; }
   .lawyer-card img { width: 100%; height: 220px; }
+}
+
+@media (max-width: 680px) {
+  .packs-grid.tariff-cards-grid { grid-template-columns: 1fr; }
 }

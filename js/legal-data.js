@@ -420,15 +420,132 @@ window.EG_DATA = (function () {
 
   /* Tarifario completo interactivo */
   const TARIFF = [
-    { id: "tutoria", name: "Tutoría online · 15 minutos", area: "Orientación", lawyer: "AL", price: 30000, note: "Videollamada con el abogado del área" },
-    { id: "ctrab", name: "Contrato de trabajo a medida", area: "Laboral", lawyer: "PG", price: 50000, note: "Cláusulas actualizadas Ley 40 horas y Karin" },
-    { id: "spa", name: "Constitución SpA digital exprés", area: "Societario", lawyer: "PG", price: 90000, note: "Régimen simplificado + inicio de actividades" },
-    { id: "marca", name: "Registro de marca INAPI · 1 clase", area: "Marcas", lawyer: "PG", price: 120000, note: "Más tasas fiscales INAPI (3 UTM)" },
-    { id: "mensual", name: "Asesoría jurídica mensual pyme", area: "Empresas", lawyer: "AL", price: 150000, note: "Consultas, revisión de contratos y laboral" },
-    { id: "notarial", name: "Constitución notarial completa", area: "Societario", lawyer: "PG", price: 250000, note: "Escritura pública + extracto Diario Oficial" },
-    { id: "dem_lab", name: "Demanda o defensa laboral", area: "Laboral", lawyer: "PG", price: 400000, note: "Primera instancia ante Juzgado del Trabajo" },
-    { id: "dem_arr", name: "Término de arriendo y desalojo", area: "Civil", lawyer: "LE", price: 500000, note: "Procedimiento monitorio Ley 21.461" },
-    { id: "dem_civ", name: "Demanda o defensa civil/comercial", area: "Civil", lawyer: "LE", price: 500000, note: "Honorario base por instancia" }
+    {
+      id: "tutoria",
+      name: "Tutoría online · 15 minutos",
+      area: "Orientación",
+      lawyer: "AL",
+      price: 30000,
+      note: "Videollamada con el abogado del área",
+      desc: "Orientación jurídica directa por videollamada para resolver dudas puntuales y definir tu estrategia.",
+      features: [
+        "Evaluación inicial de viabilidad y riesgos",
+        "Revisión de plazos legales vigentes",
+        "Hoja de ruta práctica con próximos pasos"
+      ]
+    },
+    {
+      id: "ctrab",
+      name: "Contrato de trabajo a medida",
+      area: "Laboral",
+      lawyer: "PG",
+      price: 50000,
+      note: "Cláusulas actualizadas Ley 40 horas y Karin",
+      desc: "Redacción personalizada conforme al Código del Trabajo vigente para proteger la relación laboral.",
+      features: [
+        "Cláusulas actualizadas a Ley 40 Horas y Ley Karin",
+        "Anexos de teletrabajo, confidencialidad y jornada",
+        "Prevención de multas ante la Dirección del Trabajo"
+      ]
+    },
+    {
+      id: "spa",
+      name: "Constitución SpA digital exprés",
+      area: "Societario",
+      lawyer: "PG",
+      price: 90000,
+      note: "Régimen simplificado + inicio de actividades",
+      desc: "Creación rápida de SpA mediante Registro de Empresas y Sociedades para operar con respaldo legal.",
+      features: [
+        "Estatutos a medida con giro y administración claros",
+        "Tramitación en Tu Empresa en un Día + firma electrónica",
+        "Guía para inicio de actividades ante el SII"
+      ]
+    },
+    {
+      id: "marca",
+      name: "Registro de marca INAPI · 1 clase",
+      area: "Marcas",
+      lawyer: "PG",
+      price: 120000,
+      note: "Más tasas fiscales INAPI (3 UTM)",
+      desc: "Protección legal de tu marca comercial en Chile frente a terceros, desde la búsqueda hasta el registro.",
+      features: [
+        "Búsqueda previa de factibilidad y antecedentes",
+        "Presentación de solicitud y seguimiento en INAPI",
+        "Gestión de publicación en Diario Oficial y defensa formal"
+      ]
+    },
+    {
+      id: "mensual",
+      name: "Asesoría jurídica mensual pyme",
+      area: "Empresas",
+      lawyer: "AL",
+      price: 150000,
+      note: "Consultas, revisión de contratos y laboral",
+      desc: "Acompañamiento legal permanente para decisiones comerciales, tributarias y laborales diarias.",
+      features: [
+        "Consultas continuas con abogado asignado",
+        "Revisión y redacción de contratos comerciales y laborales",
+        "Prevención de contingencias ante DT, SII y clientes"
+      ]
+    },
+    {
+      id: "notarial",
+      name: "Constitución notarial completa",
+      area: "Societario",
+      lawyer: "PG",
+      price: 250000,
+      note: "Escritura pública + extracto Diario Oficial",
+      desc: "Constitución tradicional por escritura pública, ideal para estructuras societarias complejas o bancos.",
+      features: [
+        "Redacción de escritura pública y coordinación notarial",
+        "Publicación de extracto en el Diario Oficial",
+        "Inscripción en el Registro de Comercio (CBR)"
+      ]
+    },
+    {
+      id: "dem_lab",
+      name: "Demanda o defensa laboral",
+      area: "Laboral",
+      lawyer: "PG",
+      price: 400000,
+      note: "Primera instancia ante Juzgado del Trabajo",
+      desc: "Representación judicial completa en primera instancia ante Juzgados de Letras del Trabajo.",
+      features: [
+        "Despido injustificado, tutela laboral y nulidad del despido",
+        "Redacción de demanda o contestación y prueba documental",
+        "Comparecencia en audiencias preparatoria y de juicio"
+      ]
+    },
+    {
+      id: "dem_arr",
+      name: "Término de arriendo y desalojo",
+      area: "Civil",
+      lawyer: "LE",
+      price: 500000,
+      note: "Procedimiento monitorio Ley 21.461",
+      desc: "Recuperación rápida de inmuebles y cobro de rentas, cuentas o gastos comunes impagos.",
+      features: [
+        "Procedimiento monitorio expedito bajo Ley 21.461",
+        "Cobro de arriendos atrasados, cuentas y reajustes",
+        "Gestión de lanzamiento judicial con auxilio de fuerza pública"
+      ]
+    },
+    {
+      id: "dem_civ",
+      name: "Demanda o defensa civil/comercial",
+      area: "Civil",
+      lawyer: "LE",
+      price: 500000,
+      note: "Honorario base por instancia",
+      desc: "Litigación civil y comercial estratégica ante Juzgados Civiles y Cortes de Apelaciones.",
+      features: [
+        "Incumplimientos contractuales, indemnizaciones y cobranzas",
+        "Defensa ante juicios ejecutivos, prescripción y tercerías",
+        "Tramitación integral en Oficina Judicial Virtual (PJUD)"
+      ]
+    }
   ];
 
   /* Plantillas del Workspace Admin (Abogados) */
