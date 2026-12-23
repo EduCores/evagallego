@@ -259,7 +259,10 @@
       (item) => `
       <article class="lib-card">
         <div>
-          <small>${escapeHtml(item.kind)}</small>
+          <div class="lib-card-head">
+            <span class="lib-card-ico" aria-hidden="true"><i class="fi ${escapeHtml(item.icon || "fi-rr-book-alt")}"></i></span>
+            <small>${escapeHtml(item.kind)}</small>
+          </div>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.subtitle)}</p>
         </div>
@@ -566,7 +569,10 @@
       tList.innerHTML = TARIFF.map((item) => `
         <article class="pack-card">
           <div>
-            <span class="eg-pill">${escapeHtml(item.area)}</span>
+            <div class="lib-card-head">
+              <span class="lib-card-ico" aria-hidden="true"><i class="fi ${escapeHtml(item.icon || "fi-rr-briefcase")}"></i></span>
+              <span class="eg-pill">${escapeHtml(item.area)}</span>
+            </div>
             <h3 style="margin:12px 0 6px;font-family:var(--font-serif);font-size:21px">${escapeHtml(item.name)}</h3>
             <p style="margin:0;color:var(--ink-secondary);font-size:14px">${escapeHtml(item.desc || item.note)}</p>
             ${Array.isArray(item.features) && item.features.length

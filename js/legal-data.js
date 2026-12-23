@@ -40,6 +40,7 @@ window.EG_DATA = (function () {
     {
       id: "codigo-civil",
       kind: "Código",
+      icon: "fi-rr-document-signed",
       title: "Código Civil",
       subtitle: "Obligaciones, contratos, sucesiones",
       url: "https://www.bcn.cl/leychile/navegar?idNorma=172986",
@@ -48,6 +49,7 @@ window.EG_DATA = (function () {
     {
       id: "codigo-trabajo",
       kind: "Código",
+      icon: "fi-rr-briefcase",
       title: "Código del Trabajo",
       subtitle: "DFL 1 de 2003",
       url: "https://www.bcn.cl/leychile/navegar?idNorma=207436",
@@ -56,6 +58,7 @@ window.EG_DATA = (function () {
     {
       id: "codigo-penal",
       kind: "Código",
+      icon: "fi-rr-shield-exclamation",
       title: "Código Penal",
       subtitle: "Delitos y penas",
       url: "https://www.bcn.cl/leychile/navegar?idNorma=1984",
@@ -64,6 +67,7 @@ window.EG_DATA = (function () {
     {
       id: "cpp",
       kind: "Código",
+      icon: "fi-rr-gavel",
       title: "Código Procesal Penal",
       subtitle: "Ley 19.696",
       url: "https://www.bcn.cl/leychile/navegar?idNorma=176595",
@@ -72,6 +76,7 @@ window.EG_DATA = (function () {
     {
       id: "cpc",
       kind: "Código",
+      icon: "fi-rr-scale",
       title: "Código de Procedimiento Civil",
       subtitle: "Juicio ordinario y ejecutivo",
       url: "https://www.bcn.cl/leychile/navegar?idNorma=22740",
@@ -80,6 +85,7 @@ window.EG_DATA = (function () {
     {
       id: "ley-19947",
       kind: "Ley",
+      icon: "fi-rr-rings-wedding",
       title: "Nueva Ley de Matrimonio Civil",
       subtitle: "Ley 19.947 · divorcio",
       url: "https://www.bcn.cl/leychile/navegar?idLey=19947",
@@ -88,6 +94,7 @@ window.EG_DATA = (function () {
     {
       id: "ley-19968",
       kind: "Ley",
+      icon: "fi-rr-family",
       title: "Tribunales de Familia",
       subtitle: "Ley 19.968",
       url: "https://www.bcn.cl/leychile/navegar?idLey=19968",
@@ -96,6 +103,7 @@ window.EG_DATA = (function () {
     {
       id: "ley-14908",
       kind: "Ley",
+      icon: "fi-rr-hand-holding-usd",
       title: "Abandono de familia y pago de pensiones",
       subtitle: "Ley 14.908 · alimentos",
       url: "https://www.bcn.cl/leychile/navegar?idLey=14908",
@@ -104,6 +112,7 @@ window.EG_DATA = (function () {
     {
       id: "ley-20886",
       kind: "Ley",
+      icon: "fi-rr-file-signature",
       title: "Tramitación electrónica",
       subtitle: "Ley 20.886",
       url: "https://www.bcn.cl/leychile/navegar?idLey=20886",
@@ -112,6 +121,7 @@ window.EG_DATA = (function () {
     {
       id: "ojv",
       kind: "Portal",
+      icon: "fi-rr-landmark-alt",
       title: "Oficina Judicial Virtual",
       subtitle: "Causas, escritos, Clave Única",
       url: "https://oficinajudicialvirtual.pjud.cl/",
@@ -120,6 +130,7 @@ window.EG_DATA = (function () {
     {
       id: "jurisprudencia",
       kind: "Portal",
+      icon: "fi-rr-search-alt",
       title: "Buscador de jurisprudencia",
       subtitle: "Sentencias del Poder Judicial",
       url: "https://juris.pjud.cl/",
@@ -128,6 +139,7 @@ window.EG_DATA = (function () {
     {
       id: "diario-oficial",
       kind: "Portal",
+      icon: "fi-rr-newspaper",
       title: "Diario Oficial",
       subtitle: "Publicaciones y normas recientes",
       url: "https://www.diariooficial.interior.gob.cl/",
@@ -424,6 +436,7 @@ window.EG_DATA = (function () {
       id: "tutoria",
       name: "Tutoría online · 15 minutos",
       area: "Orientación",
+      icon: "fi-rr-video-camera-alt",
       lawyer: "AL",
       price: 30000,
       note: "Videollamada con el abogado del área",
@@ -438,6 +451,7 @@ window.EG_DATA = (function () {
       id: "ctrab",
       name: "Contrato de trabajo a medida",
       area: "Laboral",
+      icon: "fi-rr-document-signed",
       lawyer: "PG",
       price: 50000,
       note: "Cláusulas actualizadas Ley 40 horas y Karin",
@@ -452,6 +466,7 @@ window.EG_DATA = (function () {
       id: "spa",
       name: "Constitución SpA digital exprés",
       area: "Societario",
+      icon: "fi-rr-building",
       lawyer: "PG",
       price: 90000,
       note: "Régimen simplificado + inicio de actividades",
@@ -466,6 +481,7 @@ window.EG_DATA = (function () {
       id: "marca",
       name: "Registro de marca INAPI · 1 clase",
       area: "Marcas",
+      icon: "fi-rr-registered",
       lawyer: "PG",
       price: 120000,
       note: "Más tasas fiscales INAPI (3 UTM)",
@@ -480,6 +496,7 @@ window.EG_DATA = (function () {
       id: "mensual",
       name: "Asesoría jurídica mensual pyme",
       area: "Empresas",
+      icon: "fi-rr-handshake",
       lawyer: "AL",
       price: 150000,
       note: "Consultas, revisión de contratos y laboral",
@@ -494,6 +511,7 @@ window.EG_DATA = (function () {
       id: "notarial",
       name: "Constitución notarial completa",
       area: "Societario",
+      icon: "fi-rr-scroll",
       lawyer: "PG",
       price: 250000,
       note: "Escritura pública + extracto Diario Oficial",
@@ -508,6 +526,7 @@ window.EG_DATA = (function () {
       id: "dem_lab",
       name: "Demanda o defensa laboral",
       area: "Laboral",
+      icon: "fi-rr-briefcase",
       lawyer: "PG",
       price: 400000,
       note: "Primera instancia ante Juzgado del Trabajo",
@@ -522,6 +541,7 @@ window.EG_DATA = (function () {
       id: "dem_arr",
       name: "Término de arriendo y desalojo",
       area: "Civil",
+      icon: "fi-rr-home",
       lawyer: "LE",
       price: 500000,
       note: "Procedimiento monitorio Ley 21.461",
@@ -536,6 +556,7 @@ window.EG_DATA = (function () {
       id: "dem_civ",
       name: "Demanda o defensa civil/comercial",
       area: "Civil",
+      icon: "fi-rr-scale",
       lawyer: "LE",
       price: 500000,
       note: "Honorario base por instancia",

@@ -666,7 +666,10 @@
       (item) => `
       <article class="ws-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
         <div>
-          <small style="font-family:var(--font-sans);font-weight:600;letter-spacing:0.06em;color:var(--gold);text-transform:uppercase;font-size:11px">${escapeHtml(item.kind)}</small>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <span aria-hidden="true" style="width:30px;height:30px;border-radius:4px;border:1px solid var(--line-gold);background:var(--gold-soft);color:var(--gold-bright);display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0"><i class="fi ${escapeHtml(item.icon || "fi-rr-book-alt")}"></i></span>
+            <small style="font-family:var(--font-sans);font-weight:600;letter-spacing:0.06em;color:var(--gold);text-transform:uppercase;font-size:11px">${escapeHtml(item.kind)}</small>
+          </div>
           <h3 style="margin:4px 0;font-family:var(--font-serif);font-size:17px">${escapeHtml(item.title)}</h3>
           <p style="margin:0;font-size:13px;color:var(--ink-secondary)">${escapeHtml(item.subtitle)}</p>
         </div>
