@@ -64,6 +64,15 @@ body.admin-body {
   gap: 8px;
 }
 
+.ws-brand .brand-mark {
+  gap: 8px;
+  letter-spacing: 0.1em;
+}
+
+.ws-brand .brand-mark i {
+  height: 16px;
+}
+
 .ws-side-scroll {
   flex: 1;
   overflow-y: auto;

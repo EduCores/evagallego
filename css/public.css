@@ -26,33 +26,6 @@ body.public-body {
   min-height: 68px;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 15px;
-}
-
-.brand-mark b {
-  font-weight: 500;
-  color: var(--ink-primary);
-}
-
-.brand-mark i {
-  width: 1px;
-  height: 18px;
-  background: var(--gold);
-  display: inline-block;
-}
-
-.brand-mark span {
-  font-weight: 500;
-  color: var(--gold-bright);
-}
-
 .pub-nav {
   display: flex;
   align-items: center;
