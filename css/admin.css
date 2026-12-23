@@ -5,6 +5,7 @@
 
 body.admin-body {
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--bg-deep);
 }
@@ -15,6 +16,7 @@ body.admin-body {
   display: grid;
   grid-template-columns: var(--left-col) minmax(0, 1fr) var(--right-col);
   height: 100vh;
+  height: 100dvh;
   width: 100%;
   overflow: hidden;
   transition: grid-template-columns 0.22s var(--ease);
@@ -218,6 +220,7 @@ body.admin-body {
   flex-direction: column;
   min-width: 0;
   height: 100vh;
+  height: 100dvh;
   background:
     radial-gradient(700px 380px at 50% -10%, rgba(200, 169, 106, 0.09), transparent 65%),
     var(--bg-deep);
@@ -773,6 +776,79 @@ body.admin-body {
   }
   .ws-app.inspector-force-open .ws-inspector {
     transform: translateX(0);
+  }
+  .ws-topbar {
+    padding: 8px 12px;
+    gap: 8px;
+    min-height: auto;
+  }
+  .ws-top-left {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ws-top-right {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .ws-top-right::-webkit-scrollbar {
+    display: none;
+  }
+  .ws-top-right > * {
+    flex-shrink: 0;
+  }
+  .ws-select {
+    max-width: 155px;
+  }
+  .ws-context-bar {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .ws-sources-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .ws-chat-feed {
+    padding: 14px 12px;
+    gap: 14px;
+  }
+  .ws-empty {
+    padding: 12px 0;
+  }
+  .ws-msg.user .ws-bubble {
+    max-width: 92%;
+    padding: 11px 14px;
+  }
+  .ws-msg.assistant .ws-bubble {
+    padding: 14px;
+  }
+  .ws-composer-wrap {
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .ws-composer {
+    padding: 8px 10px;
+  }
+  .ws-composer textarea {
+    font-size: 16px;
+    min-height: 46px;
+  }
+  .ws-composer-bar {
+    gap: 8px;
+  }
+  .ws-module-scroll {
+    padding: 16px 12px;
+  }
+  .ws-modal {
+    padding: 16px;
+    max-height: 90dvh;
+    overflow-y: auto;
   }
   .tpl-grid,
   .ws-grid-2,

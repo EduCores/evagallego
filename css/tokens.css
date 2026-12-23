@@ -179,10 +179,12 @@ html[data-theme="light"] {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
@@ -496,3 +498,15 @@ i.fi {
 
 .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
 .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(var(--container), calc(100% - 28px));
+  }
+  .eg-toast {
+    right: 12px;
+    left: 12px;
+    bottom: 14px;
+    text-align: center;
+  }
+}

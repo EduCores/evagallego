@@ -1141,15 +1141,139 @@ html[data-theme="light"] .composer-row:focus-within {
 }
 
 @media (max-width: 720px) {
+  .pub-header-in {
+    min-height: 58px;
+    gap: 10px;
+  }
+  .brand-mark {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    gap: 7px;
+  }
   .pub-nav { display: none; }
+  .pub-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pub-actions .eg-btn.sm {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+  .agent-stage { padding: 28px 0 26px; }
+  .agent-head { margin-bottom: 18px; }
+  .agent-head h1 { font-size: clamp(26px, 7.5vw, 36px); }
+  .agent-head p { font-size: 14.5px; }
+  .prompt-shell { border-radius: var(--r-md); }
+  .prompt-topbar {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .prompt-feed {
+    padding: 14px;
+    min-height: 160px;
+    max-height: 52dvh;
+  }
+  .pub-msg,
+  .pub-msg.assistant {
+    max-width: 100%;
+  }
+  .pub-bubble {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .library-section,
+  .pub-section {
+    padding: 40px 0;
+  }
+  .section-head {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
   .lib-grid { grid-template-columns: 1fr; }
-  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero2 { padding: 42px 0; }
+  .hero2-in { gap: 24px; }
+  .trust-strip { padding: 20px 0; }
+  .trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .trust-item { padding: 10px 12px; }
   .faq-grid { grid-template-columns: 1fr; }
+  .faq-item summary {
+    padding: 14px 15px;
+    font-size: 14.5px;
+  }
+  .faq-item p { padding: 0 15px 14px; }
   .cot-options { grid-template-columns: 1fr; }
-  .lawyer-card { grid-template-columns: 1fr; }
-  .lawyer-card img { width: 100%; height: 220px; }
+  .lawyer-card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+  }
+  .lawyer-card img {
+    width: 100%;
+    height: 220px;
+    object-position: top center;
+  }
+  .pack-card {
+    padding: 18px;
+    gap: 14px;
+  }
+  .pub-footer { padding: 28px 0; }
+  .pub-footer-in {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .eg-modal {
+    padding: 18px;
+    max-height: 88dvh;
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 680px) {
   .packs-grid.tariff-cards-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .composer-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+  }
+  .composer-row textarea {
+    grid-column: 1 / -1;
+    min-height: 52px;
+    font-size: 16px;
+    padding: 4px 2px;
+  }
+  .composer-row label.eg-btn {
+    grid-row: 2;
+    justify-self: start;
+    min-height: 38px;
+  }
+  .composer-row #pubSendBtn {
+    grid-row: 2;
+    justify-self: end;
+    min-height: 40px;
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+  .composer-footer { gap: 8px; }
+  .q-chip {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .leychile-search { flex-direction: column; }
+  .leychile-search input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+  .leychile-search button { width: 100%; }
 }
