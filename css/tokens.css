@@ -29,7 +29,7 @@ html[data-theme="dark"] {
     var(--bg-deep);
   --hero2-bg:
     linear-gradient(105deg, rgba(7, 14, 26, 0.78) 0%, rgba(11, 21, 38, 0.62) 54%, rgba(7, 14, 26, 0.74) 100%);
-  --cot-card-bg: rgba(11, 21, 38, 0.92);
+  --cot-card-bg: rgba(10, 19, 36, 0.56);
   --promise-bg: rgba(11, 21, 38, 0.72);
   --backdrop-bg: rgba(3, 8, 16, 0.72);
 
@@ -122,7 +122,7 @@ html[data-theme="light"] {
     var(--bg-deep);
   --hero2-bg:
     linear-gradient(105deg, rgba(246, 244, 239, 0.8) 0%, rgba(246, 244, 239, 0.64) 54%, rgba(246, 244, 239, 0.76) 100%);
-  --cot-card-bg: rgba(255, 255, 255, 0.95);
+  --cot-card-bg: rgba(255, 255, 255, 0.58);
   --promise-bg: rgba(255, 255, 255, 0.84);
   --backdrop-bg: rgba(11, 21, 38, 0.45);
 

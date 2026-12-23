@@ -295,17 +295,19 @@
 
     function renderStep0() {
       body.innerHTML = `
-        <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:14px">Elige tu situación para ver honorario referencial al instante:</p>
+        <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:14px">Elige tu situación para recibir evaluación directa con un abogado especialista:</p>
         <div class="cot-options">
           ${DEMAND_TYPES.map(
             (d) => `
             <button type="button" class="cot-opt" data-demand-id="${d.id}">
               <b>${escapeHtml(d.title)}</b>
               <small>${escapeHtml(d.subtitle)}</small>
-              <em>${escapeHtml(d.priceLabel)}</em>
             </button>
           `
           ).join("")}
+        </div>
+        <div style="margin-top:14px">
+          <a class="eg-btn wa sm" style="width:100%" href="${waUrl("Hola, necesito orientación judicial con un abogado de Eva Gallegos.")}" target="_blank" rel="noopener">Hablar por WhatsApp</a>
         </div>
       `;
       body.querySelectorAll("[data-demand-id]").forEach((btn) => {
@@ -316,7 +318,7 @@
     function renderStep1(demand) {
       const choices =
         demand.kind === "amount"
-          ? ["Menos de $2 millones", "$2 a $10 millones", "$10 a $50 millones", "Más de $50 millones"]
+          ? ["Cuantía menor", "Cuantía media", "Cuantía alta", "Gran cuantía / corporativa"]
           : demand.choices;
 
       body.innerHTML = `
@@ -349,7 +351,7 @@
           </div>
           <div class="cot-summary">
             <div style="font-size:12.5px;color:var(--ink-secondary)">${escapeHtml(demand.title)} · ${escapeHtml(choice)}</div>
-            <div class="price-big">${escapeHtml(demand.priceLabel)}</div>
+            <div class="price-big" style="font-size:19px">Evaluación personalizada sin costo inicial</div>
             <div style="font-size:13px;color:var(--ink-secondary)">Abogado a cargo: <strong style="color:var(--ink-primary)">${escapeHtml(lawyer.name)}</strong></div>
           </div>
           <div style="font-size:13.5px;color:var(--ink-secondary)">
@@ -359,8 +361,8 @@
             </ul>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="eg-btn primary sm" id="cotAddTutoria">Agendar tutoría ($30.000)</button>
-            <a class="eg-btn wa sm" href="${waUrl(`Hola, quiero cotizar: ${demand.title} (${choice}). Honorario referencial visto: ${demand.priceLabel}.`)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <button type="button" class="eg-btn primary sm" id="cotAddTutoria">Agendar tutoría</button>
+            <a class="eg-btn wa sm" href="${waUrl(`Hola, necesito evaluación judicial para: ${demand.title} (${choice}).`)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
           </div>
         </div>
       `;
