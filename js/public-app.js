@@ -42,6 +42,7 @@
     const fileInput = $("pubFileInput");
 
     function renderWelcome() {
+      feed.classList.remove("has-chat");
       feed.innerHTML = `
         <div class="pub-msg assistant">
           <div class="pub-bubble">
@@ -80,6 +81,7 @@
       renderFileTags();
 
       // Mensaje usuario
+      feed.classList.add("has-chat");
       const userEl = document.createElement("div");
       userEl.className = "pub-msg user";
       userEl.innerHTML = `<div class="pub-bubble">${escapeHtml(text)}${
