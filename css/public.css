@@ -321,19 +321,77 @@ body.public-body {
   color: var(--ink-primary);
 }
 
+@keyframes composerGlow {
+  0%, 100% {
+    border-color: var(--line-gold);
+    box-shadow: 0 0 0 1px rgba(200, 169, 106, 0.12), 0 4px 18px rgba(200, 169, 106, 0.08);
+  }
+  50% {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(200, 169, 106, 0.22), 0 6px 26px rgba(200, 169, 106, 0.18);
+  }
+}
+
+@keyframes composerEdgeSweep {
+  0% {
+    background-position: 200% 0;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    background-position: -200% 0;
+    opacity: 0.35;
+  }
+}
+
 .composer-row {
+  position: relative;
   display: flex;
   align-items: flex-end;
   gap: 10px;
   background: var(--bg-navy);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-gold);
   border-radius: var(--r-md);
   padding: 8px 10px;
-  transition: border-color 0.18s;
+  transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  animation: composerGlow 4.2s ease-in-out infinite;
+}
+
+.composer-row::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(224, 197, 138, 0.85) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: composerEdgeSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .composer-row:focus-within {
+  animation: none;
   border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 169, 106, 0.22), 0 8px 24px rgba(200, 169, 106, 0.16);
+}
+
+.composer-row:focus-within::before {
+  animation: none;
+  opacity: 0.75;
+}
+
+html[data-theme="light"] .composer-row:focus-within {
+  box-shadow: 0 0 0 3px rgba(154, 116, 43, 0.18), 0 8px 22px rgba(154, 116, 43, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-row,
+  .composer-row::before {
+    animation: none;
+  }
 }
 
 .composer-row textarea {
