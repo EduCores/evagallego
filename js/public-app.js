@@ -479,7 +479,7 @@
   }
 
   function renderCart() {
-    $("cartCount").textContent = String(cart.length);
+    if ($("cartCount")) $("cartCount").textContent = String(cart.length);
     const body = $("cartBody");
     const total = cart.reduce((s, x) => s + x.price, 0);
     $("cartTotal").textContent = clp(total);
@@ -552,7 +552,7 @@
       if (!document.hidden) refreshGlobal();
     });
 
-    $("cartBtn").onclick = openCart;
+    if ($("cartBtn")) $("cartBtn").onclick = openCart;
     $("cartCloseBtn").onclick = closeCart;
     $("citeCloseBtn").onclick = () => $("citeBackdrop").classList.remove("open");
     $("citeBackdrop").onclick = (e) => {
