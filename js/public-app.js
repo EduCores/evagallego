@@ -81,7 +81,7 @@
       if (!text) return;
 
       input.value = "";
-      input.style.height = "44px";
+      input.style.height = "";
 
       const filesSnapshot = [...attachedFiles];
       attachedFiles = [];
@@ -216,8 +216,8 @@
     });
 
     input.addEventListener("input", () => {
-      input.style.height = "44px";
-      input.style.height = Math.min(input.scrollHeight, 150) + "px";
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 180) + "px";
     });
 
     fileInput.addEventListener("change", (e) => {

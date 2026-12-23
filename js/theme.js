@@ -17,9 +17,21 @@
     return "dark";
   }
 
+  function syncThemeColor(theme) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", theme === "light" ? "#f6f4ef" : "#070e1a");
+  }
+
   function applyTheme(theme) {
     const next = theme === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.style.colorScheme = next;
+    syncThemeColor(next);
     updateButtons(next);
   }
 
@@ -27,9 +39,19 @@
     const isLight = theme === "light";
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(isLight));
+      btn.setAttribute("aria-label", isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
       btn.setAttribute("title", isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
       btn.innerHTML = isLight ? '<i class="fi fi-rr-moon" aria-hidden="true"></i>' : '<i class="fi fi-rr-brightness" aria-hidden="true"></i>';
     });
+  }
+
+  function hasSavedPreference() {
+    try {
+      const saved = localStorage.getItem(KEY);
+      return saved === "light" || saved === "dark";
+    } catch (_) {
+      return false;
+    }
   }
 
   function toggleTheme() {
@@ -45,11 +67,29 @@
   applyTheme(getPreferred());
 
   document.addEventListener("DOMContentLoaded", () => {
-    updateButtons(document.documentElement.getAttribute("data-theme") || "dark");
+    const current = getPreferred();
+    applyTheme(current);
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.addEventListener("click", toggleTheme);
     });
   });
+
+  // Sincronizar al volver atrás/adelante en BFCache móvil
+  window.addEventListener("pageshow", () => {
+    applyTheme(getPreferred());
+  });
+
+  // Seguir cambios del sistema solo si el usuario no eligió manualmente
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const onSchemeChange = (e) => {
+      if (!hasSavedPreference()) {
+        applyTheme(e.matches ? "light" : "dark");
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onSchemeChange);
+    else if (mq.addListener) mq.addListener(onSchemeChange);
+  }
 
   window.addEventListener("storage", (e) => {
     if (e.key === KEY && (e.newValue === "light" || e.newValue === "dark")) {

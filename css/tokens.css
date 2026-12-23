@@ -180,6 +180,8 @@ html[data-theme="light"] {
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  background-color: var(--bg-deep);
+  color: var(--ink-primary);
 }
 
 body {
@@ -406,14 +408,20 @@ html[data-theme="light"] .eg-btn.primary:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  min-width: 34px;
+  min-height: 34px;
   background: transparent;
   border: none;
   box-shadow: none;
   padding: 4px 6px;
+  color: var(--ink-primary);
   font-size: 18px;
   line-height: 1;
   border-radius: 4px;
-  transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s var(--ease), opacity 0.16s var(--ease), color 0.16s var(--ease);
 }
 
 .theme-toggle:hover {
