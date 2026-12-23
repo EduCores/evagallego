@@ -11,15 +11,15 @@ window.EG_AI = (function () {
   const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("eg_ai_config") : null;
 
   const CLAUDE_MODELS = [
-    { id: "claude-sonnet-4-6", label: "Claude Sonnet 4.6 · Recomendado (redacción legal)" },
-    { id: "claude-opus-4-6", label: "Claude Opus 4.6 · Máximo razonamiento" },
-    { id: "claude-haiku-4-5", label: "Claude Haiku 4.5 · Rápido y económico" }
+    { id: "claude-sonnet-4-6", label: "Claude Sonnet 4.6" },
+    { id: "claude-opus-4-6", label: "Claude Opus 4.6" },
+    { id: "claude-haiku-4-5", label: "Claude Haiku 4.5" }
   ];
 
   const GEMINI_MODELS = [
-    { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash · Recomendado (rápido + capaz)" },
-    { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite · Ultra rápido" },
-    { id: "gemini-helium", label: "Gemini Helium · Ligero general" }
+    { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash" },
+    { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite" },
+    { id: "gemini-helium", label: "Gemini Helium" }
   ];
 
   const ALLOWED_GEMINI_MODEL_IDS = new Set(GEMINI_MODELS.map((m) => m.id));
