@@ -28,7 +28,7 @@ html[data-theme="dark"] {
     radial-gradient(820px 520px at 88% 4%, rgba(56, 102, 168, 0.18), transparent 60%),
     var(--bg-deep);
   --hero2-bg:
-    linear-gradient(105deg, rgba(7, 14, 26, 0.96) 0%, rgba(11, 21, 38, 0.88) 54%, rgba(7, 14, 26, 0.94) 100%);
+    linear-gradient(105deg, rgba(7, 14, 26, 0.78) 0%, rgba(11, 21, 38, 0.62) 54%, rgba(7, 14, 26, 0.74) 100%);
   --cot-card-bg: rgba(11, 21, 38, 0.92);
   --promise-bg: rgba(11, 21, 38, 0.72);
   --backdrop-bg: rgba(3, 8, 16, 0.72);
@@ -121,7 +121,7 @@ html[data-theme="light"] {
     radial-gradient(820px 500px at 88% 4%, rgba(30, 64, 118, 0.07), transparent 60%),
     var(--bg-deep);
   --hero2-bg:
-    linear-gradient(105deg, rgba(246, 244, 239, 0.95) 0%, rgba(246, 244, 239, 0.88) 54%, rgba(246, 244, 239, 0.94) 100%);
+    linear-gradient(105deg, rgba(246, 244, 239, 0.8) 0%, rgba(246, 244, 239, 0.64) 54%, rgba(246, 244, 239, 0.76) 100%);
   --cot-card-bg: rgba(255, 255, 255, 0.95);
   --promise-bg: rgba(255, 255, 255, 0.84);
   --backdrop-bg: rgba(11, 21, 38, 0.45);
